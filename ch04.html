@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ch4 原子吸收光谱法（AAS） · 分析化学I-2 复习站</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fdf6e3' stroke='%237c4d35' stroke-width='4'/%3E%3Cpath d='M24 12h16v5h-3v12l13 21c2 3.2-.3 7-4 7H18c-3.7 0-6-3.8-4-7l13-21V17h-3z' fill='%230f766e' fill-opacity='.18' stroke='%230f766e' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M20 42h24l5 8c1 1.6-.2 3.5-2 3.5H17c-1.8 0-3-1.9-2-3.5z' fill='%230f766e' fill-opacity='.65'/%3E%3Ccircle cx='28' cy='38' r='2.5' fill='%237c4d35'/%3E%3Ccircle cx='37' cy='34' r='2' fill='%237c4d35'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="ac-topbar no-print">
+    <div class="ac-breadcrumb">
+      <a href="index.html">← 返回总路线图</a>
+      <span>/</span>
+      <span>阶段 1：光谱基础与原子光谱</span>
+      <span>/</span>
+      <strong>Ch4 原子吸收 AAS</strong>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <button type="button" class="btn" id="btn-read-toggle">☐ 标记本章已读</button>
+      <a class="btn" href="formulas.html">📐 速查</a>
+      <a class="btn" href="exams.html">📝 原卷</a>
+      <a class="btn" href="wrongbook.html">📕 错题本</a>
+    </div>
+  </header>
+
+  <main>
+    <h1>Ch4 原子吸收光谱法（AAS）</h1>
+
+    <div class="tldr">
+      <strong>一句话主线：</strong>AAS 靠<span class="kp">气态基态原子吸收特征共振辐射</span>定量（A = kc）。为了绕开超窄吸收线（~10<sup>−3</sup> nm）测积分吸收的高昂成本，Walsh 提出用<span class="kp">空心阴极灯 (HCL) 锐线光源测峰值吸收</span>。考试高频聚焦：变宽原因、石墨炉四步升温、四类干扰消除（释放/保护/消电离剂 + 三种背景校正）与 AFS 对比。
+    </div>
+    <div class="tldr" style="background:#f0fdfa;border-left-color:#0f766e;">
+      <strong>资料来源说明：</strong>本章讲义基于清晰完整的《4AAS-学习指导.pdf》及提纲编撰（已剔除旧 PDF 乱码与原文中 N<sub>i</sub>/N<sub>0</sub> 的笔误单位）。
+    </div>
+
+    <h2>4.1 产生原理与玻尔兹曼分布 <span class="tag-key">核心</span></h2>
+    <p><span class="kp">核心机制：</span><span class="exp">气态基态原子外层电子吸收能量恰等于能级差的共振辐射，跃迁到激发态（主共振线 = 基态 → 第一激发态，最灵敏）。</span></p>
+    <div class="formula-box">
+      <div class="f-eq">N<sub>i</sub> / N<sub>0</sub> = (g<sub>i</sub> / g<sub>0</sub>) exp(−E<sub>i</sub> / kT)</div>
+      <div class="f-note">在通常原子化温度（&lt;3000 K）下，大多数元素第一共振线 λ &lt; 600 nm，<strong>N<sub>i</sub> / N<sub>0</sub> &lt; 10<sup>−3</sup>（无量纲比值）</strong>，激发态原子可忽略，基态原子数 N<sub>0</sub> ≈ 总原子数 N<sub>总</sub> ∝ c！这正是 AAS 灵敏度高且受温度波动影响小于 AES 的原因。</div>
+    </div>
+
+    <h2>4.2 谱线轮廓、四类变宽与峰值吸收条件 <span class="tag-must">必考</span></h2>
+    <table>
+      <thead>
+        <tr><th>变宽类型</th><th>物理成因</th><th>量级与影响</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="kp">自然宽度</span></td><td>无外界影响时的固有宽度（激发态平均寿命有限，测不准原理）</td><td>~10<sup>−5</sup> nm，可忽略</td></tr>
+        <tr><td><span class="kp">多普勒变宽（热变宽）</span></td><td>原子无规则热运动引起的多普勒频移</td><td>~10<sup>−3</sup> nm，<strong>主要制约因素</strong></td></tr>
+        <tr><td><span class="kp">压力变宽</span></td><td>碰撞引起：<strong>共振变宽</strong>（同种原子）+ <strong>洛伦兹变宽</strong>（异种气体粒子）</td><td>~10<sup>−3</sup> nm，与气压/原子密度正相关</td></tr>
+        <tr><td><span class="kp">场致变宽 / 自吸变宽</span></td><td>外电场/磁场及灯内自吸（电流过大时加剧）</td><td>一般较小，灯电流过高会显著变宽</td></tr>
+      </tbody>
+    </table>
+    <p><span class="kp">积分吸收 vs 峰值吸收（Walsh, 1955）：</span></p>
+    <div class="formula-box">
+      <div class="f-eq">积分吸收：∫K<sub>ν</sub>dν = (πe<sup>2</sup> / mc) N<sub>0</sub> f　　｜　　峰值吸收：A = K<sub>0</sub> N<sub>0</sub> l = k c</div>
+      <div class="f-note">直接测积分吸收需要极高分辨率单色器（成本极高）；用<strong>锐线光源以峰值吸收代替积分吸收必须满足两条件</strong>：① 发射线半宽度 Δν<sub>e</sub> <strong>远小于</strong>吸收线半宽度 Δν<sub>a</sub>；② 发射线与吸收线的<strong>中心频率完全重合</strong>。</div>
+    </div>
+
+    <h2>4.3 仪器核心：锐线光源、三类原子化器与狭缝 <span class="tag-must">必考</span></h2>
+    <h3>1）空心阴极灯 (HCL) 与光源调制</h3>
+    <ul>
+      <li><span class="kp">HCL 结构与原理：</span><span class="exp">玻璃管充低压惰性气体（Ne/Ar），<strong>空心圆筒阴极由待测元素金属制成</strong>，阳极为钨棒。加压后：电子撞击惰性气体电离 → 正离子轰击阴极 → 待测原子<strong>溅射</strong>出来 → 碰撞激发发射特征锐线光谱。</span></li>
+      <li><span class="kp">为何发射线很窄？</span><span class="exp">灯内温度低（多普勒变宽小）、气压低（压力变宽小）、原子密度低（自吸小）。</span></li>
+      <li><span class="kp">无极放电灯 (EDL)：</span><span class="exp">适用于 As、Se、Te、Sn 等易挥发低熔点元素，强度比 HCL 大几个数量级。</span></li>
+      <li><span class="kp">光源调制：</span><span class="exp">采用脉冲电调制或机械切光器产生交变光信号，检测器只放大交流信号，从而<strong>消除火焰/原子化器自身直流热发射干扰</strong>。</span></li>
+    </ul>
+    <h3>2）三类原子化器对比</h3>
+    <table>
+      <thead>
+        <tr><th>原子化器</th><th>温度 / 关键条件</th><th>优点</th><th>缺点与适用</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="kp">火焰原子化器</span>（预混合型）</td><td>乙炔-空气 2250℃；乙炔-N<sub>2</sub>O 2700℃；H<sub>2</sub>-空气 2050℃</td><td>操作简便、重现性好、基体干扰相对小</td><td>雾化效率仅 <strong>5%～10%</strong>，仅适液体试样</td></tr>
+        <tr><td><span class="kp">石墨炉原子化器</span></td><td>Ar 气保护 + 水冷，最高 3000℃</td><td>原子化效率高（<strong>灵敏度比火焰高 10～200 倍</strong>）、用量少(1~50 μL)、固液皆可</td><td>共存/背景干扰严重须校正、精密度略差、成本高</td></tr>
+        <tr><td><span class="kp">低温原子化器</span>（石英管）</td><td>氢化物法(NaBH<sub>4</sub> 还原 As/Sb/Se/Bi/Sn/Ge/Pb/Te)；冷原子法(SnCl<sub>2</sub> 还原 Hg)</td><td>气液分离大幅减少基体/化学干扰，灵敏度和准确度极高</td><td>仅适可生成挥发性氢化物或室温原子态的特定元素</td></tr>
+      </tbody>
+    </table>
+    <p><span class="kp">火焰三类型：</span><span class="exp">中性火焰（化学计量，稳，多数元素）；<strong>富燃火焰</strong>（燃气偏多，还原性，适难解离氧化物如 Cr、Mo）；<strong>贫燃火焰</strong>（助燃气偏多，氧化性，适易解离或易电离元素）。</span></p>
+    <p><span class="kp">石墨炉四步程序升温必背：</span><span class="exp">① <strong>干燥</strong>（~105℃，缓慢蒸干溶剂）→ ② <strong>灰化</strong>（300～1200℃，除去有机物和挥发性基体）→ ③ <strong>原子化</strong>（2400～3000℃，快速升温至原子态，<strong>停止通内部保护气</strong>以延长原子停留时间）→ ④ <strong>净化/除残</strong>（高温空烧消除记忆效应）。</span></p>
+    <blockquote>易错提醒：AAS 单色器光栅位于<strong>原子化器之后</strong>（与 UV-Vis 相反），避免强光和火焰直流辐射直接进检测器；光谱通带 <strong>W = D × S</strong>（倒线色散率 × 狭缝宽度），在能分开邻近非吸收线的前提下狭缝宜尽量宽以提升信噪比。</blockquote>
+
+    <h2>4.4 四类干扰效应与消除方法（高频大题） <span class="tag-must">必考</span></h2>
+    <table>
+      <thead>
+        <tr><th>干扰类型</th><th>产生原因与特征</th><th>消除方法（必记关键词）</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="kp">物理干扰</span></td><td>黏度、表面张力、密度变化影响雾化速率（无选择性）</td><td>配制组成相似标样、<strong>标准加入法</strong>、稀释法</td></tr>
+        <tr><td><span class="kp">化学干扰</span><br>（主要、有选择性）</td><td>与共存离子形成难解离化合物，如 PO<sub>4</sub><sup>3−</sup> 与 Ca 生成焦磷酸钙</td><td>① <strong>释放剂</strong>：与干扰物结合更牢释放待测物（如测 Ca 加 <strong>LaCl<sub>3</sub></strong>）；② <strong>保护剂</strong>：与待测物络合防被干扰物抢（如测 Ca 加 <strong>EDTA</strong>）；③ <strong>基体改进剂</strong>：如测海水 Cd 加 NH<sub>4</sub>NO<sub>3</sub>；④ 缓冲剂、提高火焰温度/富燃火焰</td></tr>
+        <tr><td><span class="kp">电离干扰</span></td><td>高温下易电离元素失去电子，基态原子减少</td><td>加<strong>消电离剂</strong>（更易电离碱金属如 KCl/CsCl，产生大量电子抑制电离平衡）</td></tr>
+        <tr><td><span class="kp">光谱干扰</span></td><td>① 谱线重叠 / 通带内非吸收线 / 直流发射；② <strong>背景吸收</strong>（分子吸收 + 光散射，石墨炉远高于火焰）</td><td>① 换分析线/化学分离/缩狭缝/光源交流调制；② <strong>三种背景校正法</strong>（见下）</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><span class="kp">邻近非共振线法：</span><span class="exp">用相邻非共振线只测背景吸收再相减；简单但背景随波长变化时准确度差。</span></li>
+      <li><span class="kp">连续光源法（氘灯法）：</span><span class="exp">锐线测总吸收、氘灯连续光同波长测背景并相减；<strong>仅适用于 &lt; 360 nm 紫外区</strong>。</span></li>
+      <li><span class="kp">塞曼效应法（Zeeman）：</span><span class="exp">外磁场使原子谱线分裂，利用偏振光分别测总吸收与背景；<strong>全波段适用、准确度最高</strong>，但灵敏度略有损失、仪器较贵。</span></li>
+    </ul>
+
+    <h2>4.5 实验条件、灵敏度指标与 AFS 三法对比 <span class="tag-freq">高频</span></h2>
+    <p><span class="kp">实验条件优化：</span><span class="exp">分析线（通常选主共振线；高含量或 &lt;200 nm 远紫外可选非共振线）、狭缝宽度（分得开前提下尽量宽）、<strong>灯电流</strong>（稳定前提下尽量低，取最大额定值的 1/2～2/3，预热 10～30 min，防自吸变宽与缩短寿命）、火焰高度/石墨炉程序。</span></p>
+    <div class="formula-box">
+      <div class="f-eq">灵敏度 S = dA/dc　｜　特征浓度（火焰）→ A = 0.0044 (1% 吸收)　｜　检出限 C<sub>L</sub> = 3 S<sub>b</sub> / S</div>
+      <div class="f-note">火焰法称<strong>特征浓度</strong>（μg/mL per 1% 吸收），石墨炉称<strong>特征质量</strong>（g per 1% 吸收）；特征浓度/质量<strong>越小越灵敏</strong>。</div>
+    </div>
+    <h3>AES vs AAS vs AFS（原子荧光光谱法）全景对比</h3>
+    <table>
+      <thead>
+        <tr><th>对比项</th><th>AES（发射）</th><th>AAS（吸收）</th><th>AFS（原子荧光）</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="kp">原理</span></td><td>热/电激发 → 自发发射</td><td>基态原子吸收特征共振光</td><td>光致激发 → 发射荧光（共振荧光最常用）</td></tr>
+        <tr><td><span class="kp">光源与光路</span></td><td>激发源即光源；平行光路</td><td>HCL 锐线光源；平行光路</td><td>HCL/EDL/激光；<strong>90° 直角光路</strong></td></tr>
+        <tr><td><span class="kp">定量关系</span></td><td>I = ac<sup>b</sup>（赛伯-罗马金）</td><td>A = kc</td><td>低浓度 I<sub>f</sub> = kc</td></tr>
+        <tr><td><span class="kp">核心优势</span></td><td>多元素同时测、线性宽</td><td>选择性好、精密度高、干扰少</td><td>灵敏度极高、线性宽，尤适 As/Sb/Bi/Hg/Se 等</td></tr>
+      </tbody>
+    </table>
+
+    <h2>4.6 高频自测 Checkpoint</h2>
+    <details class="checkpoint"><summary>Checkpoint 1 · 为什么 AAS 空心阴极灯电流不能调得过高？</summary>
+      <div class="cp-answer">
+        灯电流过高会：① 增加灯内温度与金属原子蒸气密度，导致<strong>多普勒变宽与自吸变宽加剧</strong>，发射线不再锐利，破坏峰值吸收前提、灵敏度下降且工作曲线弯曲；② 加速阴极损耗，显著缩短灯寿命。因此一般在保证放电稳定下取最大值的 1/2～2/3。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>Checkpoint 2 · 为什么石墨炉原子化阶段要“停气”，而灰化阶段要通氩气？</summary>
+      <div class="cp-answer">
+        灰化阶段通氩气可以迅速带走热解产生的烟雾与基体蒸气，降低背景吸收；原子化阶段短暂停止内气（停气）可<strong>延长待测基态原子在光路中的停留时间</strong>，显著提高峰高吸光度与灵敏度。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>Checkpoint 3 · 区分释放剂与保护剂：测 Ca 时遇 PO<sub>4</sub><sup>3−</sup> 干扰怎么选？</summary>
+      <div class="cp-answer">
+        <strong>释放剂（如 LaCl<sub>3</sub>）：</strong>主动去抓<strong>干扰物</strong>（La<sup>3+</sup> 与 PO<sub>4</sub><sup>3−</sup> 生成更难溶磷酸盐），把 Ca 释放出来。<br>
+        <strong>保护剂（如 EDTA）：</strong>主动去抓<strong>待测物</strong>（与 Ca 形成易热解络合物），隔绝干扰物靠近。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>Checkpoint 4 · 测定波长 422.7 nm 的 Ca 时背景很大，能用氘灯扣背景吗？</summary>
+      <div class="cp-answer">
+        <strong>不能！</strong>氘灯连续光源仅在 <strong>&lt; 360 nm 紫外区</strong>具有足够发射强度；422.7 nm 已属可见光区，必须采用<strong>塞曼效应法</strong>（或双波长钨灯/邻近非共振线）进行背景校正。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>Checkpoint 5 · 什么是 A = 0.0044？某元素特征浓度 0.05 μg/mL 与 0.2 μg/mL 谁更灵敏？</summary>
+      <div class="cp-answer">
+        透光率 T = 99%（即吸收 1%）时，A = −lg 0.99 ≈ <strong>0.0044</strong>。产生相同 1% 吸收所需浓度越小越灵敏，因此 <strong>0.05 μg/mL</strong> 比 0.2 μg/mL 灵敏 4 倍。
+      </div>
+    </details>
+  
+
+    <div class="next-cta no-print">
+
+      <div><strong>阶段 1 收官（Ch2–Ch4）：</strong>来一发包含 AAS 高频考点的综合闯关！</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn btn-primary" href="quiz-s1.html">⚔️ 阶段 1 综合闯关（Ch2–4）</a>
+        <a class="btn btn-teal" href="ch05.html">下一章：Ch5 UV-Vis →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="ac-footer">
+    《分析化学I-2（仪器分析）》独立复习站 · 暖纸张精读讲义（支持浏览器直接打印 A4，已脱敏零个人隐私）
+  </footer>
+
+  <script src="assets/quiz-hub.js"></script>
+  <script>
+    (function () {
+      const chId = "Ch4";
+      const btn = document.getElementById('btn-read-toggle');
+      if (!btn || !window.QuizHub) return;
+      function syncReadUi() {
+        const reads = QuizHub.getReadChapters ? QuizHub.getReadChapters() : {};
+        const done = Boolean(reads[chId] && reads[chId].read);
+        btn.textContent = done ? '✅ 已读（点击取消）' : '☐ 标记本章已读';
+        btn.className = done ? 'btn btn-ok' : 'btn';
+      }
+      btn.addEventListener('click', function () {
+        const reads = QuizHub.getReadChapters ? QuizHub.getReadChapters() : {};
+        const done = Boolean(reads[chId] && reads[chId].read);
+        QuizHub.markChapterRead(chId, !done);
+        syncReadUi();
+      });
+      syncReadUi();
+    })();
+  </script>
+</body>
+</html>

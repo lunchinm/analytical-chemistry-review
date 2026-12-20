@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ch9 电分析化学导论 · 分析化学I-2 复习站</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fdf6e3' stroke='%237c4d35' stroke-width='4'/%3E%3Cpath d='M24 12h16v5h-3v12l13 21c2 3.2-.3 7-4 7H18c-3.7 0-6-3.8-4-7l13-21V17h-3z' fill='%230f766e' fill-opacity='.18' stroke='%230f766e' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M20 42h24l5 8c1 1.6-.2 3.5-2 3.5H17c-1.8 0-3-1.9-2-3.5z' fill='%230f766e' fill-opacity='.65'/%3E%3Ccircle cx='28' cy='38' r='2.5' fill='%237c4d35'/%3E%3Ccircle cx='37' cy='34' r='2' fill='%237c4d35'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="ac-topbar no-print">
+    <div class="ac-breadcrumb">
+      <a href="index.html">← 返回总路线图</a>
+      <span>/</span>
+      <span>阶段 3：谱图核心与电化学基础</span>
+      <span>/</span>
+      <strong>Ch9 电化学导论</strong>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <button type="button" class="btn" id="btn-read-toggle">☐ 标记本章已读</button>
+      <a class="btn" href="formulas.html">📐 速查</a>
+      <a class="btn" href="exams.html">📝 原卷</a>
+      <a class="btn" href="wrongbook.html">📕 错题本</a>
+    </div>
+  </header>
+
+  <main>
+    <h1>Ch9 电分析化学导论</h1>
+
+    <div class="tldr">
+      <strong>一句话主线：</strong>电化学导论为第 10 章电位分析搭骨架——牢记<span class="kp">电池图解与 E<sub>电池</sub> = φ<sub>右</sub> − φ<sub>左</sub> + φ<sub>液接</sub></span>、<span class="kp">盐桥消除液接电位的原理</span>、<span class="kp">能斯特方程（25℃ 为 0.0592/n）</span>以及<span class="kp">参比电极 vs 四类金属指示电极</span>。
+    </div>
+
+    <h2>9.1 化学电池、电池图解与液接电位 <span class="tag-must">必考</span></h2>
+    <ul>
+      <li><span class="kp">原电池（Galvanic Cell）vs 电解池（Electrolytic Cell）：</span><span class="exp"><strong>原电池</strong>自发化学能→电能，阳极（−，左）氧化失电子，阴极（+，右）还原得电子，电子经外电路阳极→阴极（如 Zn + Cu<sup>2+</sup> → Zn<sup>2+</sup> + Cu）；<strong>电解池</strong>外加电源迫使非自发反应进行。</span></li>
+      <li><span class="kp">图解规则：</span><span class="exp">“左阳（氧化）右阴（还原）”，“<code>|</code>”表示相界面，“<code>‖</code>”表示盐桥，溶液须注明活度/浓度，气体反应需加惰性电极（Pt）导电。例：<code>(−) Zn | ZnSO<sub>4</sub>(a<sub>1</sub>) ‖ CuSO<sub>4</sub>(a<sub>2</sub>) | Cu (+)</code>。</span></li>
+    </ul>
+    <div class="formula-box">
+      <div class="f-eq">E<sub>电池</sub> = φ<sub>阴</sub> − φ<sub>阳</sub> + φ<sub>液接</sub> = φ<sub>右</sub> − φ<sub>左</sub> + φ<sub>液接</sub></div>
+      <div class="f-note">E &gt; 0 为原电池自发反应；E &lt; 0 为电解池。用盐桥后 φ<sub>液接</sub> ≈ 0，即可简写 E = φ<sub>右</sub> − φ<sub>左</sub>。</div>
+    </div>
+    <p><span class="kp">液接电位（φ<sub>液接</sub>）与盐桥作用：</span><span class="exp">两种不同组成或浓度的溶液接触界面上，因正负离子扩散速率不同（如 H<sup>+</sup> 远快于 Cl<sup>−</sup>）形成电荷分离与电位差，是电位法误差的主要来源。<strong>盐桥（U 形管 + 琼脂 + 饱和 KCl）：</strong>① 沟通内电路；② <strong>K<sup>+</sup> 与 Cl<sup>−</sup> 扩散速率相近</strong>（迁移数 ≈ 0.5），且高浓度饱和 KCl 主导界面扩散，使 φ<sub>液接</sub> 降至 ~1–2 mV 以内。若 K<sup>+</sup>/Cl<sup>−</sup> 干扰待测离子（如测 Cl<sup>−</sup> 或 Ag<sup>+</sup>），改用<strong>双液接盐桥</strong>（外套管填 NaNO<sub>3</sub> 或 LiAc）。</span></p>
+
+    <h2>9.2 双电层、标准/条件电位与能斯特方程 <span class="tag-must">必考</span></h2>
+    <p><span class="kp">双电层与两类电流：</span><span class="exp">电极插入溶液在 Å 级界面形成双电层（电容行为，产生<strong>非法拉第充电电流</strong>）；电极上发生电子交换氧化还原产生<strong>法拉第电流</strong>。</span></p>
+    <ul>
+      <li><span class="kp">标准氢电极 (SHE)：</span><span class="exp"><code>Pt | H<sub>2</sub>(100 kPa) | H<sup>+</sup>(a=1)</code>，人为规定 φ<sup>θ</sup> = <strong>0.0000 V</strong>。φ<sup>θ</sup> 越正→氧化态越易得电子（氧化性强）；越负→还原态还原性强。</span></li>
+      <li><span class="kp">条件电极电位 (φ<sup>θ</sup>′)：</span><span class="exp">实际工作中氧化态和还原态<strong>总浓度均为 1 mol/L</strong> 时的电位，综合考虑离子强度（活度系数 γ）、酸度及配位效应，比 φ<sup>θ</sup> 更贴近实测。</span></li>
+    </ul>
+    <div class="formula-box">
+      <div class="f-eq">φ = φ<sup>θ</sup> + (RT / nF) ln(a<sub>Ox</sub> / a<sub>Red</sub>)　　<u>25℃：</u> φ = φ<sup>θ</sup> + (0.0592 / n) lg(a<sub>Ox</sub> / a<sub>Red</sub>)</div>
+      <div class="f-note">完整电池：E = E<sup>θ</sup> − (0.0592/n) lg Q；平衡时 E=0 → <strong>E<sup>θ</sup> = (0.0592/n) lg K<sup>θ</sup></strong>。组合半反应：φ<sup>θ</sup><sub>A,C</sub> = (n<sub>1</sub>φ<sup>θ</sup><sub>A,B</sub> + n<sub>2</sub>φ<sup>θ</sup><sub>B,C</sub>)/(n<sub>1</sub> + n<sub>2</sub>)。</div>
+    </div>
+
+    <h2>9.3 传质方式、电极极化与两/三电极系统 <span class="tag-freq">高频</span></h2>
+    <table>
+      <thead>
+        <tr><th>传质方式</th><th>驱动力</th><th>分析中的控制与关键方程</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="kp">扩散</span></td><td>浓度梯度</td><td>定量基础（Cottrell 方程：i = nFAD<sub>0</sub><sup>1/2</sup>c<sub>0</sub> / (πt)<sup>1/2</sup>），需恒温 ±0.5℃</td></tr>
+        <tr><td><span class="kp">电迁移</span></td><td>电场作用</td><td>加大量惰性<strong>支持电解质</strong>（如 KCl）承担电流，消除待测离子迁移电流</td></tr>
+        <tr><td><span class="kp">对流</span></td><td>密度差/温度差/搅拌</td><td>极谱法靠静止溶液消除；加速传质时采用旋转圆盘/搅拌</td></tr>
+      </tbody>
+    </table>
+    <p><span class="kp">极化与过电位：</span><span class="exp">有电流通过时电极电位偏离平衡电位的现象；分为<strong>浓差极化</strong>（表面与本体浓度差，可加大面积/降电流/搅拌/升温减轻）和<strong>电化学/活化极化</strong>（电子传递慢）。过电位 η = |φ − φ<sub>eq</sub>|，使<strong>阴极更负、阳极更正</strong>。</span></p>
+    <p><span class="kp">两电极 vs 三电极系统：</span><span class="exp">电流极小（电位分析）用<strong>两电极</strong>（指示/工作 + 参比）；电流较大（伏安/极谱）用<strong>三电极</strong>（工作 + 参比 + <strong>辅助/对电极 Pt</strong>：工作与对电极走电流，工作与参比走高阻抗电位测量，保证参比电极零电流不极化）。</span></p>
+
+    <h2>9.4 参比电极、指示电极与四大电化学方法 <span class="tag-must">必考</span></h2>
+    <table>
+      <thead>
+        <tr><th>电极类别</th><th>典型代表</th><th>电位表达式 / 适用场景（25℃）</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>参比电极</td><td><span class="kp">SCE（饱和甘汞）</span></td><td><code>Hg|Hg<sub>2</sub>Cl<sub>2</sub>(s)|饱和 KCl</code>，φ = <strong>+0.2438 V</strong>（常用近似 0.242 V）</td></tr>
+        <tr><td>参比电极</td><td><span class="kp">饱和 Ag/AgCl</span></td><td><code>Ag|AgCl(s)|饱和 KCl</code>，φ = <strong>+0.2000 V</strong>（常用近似 0.199 V），更耐高温环保</td></tr>
+        <tr><td>第一类金属电极</td><td>Ag|Ag<sup>+</sup>、Zn|Zn<sup>2+</sup></td><td>φ = φ<sup>θ</sup> + (0.0592/n) lg a<sub>M<sup>n+</sup></sub>，直接响应金属阳离子</td></tr>
+        <tr><td>第二类金属电极</td><td>Ag|AgCl,Cl<sup>−</sup>、SCE</td><td>φ = φ<sup>θ</sup> − (0.0592/n) lg a<sub>X<sup>n−</sup></sub>，间接测阴离子（亦作参比电极）</td></tr>
+        <tr><td>第三类金属电极</td><td>Ag|Ag<sub>2</sub>C<sub>2</sub>O<sub>4</sub>,CaC<sub>2</sub>O<sub>4</sub>,Ca<sup>2+</sup></td><td>经两种同阴离子难溶盐测 Ca<sup>2+</sup> 等；另 Hg/Hg-EDTA 电极</td></tr>
+        <tr><td>零类（惰性）电极</td><td>Pt|Fe<sup>3+</sup>,Fe<sup>2+</sup>、Au</td><td>不参与反应，只传电子，指示氧化还原电位比</td></tr>
+        <tr><td>膜电极 / 修饰 / 微电极</td><td>pH 玻璃、ISE、CME、1 μm 碳纤维</td><td>无电子交换（离子交换产生膜电位）；微电极尺度 ≤25 μm，可做单细胞活体检测</td></tr>
+      </tbody>
+    </table>
+    <table>
+      <thead>
+        <tr><th>方法分类</th><th>测量电学参数</th><th>核心原理 / 特点</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="kp">电位分析法</span>（i=0 稳态）</td><td>电动势 E / 电位 φ</td><td>能斯特方程测活度（pH、F<sup>−</sup>）与电位滴定终点</td></tr>
+        <tr><td><span class="kp">伏安法 / 极谱法</span>（i≠0 暂态）</td><td>电流-电压（i–E 曲线）</td><td>滴汞电极为极谱，固体电极为伏安；溶出伏安检出限可达 10<sup>−11</sup> mol/L</td></tr>
+        <tr><td><span class="kp">电解与库仑法</span></td><td>电量 Q = I·t</td><td>法拉第定律：<strong>Q = n F m / M</strong>（须 100% 电流效率），基准高精度定量</td></tr>
+        <tr><td><span class="kp">电导分析法</span></td><td>电导 G / 电导率 κ</td><td>与总离子浓度相关，常用于水质监测与酸碱电导滴定</td></tr>
+      </tbody>
+    </table>
+    <blockquote>易错提醒：法拉第电解定律应写 <strong>m = (Q·M) / (n·F)</strong>（即 Q = nFm/M），不要把分子分母写反！</blockquote>
+
+    <h2>9.5 高频自测 Checkpoint</h2>
+    <details class="checkpoint"><summary>Checkpoint 1 · 为什么盐桥里常用饱和 KCl 而不是 NaCl 或 HCl？</summary>
+      <div class="cp-answer">
+        K<sup>+</sup> 与 Cl<sup>−</sup> 的<strong>离子迁移速率（迁移数）几乎相等（~0.5）</strong>，扩散不产生明显电荷分离；且饱和溶液浓度极高，界面扩散几乎全由 K<sup>+</sup>/Cl<sup>−</sup> 承担，有效消除液接电位。H<sup>+</sup> 远快于 Cl<sup>−</sup>，用 HCl 反而制造巨大液接电位。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>Checkpoint 2 · 用 Ag/AgCl 参比电极测定水样中 Ag<sup>+</sup> 或 Cl<sup>−</sup> 时有何风险？如何避免？</summary>
+      <div class="cp-answer">
+        参比电极渗漏的 Cl<sup>−</sup> 会与待测 Ag<sup>+</sup> 沉淀（或直接污染 Cl<sup>−</sup> 测值）！应改用<strong>双液接参比电极</strong>，外盐桥管改填不干扰的 NaNO<sub>3</sub>（或 LiAc）溶液。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>Checkpoint 3 · 写出 Zn-Cu 原电池图解表达式，并说明三电极系统为何要加辅助电极？</summary>
+      <div class="cp-answer">
+        图解：<code>(−) Zn | Zn<sup>2+</sup>(a<sub>1</sub>) ‖ Cu<sup>2+</sup>(a<sub>2</sub>) | Cu (+)</code>。<br>
+        三电极中大电流经<strong>工作电极–辅助电极（Pt）</strong>回路流过，参比电极仅接入高阻抗电压表几乎无电流通过，从而防止参比电极极化、保持参比电位恒定。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>Checkpoint 4 · 已知 25℃ 下电池反应 E<sup>θ</sup> = +0.592 V，转移电子数 n = 2，求平衡常数 K<sup>θ</sup>。</summary>
+      <div class="cp-answer">
+        E<sup>θ</sup> = (0.0592 / n) lg K<sup>θ</sup> → lg K<sup>θ</sup> = 0.592 × 2 / 0.0592 = 20 → <strong>K<sup>θ</sup> = 10<sup>20</sup></strong>。
+      </div>
+    </details>
+  
+
+    <div class="next-cta no-print">
+
+      <div><strong>下一步：</strong>进入重头戏 Ch10 电位分析法（含 14 页学习指导全精华与高频计算）！</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn btn-teal" href="ch10.html">下一章：Ch10 电位分析法 →</a>
+        <a class="btn" href="chrom-calc.html">🧮 色谱 + 电位计算专项馆</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="ac-footer">
+    《分析化学I-2（仪器分析）》独立复习站 · 暖纸张精读讲义（支持浏览器直接打印 A4，已脱敏零个人隐私）
+  </footer>
+
+  <script src="assets/quiz-hub.js"></script>
+  <script>
+    (function () {
+      const chId = "Ch9";
+      const btn = document.getElementById('btn-read-toggle');
+      if (!btn || !window.QuizHub) return;
+      function syncReadUi() {
+        const reads = QuizHub.getReadChapters ? QuizHub.getReadChapters() : {};
+        const done = Boolean(reads[chId] && reads[chId].read);
+        btn.textContent = done ? '✅ 已读（点击取消）' : '☐ 标记本章已读';
+        btn.className = done ? 'btn btn-ok' : 'btn';
+      }
+      btn.addEventListener('click', function () {
+        const reads = QuizHub.getReadChapters ? QuizHub.getReadChapters() : {};
+        const done = Boolean(reads[chId] && reads[chId].read);
+        QuizHub.markChapterRead(chId, !done);
+        syncReadUi();
+      });
+      syncReadUi();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ch6 分子发光分析法 · 分析化学I-2 复习站</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fdf6e3' stroke='%237c4d35' stroke-width='4'/%3E%3Cpath d='M24 12h16v5h-3v12l13 21c2 3.2-.3 7-4 7H18c-3.7 0-6-3.8-4-7l13-21V17h-3z' fill='%230f766e' fill-opacity='.18' stroke='%230f766e' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M20 42h24l5 8c1 1.6-.2 3.5-2 3.5H17c-1.8 0-3-1.9-2-3.5z' fill='%230f766e' fill-opacity='.65'/%3E%3Ccircle cx='28' cy='38' r='2.5' fill='%237c4d35'/%3E%3Ccircle cx='37' cy='34' r='2' fill='%237c4d35'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="ac-topbar no-print">
+    <div class="ac-breadcrumb">
+      <a href="index.html">← 返回总路线图</a>
+      <span>/</span>
+      <span>阶段 2：分子电子光谱</span>
+      <span>/</span>
+      <strong>Ch6 分子发光</strong>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <button type="button" class="btn" id="btn-read-toggle">☐ 标记本章已读</button>
+      <a class="btn" href="formulas.html">📐 速查</a>
+      <a class="btn" href="exams.html">📝 原卷</a>
+      <a class="btn" href="wrongbook.html">📕 错题本</a>
+    </div>
+  </header>
+
+  <main>
+    <h1>Ch6 分子发光分析法</h1>
+
+    <div class="tldr">
+      <strong>一句话主线：</strong>分子发光包含<span class="kp">荧光、磷光（光致发光）</span>和<span class="kp">化学发光（反应供能）</span>。期末必拿分四大块：<span class="kp">Jablonski 能级图（4 非辐射 + 2 辐射）</span>、<span class="kp">荧光三大特征</span>、<span class="kp">量子产率 Φ<sub>f</sub> 与结构/外部影响因素</span>、<span class="kp">定量 I<sub>f</sub> = 2.3Φ<sub>f</sub>I<sub>0</sub>εbc 与 90° 直角光路</span>。
+    </div>
+
+    <h2>6.1 Jablonski 能级图：荧光与磷光的产生 <span class="tag-must">必考</span></h2>
+    <p><span class="kp">单重态 (S) 与三重态 (T)：</span><span class="exp"><strong>S<sub>0</sub></strong>（基态）、S<sub>1</sub>/S<sub>2</sub>（激发单重态）中所有电子自旋配对；<strong>T<sub>1</sub>/T<sub>2</sub></strong>（激发三重态）含两个自旋平行不配对电子，能级比同级单重态略低（更稳定）。<strong>S<sub>0</sub> → S<sub>1</sub>/S<sub>2</sub> 为允许跃迁</strong>，S<sub>0</sub> → T<sub>1</sub> 为自旋禁阻跃迁（概率极小）。</span></p>
+    <table>
+      <thead>
+        <tr><th>去激发类别</th><th>具体过程</th><th>跃迁特征与结果</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>非辐射（1）</td><td><span class="kp">振动弛豫 (VR)</span></td><td>同一电子态内碰撞传热回到该态最低振动能级（如 S<sub>1</sub>* → S<sub>1</sub><sup>v=0</sup>）</td></tr>
+        <tr><td>非辐射（2）</td><td><span class="kp">内转换 (IC)</span></td><td><strong>同种多重态间</strong>非辐射跃迁（如 S<sub>2</sub> → S<sub>1</sub>、T<sub>2</sub> → T<sub>1</sub>）</td></tr>
+        <tr><td>非辐射（3）</td><td><span class="kp">外转换 (EC)</span></td><td>激发态与溶剂/溶质碰撞以热能散失——发光竞争过程，导致<strong>猝灭</strong></td></tr>
+        <tr><td>非辐射（4）</td><td><span class="kp">系间穿越 (ISC)</span></td><td><strong>不同多重态间</strong>非辐射跃迁（如 S<sub>1</sub> → T<sub>1</sub>、T<sub>1</sub> → S<sub>0</sub>），伴随自旋反转，概率较低</td></tr>
+        <tr><td>辐射（1）</td><td><span class="kp">荧光 (Fluorescence)</span></td><td><strong>S<sub>1</sub>(v=0) → S<sub>0</sub>(各振动能级)</strong>；寿命 <strong>10<sup>−9</sup>～10<sup>−7</sup> s</strong>，光照移走立即消失</td></tr>
+        <tr><td>辐射（2）</td><td><span class="kp">磷光 (Phosphorescence)</span></td><td><strong>T<sub>1</sub>(v=0) → S<sub>0</sub>(各振动能级)</strong>；寿命 <strong>10<sup>−4</sup>～10 s</strong> 或更长，有“后发光”现象</td></tr>
+      </tbody>
+    </table>
+
+    <h2>6.2 荧光激发与发射光谱的三大特征 <span class="tag-must">必考</span></h2>
+    <table>
+      <thead>
+        <tr><th>三大特征</th><th>实验现象</th><th>物理本质原因</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="kp">1. 斯托克斯位移</span></td><td>荧光发射波长<strong>总比激发波长更长</strong>（λ<sub>em</sub> &gt; λ<sub>ex</sub>）</td><td>振动弛豫与内转换损耗了部分能量，发射光能量 ΔE 更小</td></tr>
+        <tr><td><span class="kp">2. 形状与 λ<sub>ex</sub> 无关</span></td><td>换不同激发波长照射，荧光光谱形状不变</td><td>无论最初跃迁到哪个激发高能级，荧光<strong>总是从 S<sub>1</sub> 最低振动能级</strong>出发回 S<sub>0</sub>（Kasha 规则）</td></tr>
+        <tr><td><span class="kp">3. 镜像对称</span></td><td>激发光谱（吸收）与发射光谱大致呈镜像对称</td><td>基态 S<sub>0</sub> 与激发态 S<sub>1</sub> 的各振动能级间隔非常相近</td></tr>
+      </tbody>
+    </table>
+
+    <h2>6.3 发光参数：寿命与量子产率 <span class="tag-freq">高频</span></h2>
+    <div class="formula-box">
+      <div class="f-eq">τ<sub>f</sub> = 1 / (k<sub>f</sub> + ΣK)　　｜　　Φ<sub>f</sub> = k<sub>f</sub> / (k<sub>f</sub> + ΣK) &lt; 1　　｜　　ln I<sub>0</sub> − ln I<sub>t</sub> = t / τ</div>
+      <div class="f-note"><strong>荧光参比法测量子产率：</strong>Φ<sub>u</sub> = Φ<sub>s</sub> · (F<sub>u</sub> · A<sub>s</sub>) / (F<sub>s</sub> · A<sub>u</sub>)；<strong>磷光量子产率：</strong>Φ<sub>p</sub> = Φ<sub>st</sub> · k<sub>p</sub> / (k<sub>p</sub> + ΣK<sub>j</sub>)（Φ<sub>st</sub> 为系间穿越产率）。典型值：罗丹明 B 0.97、荧光素 0.92、曙红 0.19、萘 0.12。</div>
+    </div>
+
+    <h2>6.4 影响荧光 / 磷光强度的结构与外部因素 <span class="tag-must">必考</span></h2>
+    <p><span class="kp">发荧光的两个必要条件：</span><span class="exp">① 具有较强的 UV-Vis 吸收（ε 大）；② 具有一定的荧光量子产率 Φ<sub>f</sub>（辐射胜过非辐射）。</span></p>
+    <table>
+      <thead>
+        <tr><th>类别</th><th>影响因素</th><th>对荧光 / 磷光的影响</th><th>作用机理</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>结构</td><td><span class="kp">共轭 π 键体系 ↑</span></td><td>λ<sub>em</sub> 红移、强度 ↑</td><td>π 电子离域，能级差减小，跃迁概率增大</td></tr>
+        <tr><td>结构</td><td><span class="kp">刚性平面结构 ↑</span></td><td>效率显著 ↑（<strong>芴 Φ=1.0 vs 联苯 Φ=0.2</strong>）</td><td>限制振动转动自由度，大幅降低非辐射内转换</td></tr>
+        <tr><td>结构</td><td><span class="kp">给电子取代基</span>（—OH, —OR, —NH<sub>2</sub>）</td><td>荧光增强</td><td>n–π 共轭增大离域度</td></tr>
+        <tr><td>结构</td><td><span class="kp">吸电子取代基</span>（—COOH, —NO<sub>2</sub>, —SH）</td><td>荧光减弱甚至猝灭</td><td>引入 n→π* 禁阻跃迁，加剧 S<sub>1</sub>→T<sub>1</sub> 系间穿越</td></tr>
+        <tr><td>结构</td><td><span class="kp">重原子效应</span>（Br、I、重金属）</td><td><strong>荧光 ↓、磷光 ↑</strong></td><td>增强自旋-轨道耦合，加速系间穿越（ISC）</td></tr>
+        <tr><td>外部</td><td><span class="kp">溶剂极性 ↑</span></td><td>π→π* 红移、强度 ↑</td><td>若涉氢键与 n→π* 则可能蓝移</td></tr>
+        <tr><td>外部</td><td><span class="kp">pH</span></td><td>显著改变强度/波长</td><td>改变弱酸碱解离形态（如苯胺 pH 5～12 有荧光，强酸成铵离子无）</td></tr>
+        <tr><td>外部</td><td><span class="kp">温度 ↑ / 黏度 ↑</span></td><td>温度 ↑ → 强度 ↓；黏度 ↑ → 强度 ↑</td><td>高温加剧碰撞失活；高黏度抑制转动与碰撞</td></tr>
+        <tr><td>外部</td><td><span class="kp">猝灭剂</span>（O<sub>2</sub>、卤离子、重金属）</td><td>强度 ↓</td><td><strong>动态猝灭</strong>（激发态碰撞）；<strong>静态猝灭</strong>（基态络合不发光）</td></tr>
+        <tr><td>外部</td><td><span class="kp">散射光与内滤作用</span></td><td>拉曼散射干扰；内滤使强度 ↓</td><td>高浓度自吸或共存物吸收激发/发射光；换 λ<sub>ex</sub> 避拉曼峰</td></tr>
+      </tbody>
+    </table>
+
+    <h2>6.5 定量公式、荧光仪 90° 光路与化学发光 (CL) <span class="tag-must">必考</span></h2>
+    <div class="formula-box">
+      <div class="f-eq">稀溶液（εbc &lt; 0.05）：I<sub>f</sub> = 2.3 Φ<sub>f</sub> · I<sub>0</sub> · ε b c = K c　　｜　　I<sub>p</sub> = 2.3 Φ<sub>st</sub> Φ<sub>p</sub> · I<sub>0</sub> · ε b c</div>
+      <div class="f-note"><strong>为何荧光灵敏度比 UV-Vis 高 2～4 个数量级？</strong>① 荧光在<strong>暗背景</strong>下直接测极微弱发射光 I<sub>f</sub>，而非测强光 I<sub>0</sub> 与 I 的微小差值；② 可直接<strong>增强激发光强 I<sub>0</sub></strong>（如用激光）线性放大信号！浓度过高时因自吸/内滤作用曲线会弯曲甚至下降。</div>
+    </div>
+    <table>
+      <thead>
+        <tr><th>核心部件</th><th>荧光分光光度计</th><th>与 UV-Vis 光度计关键区别</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="kp">光路排布</span></td><td><strong>光源 → 激发单色器 → 样品 → 90° 直角 → 发射单色器 → 检测器</strong></td><td>UV-Vis 为 180° 直线；90° 角避免强激发光与透射光直冲检测器</td></tr>
+        <tr><td><span class="kp">光源</span></td><td>高强<strong>氙灯</strong>（400～800 nm 连续+锐线）或高压汞灯</td><td>UV-Vis 为氘灯+卤钨灯；荧光靠增强 I<sub>0</sub> 提升灵敏度</td></tr>
+        <tr><td><span class="kp">单色器</span></td><td><strong>2 个</strong>光栅单色器（激发 + 发射）</td><td>UV-Vis 仅 1 个（在样品池前）</td></tr>
+        <tr><td><span class="kp">样品池</span></td><td><strong>四壁透明</strong>熔融石英池</td><td>UV-Vis 仅两壁透明（玻璃或石英）</td></tr>
+        <tr><td><span class="kp">检测器 / 附件</span></td><td>高敏 PMT（蓝敏/红敏）或 CCD；测磷光需杜瓦瓶/磷光镜/脉冲门控</td><td>要求更高的暗背景灵敏度</td></tr>
+      </tbody>
+    </table>
+    <p><span class="kp">化学发光分析 (CL)：</span><span class="exp">由化学反应供能产生激发态发光。<strong>三要素：</strong>① 放能足够（多为氧化还原）；② 能量有效转化为激发态而非热耗散；③ 辐射跃迁或转移概率高。效率 <strong>φ<sub>CL</sub> = φ<sub>CE</sub> × φ<sub>EM</sub></strong>，定量 <strong>I<sub>CL</sub>(t) = φ<sub>CL</sub> · dc/dt</strong>。代表体系：液相<strong>鲁米诺 + H<sub>2</sub>O<sub>2</sub></strong>（λ<sub>max</sub> = 425 nm 蓝光，φ<sub>CL</sub>=0.01~0.05）；最大仪器特色是<strong>无需光源和单色器</strong>（样品池→滤光片→检测器），彻底无散射光干扰。</span></p>
+    <p><span class="kp">前沿拓展：</span><span class="exp">激光诱导荧光 (LIF，单分子检测)、时间分辨荧光 (TRFIA，借寿命差避短寿命背景)、室温磷光 (RTP，有序介质+重原子+通氮除氧)、化学发光免疫分析 (CLIA，临床广泛应用)。</span></p>
+
+    <h2>6.6 高频自测 Checkpoint</h2>
+    <details class="checkpoint"><summary>Checkpoint 1 · 荧光、磷光与化学发光的能量来源及寿命差异？</summary>
+      <div class="cp-answer">
+        荧光与磷光都是<strong>光致发光</strong>；荧光是 S<sub>1</sub>→S<sub>0</sub>（自旋允许，10<sup>−9</sup>～10<sup>−7</sup> s，无后发光）；磷光是 T<sub>1</sub>→S<sub>0</sub>（自旋禁阻，10<sup>−4</sup>～10 s，有明显后发光）；化学发光由<strong>化学反应释放的化学能</strong>激发，仪器无需光源与单色器。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>Checkpoint 2 · 为什么芴的荧光量子产率高达 1.0，而结构类似的联苯只有 0.2？</summary>
+      <div class="cp-answer">
+        芴分子中一个亚甲基桥将两个苯环锁死在<strong>刚性共平面结构</strong>中，大大限制了分子内部转动与振动自由度，抑制了非辐射跃迁（内转换/碰撞失活）；而联苯两个苯环可绕单键自由旋转，非辐射能量损失大。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>Checkpoint 3 · 溶液中引入溴/碘原子或顺磁性 O<sub>2</sub>，荧光会如何变化？</summary>
+      <div class="cp-answer">
+        引入 Br/I 等<strong>重原子</strong>会增强自旋-轨道耦合，加速 S<sub>1</sub>→T<sub>1</sub> 系间穿越，导致<strong>荧光减弱、磷光增强</strong>；通入 <strong>O<sub>2</sub></strong> 是典型猝灭剂，会引起严重动态猝灭（尤其彻底杀死室温磷光，故测磷光前须通 N<sub>2</sub> 除氧）。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>Checkpoint 4 · 为什么荧光定量公式要求 εbc &lt; 0.05 稀溶液条件？</summary>
+      <div class="cp-answer">
+        该公式是从 I<sub>f</sub> = Φ<sub>f</sub> I<sub>0</sub>(1 − 10<sup>−εbc</sup>) 对 εbc 做一阶泰勒展开得到的（1 − e<sup>−2.3εbc</sup> ≈ 2.3εbc）；浓度过高时展开误差变大，且发生<strong>自吸和内滤作用</strong>，荧光强度不再线性增大甚至反降。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>Checkpoint 5 · 荧光光谱仪的样品池为何必须四面透明？为何与 UV-Vis 光路夹角是 90°？</summary>
+      <div class="cp-answer">
+        荧光向空间各向同性发射，检测器安装在与入射光垂直的 <strong>90° 方向</strong>，可最大限度避开强透射激发光直射，保证暗背景高灵敏度；因为激发光从正面射入、发射光从侧面 90° 射出，至少需要相邻双面（通常做成四壁）光学透明的石英比色皿。
+      </div>
+    </details>
+  
+
+    <div class="next-cta no-print">
+
+      <div><strong>阶段 2 收官（Ch5–Ch6）：</strong>立即检验电子光谱 + 分子发光掌握度！</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn btn-primary" href="quiz-s2.html">⚔️ 阶段 2 综合闯关（Ch5–6）</a>
+        <a class="btn btn-teal" href="ch07.html">下一章：Ch7 红外与拉曼（30 分核心）→</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="ac-footer">
+    《分析化学I-2（仪器分析）》独立复习站 · 暖纸张精读讲义（支持浏览器直接打印 A4，已脱敏零个人隐私）
+  </footer>
+
+  <script src="assets/quiz-hub.js"></script>
+  <script>
+    (function () {
+      const chId = "Ch6";
+      const btn = document.getElementById('btn-read-toggle');
+      if (!btn || !window.QuizHub) return;
+      function syncReadUi() {
+        const reads = QuizHub.getReadChapters ? QuizHub.getReadChapters() : {};
+        const done = Boolean(reads[chId] && reads[chId].read);
+        btn.textContent = done ? '✅ 已读（点击取消）' : '☐ 标记本章已读';
+        btn.className = done ? 'btn btn-ok' : 'btn';
+      }
+      btn.addEventListener('click', function () {
+        const reads = QuizHub.getReadChapters ? QuizHub.getReadChapters() : {};
+        const done = Boolean(reads[chId] && reads[chId].read);
+        QuizHub.markChapterRead(chId, !done);
+        syncReadUi();
+      });
+      syncReadUi();
+    })();
+  </script>
+</body>
+</html>

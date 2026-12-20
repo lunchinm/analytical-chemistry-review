@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ch15 高效液相色谱（HPLC）与毛细管电泳（CE）概览 · 分析化学I-2 复习站</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fdf6e3' stroke='%237c4d35' stroke-width='4'/%3E%3Cpath d='M24 12h16v5h-3v12l13 21c2 3.2-.3 7-4 7H18c-3.7 0-6-3.8-4-7l13-21V17h-3z' fill='%230f766e' fill-opacity='.18' stroke='%230f766e' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M20 42h24l5 8c1 1.6-.2 3.5-2 3.5H17c-1.8 0-3-1.9-2-3.5z' fill='%230f766e' fill-opacity='.65'/%3E%3Ccircle cx='28' cy='38' r='2.5' fill='%237c4d35'/%3E%3Ccircle cx='37' cy='34' r='2' fill='%237c4d35'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="ac-topbar no-print">
+    <div class="ac-breadcrumb">
+      <a href="index.html">← 返回总路线图</a>
+      <span>/</span>
+      <span>阶段 4：色谱分析与分子质谱</span>
+      <span>/</span>
+      <strong>Ch15 HPLC / CE</strong>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <button type="button" class="btn" id="btn-read-toggle">☐ 标记本章已读</button>
+      <a class="btn" href="formulas.html">📐 速查</a>
+      <a class="btn" href="exams.html">📝 原卷</a>
+      <a class="btn" href="wrongbook.html">📕 错题本</a>
+    </div>
+  </header>
+
+  <main>
+    <h1>Ch15 高效液相色谱（HPLC）与毛细管电泳（CE）概览</h1>
+
+    <div class="tldr">
+      <strong>一句话主线：</strong>HPLC 突破 GC 沸点限制，专治<strong>高沸点、强极性、大分子、热不稳定</strong>样品（液体流动相不仅运载还主动参与选择性调节！）。重点吃透：<span class="kp">速率方程中 B/u 项可忽略</span>、<span class="kp">正相 vs 反相（ODS C<sub>18</sub>）机制与出峰顺序</span>、<span class="kp">溶剂极性 P′ 与梯度洗脱</span>、<span class="kp">通用/专属检测器</span>及<span class="kp">CE 电泳基础</span>。
+    </div>
+
+    <h2>15.1 HPLC 特点与速率理论差异 <span class="tag-must">必考</span></h2>
+    <p><span class="kp">HPLC vs GC 四大差异：</span><span class="exp">① 流动相是高压液体（可溶解即可测，覆盖占有机化合物 ~80% 的高沸/热敏样）；② <strong>流动相参与竞争作用，调配比例即可极大调节 k 与 α</strong>；③ 室温操作、易定量回收做制备纯化；④ 不足是<strong>缺少像 FID 那样超高灵敏度的通用检测器</strong>。</span></p>
+    <div class="formula-box">
+      <div class="f-eq">HPLC 速率方程：H = A + C<sub>s</sub> u + C<sub>m</sub> u　　（因液体中扩散系数 D<sub>m</sub> 比气体小约 10<sup>4</sup>～10<sup>5</sup> 倍，<strong>纵向扩散 B/u 项可忽略！</strong>）</div>
+      <div class="f-note">提高柱效的关键在于使用<strong>极细均匀的固定相颗粒（如 3～5 μm 全多孔硅胶）</strong>以降低 A 与 C<sub>m</sub>，但也带来高压降，故必须配高压输液泵（高压梯度双泵 / 低压梯度单泵+比例阀）。</div>
+    </div>
+
+    <h2>15.2 正相键合相 vs 反相键合相（C<sub>18</sub> / ODS）核心对比 <span class="tag-must">必考</span></h2>
+    <table>
+      <thead>
+        <tr><th>对比维度</th><th>正相 HPLC (NP-HPLC)</th><th>反相 HPLC (RP-HPLC，当今主流！)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="kp">固定相与流动相极性</span></td><td><strong>固定相极性 &gt; 流动相极性</strong></td><td><strong>固定相极性 &lt; 流动相极性</strong></td></tr>
+        <tr><td><span class="kp">典型固定相</span></td><td>硅胶、氰基 (–CN)、氨基 (–NH<sub>2</sub>)、二醇基</td><td><strong>ODS（C<sub>18</sub> 十八烷基硅烷键合硅胶）</strong>、C<sub>8</sub>、苯基</td></tr>
+        <tr><td><span class="kp">典型流动相</span></td><td>正己烷 + 少量极性调节剂（氯仿/醇）</td><td><strong>甲醇/水、乙腈/水</strong>（可加缓冲盐调 pH 或离子对试剂）</td></tr>
+        <tr><td><span class="kp">出峰顺序</span></td><td><strong>极性小的先出，极性大的后出</strong></td><td><strong>极性大的先出，极性小的（疏水性强）后出</strong></td></tr>
+        <tr><td><span class="kp">增大流动相极性 P′</span></td><td>洗脱能力<strong>增强</strong>，k 变小，出峰更快</td><td>洗脱能力<strong>减弱</strong>，k 变大，出峰变慢！（<strong>水极性最强=弱洗脱剂</strong>）</td></tr>
+        <tr><td><span class="kp">适用样品</span></td><td>脂溶性维生素、结构异构体、中等极性样</td><td>极广（药物、生物分子、极性/弱极性样）；可配<strong>离子抑制/离子对</strong></td></tr>
+      </tbody>
+    </table>
+    <p><span class="kp">溶剂极性参数 P′ 与二元混合计算（课件第 23 页原例）：</span><span class="exp">P′ = φ<sub>A</sub>P<sub>A</sub>′ + φ<sub>B</sub>P<sub>B</sub>′；反相中每增大 2 单位 P′，k 增大约 10 倍 → <strong>lg(k<sub>2</sub>/k<sub>1</sub>) = (P<sub>2</sub>′ − P<sub>1</sub>′) / 2</strong>。例如 30% MeOH (P′=5.1) + 70% H<sub>2</sub>O (P′=10.2) 时 k<sub>1</sub>=72.1，欲使 k<sub>2</sub>=5，需降至 P<sub>2</sub>′≈6.38 → 改为 <strong>75% 甲醇 + 25% 水</strong>！</span></p>
+
+    <h2>15.3 梯度洗脱、其他模式与检测器分类 <span class="tag-must">必考</span></h2>
+    <ul>
+      <li><span class="kp">梯度洗脱：</span><span class="exp">在一个分析周期内按程序<strong>连续改变流动相极性/组成</strong>（类似 GC 的程序升温！），解决“一般洗脱问题”，让宽极性范围混合物中早出峰不挤堆、晚出峰不拖宽且分析更省时。分<strong>高压梯度</strong>（双泵）与<strong>低压梯度</strong>（单泵+四元比例阀）。</span></li>
+      <li><span class="kp">其他分离模式：</span><span class="exp">① <strong>空间排阻 SEC/GPC</strong>（大分子先出，MW 100～10<sup>5</sup>）；② <strong>离子交换 IEC</strong>（磺酸基换阳离子、季铵盐换阴离子）；③ <strong>离子色谱 IC</strong>（分离柱后加<strong>抑制柱</strong>降低流动相高背景电导，将 M<sup>+</sup> 转 OH<sup>−</sup> 提升灵敏度！）；④ <strong>亲和色谱</strong>（抗原-抗体/酶-底物特异性识别）。</span></li>
+      <li><span class="kp">HPLC 检测器：</span><span class="exp"><strong>通用型</strong>——<strong>示差折光检测器 (RID)</strong>（不能做梯度洗脱！灵敏度较低）、<strong>蒸发光散射检测器 (ELSD)</strong>（可梯度）；<strong>专属型</strong>——<strong>紫外-可见 (UV-Vis/DAD)</strong>（最常用）、<strong>荧光 (FLD)</strong>（极灵敏）、<strong>安培电化学检测器</strong>。</span></li>
+    </ul>
+
+    <h2>15.4 第 16 章毛细管电泳（CE）快速概览 <span class="tag-info">了解</span></h2>
+    <p><span class="exp">以熔融石英毛细管为通道、<strong>高压直流电场</strong>为驱动力的新型液相分离技术，使分析步入<strong>纳升（nL）</strong>尺度甚至单细胞/单分子分离。原理是不同带电粒子因<strong>大小与电荷比（荷质比/迁移率）不同</strong>在电解液中以不同速率向相反电极迁移。基本组成：毛细管 + 两端缓冲液池与电极 + 高压电源 + 检测器 + 数据系统。</span></p>
+
+    <h2>15.5 末页随堂真题与 Checkpoint</h2>
+    <details class="checkpoint" open><summary>随堂题 1 · HPLC 中既常用作固定相又常用作键合相基体的物质是？</summary>
+      <div class="cp-answer">选项：A. 分子筛　B. <strong>硅胶</strong>　C. 氧化铝　D. 活性炭 → 答案：<strong>B（硅胶）</strong>。表面硅羟基 (–Si–OH) 既可直接做吸附固定相，也能与 C<sub>18</sub>H<sub>37</sub>SiCl<sub>3</sub> 反应制备 ODS 键合相。</div>
+    </details>
+    <details class="checkpoint" open><summary>随堂题 2 · HPLC 中属于通用型检测器的是？</summary>
+      <div class="cp-answer">选项：A. 紫外检测器　B. <strong>示差折光检测器 (RID)</strong>　C. 热导检测器　D. 荧光检测器 → 答案：<strong>B（示差折光检测器）</strong>。</div>
+    </details>
+    <details class="checkpoint" open><summary>随堂题 3 · 欲使微量杂质苯胺先于邻氨基苯酚出峰，应选哪组固定相/流动相？</summary>
+      <div class="cp-answer">
+        苯胺极性 <strong>小于</strong> 邻氨基苯酚（少一个强极性 –OH）。欲让<strong>极性小的先出峰</strong>，必须选<strong>正相色谱</strong>：固定相选<strong>硅胶</strong>，流动相选<strong>异丙醚–己烷</strong>！
+      </div>
+    </details>
+    <details class="checkpoint" open><summary>随堂题 4 · ODS 柱 + 甲醇-水测四种苯并二氮杂苯，判断出峰顺序！</summary>
+      <div class="cp-answer">
+        ODS 为反相色谱，<strong>极性越大 k 越小、越先出峰</strong>。含 –OH 且无 –CH<sub>3</sub> 疏水基者（4）极性最大最先出，其次为含 –OH 与 –CH<sub>3</sub>（2），再其次无 –OH 无 –CH<sub>3</sub>（3），最后无 –OH 有 –CH<sub>3</sub>（1）→ 顺序 <strong>4 → 2 → 3 → 1</strong>。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>Checkpoint 5 · 为什么示差折光检测器 (RID) 一般不能配合梯度洗脱使用？</summary>
+      <div class="cp-answer">
+        RID 测量的是流出液与参比液之间的<strong>折光率微差</strong>；梯度洗脱时流动相组成随时间持续变化导致本身折光率不断剧烈漂移，基线完全失控无法稳定积分。梯度洗脱通常配 UV、FLD 或 ELSD。
+      </div>
+    </details>
+  
+
+    <div class="next-cta no-print">
+
+      <div><strong>下一步：</strong>进入三大谱图压轴大将——Ch17 分子质谱法（含 100 分原卷入口）！</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn btn-teal" href="ch17.html">下一章：Ch17 分子质谱 MS →</a>
+        <a class="btn" href="quiz-s4.html">⚔️ 阶段 4 综合闯关</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="ac-footer">
+    《分析化学I-2（仪器分析）》独立复习站 · 暖纸张精读讲义（支持浏览器直接打印 A4，已脱敏零个人隐私）
+  </footer>
+
+  <script src="assets/quiz-hub.js"></script>
+  <script>
+    (function () {
+      const chId = "Ch15";
+      const btn = document.getElementById('btn-read-toggle');
+      if (!btn || !window.QuizHub) return;
+      function syncReadUi() {
+        const reads = QuizHub.getReadChapters ? QuizHub.getReadChapters() : {};
+        const done = Boolean(reads[chId] && reads[chId].read);
+        btn.textContent = done ? '✅ 已读（点击取消）' : '☐ 标记本章已读';
+        btn.className = done ? 'btn btn-ok' : 'btn';
+      }
+      btn.addEventListener('click', function () {
+        const reads = QuizHub.getReadChapters ? QuizHub.getReadChapters() : {};
+        const done = Boolean(reads[chId] && reads[chId].read);
+        QuizHub.markChapterRead(chId, !done);
+        syncReadUi();
+      });
+      syncReadUi();
+    })();
+  </script>
+</body>
+</html>

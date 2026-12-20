@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ch13 色谱法导论（塔板 / 速率 / 分离度 / 定量计算） · 分析化学I-2 复习站</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fdf6e3' stroke='%237c4d35' stroke-width='4'/%3E%3Cpath d='M24 12h16v5h-3v12l13 21c2 3.2-.3 7-4 7H18c-3.7 0-6-3.8-4-7l13-21V17h-3z' fill='%230f766e' fill-opacity='.18' stroke='%230f766e' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M20 42h24l5 8c1 1.6-.2 3.5-2 3.5H17c-1.8 0-3-1.9-2-3.5z' fill='%230f766e' fill-opacity='.65'/%3E%3Ccircle cx='28' cy='38' r='2.5' fill='%237c4d35'/%3E%3Ccircle cx='37' cy='34' r='2' fill='%237c4d35'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="ac-topbar no-print">
+    <div class="ac-breadcrumb">
+      <a href="index.html">← 返回总路线图</a>
+      <span>/</span>
+      <span>阶段 4：色谱分析与分子质谱</span>
+      <span>/</span>
+      <strong>Ch13 色谱导论</strong>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <button type="button" class="btn" id="btn-read-toggle">☐ 标记本章已读</button>
+      <a class="btn" href="formulas.html">📐 速查</a>
+      <a class="btn" href="exams.html">📝 原卷</a>
+      <a class="btn" href="wrongbook.html">📕 错题本</a>
+    </div>
+  </header>
+
+  <main>
+    <h1>Ch13 色谱法导论（塔板 / 速率 / 分离度 / 定量计算）</h1>
+
+    <div class="tldr">
+      <strong>一句话主线：</strong>期末 <strong>10 分色谱计算题</strong>的大本营！背透四大公式组：<span class="kp">保留值/K/k/α</span>、<span class="kp">塔板数 N 与有效塔板数 N<sub>eff</sub></span>、<span class="kp">范第姆特方程 H = A + B/u + C·u</span>、<span class="kp">基本分离方程 R<sub>s</sub></span> 及<span class="kp">归一化/内标/外标定量</span>。
+    </div>
+
+    <h2>13.1 色谱四大分类机制与核心术语 <span class="tag-must">必考</span></h2>
+    <table>
+      <thead>
+        <tr><th>分离机制分类</th><th>核心物理化学作用</th><th>典型固定相 / 代表</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="kp">分配色谱</span></td><td>溶质在固定液与流动相间<strong>溶解度差异</strong></td><td>气-液 GC、正/反相键合相 HPLC</td></tr>
+        <tr><td><span class="kp">吸附色谱</span></td><td>溶质与流动相对固体表面活性中心的<strong>吸附竞争</strong></td><td>活性硅胶、氧化铝（易拖尾）</td></tr>
+        <tr><td><span class="kp">离子交换色谱</span></td><td>离子间可逆<strong>离子交换平衡</strong></td><td>磺酸/季铵盐交换树脂、离子色谱 IC</td></tr>
+        <tr><td><span class="kp">空间排阻色谱 (SEC/GPC)</span></td><td>分子尺寸与凝胶孔径匹配（<strong>大分子先出，小分子后出！</strong>）</td><td>多孔凝胶（MW 100～10<sup>5</sup>）</td></tr>
+      </tbody>
+    </table>
+    <div class="formula-box">
+      <div class="f-eq">t<sub>R</sub>′ = t<sub>R</sub> − t<sub>M</sub>　｜　k = t<sub>R</sub>′ / t<sub>M</sub> = K · (V<sub>s</sub> / V<sub>M</sub>) = K / β　｜　α = K<sub>2</sub>/K<sub>1</sub> = k<sub>2</sub>/k<sub>1</sub> = t<sub>R2</sub>′/t<sub>R1</sub>′ (α &gt; 1)</div>
+      <div class="f-note">死体积 V<sub>M</sub> = t<sub>M</sub>·F<sub>c</sub>；调整保留体积 V<sub>R</sub>′ = t<sub>R</sub>′·F<sub>c</sub>；<strong>K 为分配系数</strong>（c<sub>s</sub>/c<sub>M</sub>，仅取决于组分/固定相/温度）；<strong>k 为容量因子/分配比</strong>（质量比 m<sub>s</sub>/m<sub>M</sub>，最佳 1～10）；<strong>α 为相对保留值/选择性因子</strong>（判断能否分开的前提，α=1 永远分不开！）。保留指数 I（Kovats）用相邻正构烷烃标定，重现性极好。</div>
+    </div>
+
+    <h2>13.2 塔板理论（热力学）：公式、意义与局限 <span class="tag-must">必考</span></h2>
+    <div class="formula-box">
+      <div class="f-eq">N = 16 (t<sub>R</sub> / W)<sup>2</sup> = 5.54 (t<sub>R</sub> / W<sub>1/2</sub>)<sup>2</sup>　｜　N<sub>eff</sub> = 16 (t<sub>R</sub>′ / W)<sup>2</sup> = N · [k / (k + 1)]<sup>2</sup>　｜　H = L / N</div>
+      <div class="f-note">W 为峰底宽，W<sub>1/2</sub> 为半峰宽（W = 1.699 W<sub>1/2</sub> ≈ 4σ）。柱长 L 一定时，<strong>N 越大、H 越小 → 柱效越高、色谱峰越窄越高</strong>（C<sub>max</sub> ∝ √N）。<strong>局限：</strong>塔板理论是静态平衡假说，<strong>不能解释为什么 H 随流速 u 变化，也未指明如何减小 H 的动力学途径</strong>。</div>
+    </div>
+
+    <h2>13.3 速率理论（动力学）：范第姆特方程 H = A + B/u + C·u <span class="tag-must">必考</span></h2>
+    <div class="formula-box">
+      <div class="f-eq">气相填充柱 Van Deemter：H = A + B / u + (C<sub>s</sub> + C<sub>m</sub>) u　　｜　　毛细管 GC (Golay)：A = 0</div>
+      <div class="f-note">对 u 求导得最佳流速 <strong>u<sub>opt</sub> = √(B / C)</strong>，最小塔板高度 <strong>H<sub>min</sub> = A + 2√(BC)</strong>。</div>
+    </div>
+    <table>
+      <thead>
+        <tr><th>扩宽项</th><th>物理含义</th><th>降低 H（提高柱效）的对策</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="kp">A（涡流扩散）</span></td><td>固定相颗粒大小/填充不匀，路径长短不同</td><td>选<strong>小而均匀的担体颗粒</strong>、填充紧密均匀（<strong>毛细管柱无填料 A = 0！</strong>）</td></tr>
+        <tr><td><span class="kp">B/u（纵向扩散）</span></td><td>溶质在流动相中沿柱轴向浓度扩散（B = 2γD<sub>m</sub>）</td><td><strong>流速不能太低</strong>；用分子量大的载气（如 N<sub>2</sub>/Ar）；HPLC 因液体 D<sub>m</sub> 小 10<sup>4</sup> 倍，<strong>B/u 项常可忽略</strong>！</td></tr>
+        <tr><td><span class="kp">C·u（传质阻力）</span></td><td>两相平衡滞后（C<sub>s</sub> 液相 + C<sub>m</sub> 气/流动相）</td><td><strong>流速不能太高</strong>；减小液膜厚度 d<sub>f</sub>、减小颗粒直径 d<sub>p</sub>、降黏度/适度升温</td></tr>
+      </tbody>
+    </table>
+
+    <h2>13.4 分离度 R<sub>s</sub> 与色谱基本分离方程 <span class="tag-must">10分计算核心</span></h2>
+    <div class="formula-box">
+      <div class="f-eq">R<sub>s</sub> = 2(t<sub>R2</sub> − t<sub>R1</sub>) / (W<sub>1</sub> + W<sub>2</sub>) = (√N / 4) · [(α − 1) / α] · [k<sub>2</sub> / (1 + k<sub>2</sub>)]</div>
+      <div class="f-note"><strong>三因素拆分：</strong>柱效项（√N，柱长加倍 R<sub>s</sub> 仅增 √2 倍）× 选择性项（<strong>最有效！换固定相或调流动相</strong>）× 容量因子项（控 k 在 2～10 最经济）。判据：R<sub>s</sub>=1.0（重叠 ~2%）；<strong>R<sub>s</sub> ≥ 1.5 为完全基线分离（99.7%）</strong>。<br>所需塔板数：<strong>N = 16 R<sub>s</sub><sup>2</sup> · [α / (α − 1)]<sup>2</sup> · [(k<sub>2</sub> + 1) / k<sub>2</sub>]<sup>2</sup></strong>。</div>
+    </div>
+
+    <h2>13.5 定量分析：校正因子与三大方法（含甲酯化真题！） <span class="tag-must">必考计算</span></h2>
+    <div class="formula-box">
+      <div class="f-eq">m<sub>i</sub> = f<sub>i</sub> · A<sub>i</sub>　｜　相对校正因子：f<sub>i</sub>′ = f<sub>i</sub> / f<sub>s</sub> = (m<sub>i</sub>/A<sub>i</sub>) / (m<sub>s</sub>/A<sub>s</sub>) = (m<sub>i</sub> A<sub>s</sub>) / (m<sub>s</sub> A<sub>i</sub>)</div>
+      <div class="f-note">绝对校正因子 f<sub>i</sub> 受条件影响；<strong>相对校正因子 f<sub>i</sub>′ 只与检测器类型有关，与操作条件无关</strong>！对称峰面积 A = 1.065 h·W<sub>1/2</sub>；不对称峰 A = ½ h(W<sub>0.15</sub> + W<sub>0.85</sub>)。</div>
+    </div>
+    <table>
+      <thead>
+        <tr><th>定量方法</th><th>计算公式</th><th>适用条件与优缺点</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="kp">归一化法</span></td><td>W<sub>x</sub>% = (f<sub>x</sub>′A<sub>x</sub> / Σf<sub>i</sub>′A<sub>i</sub>) × 100%</td><td><strong>前提：所有组分全部出峰且全部被检测！</strong>进样量无需极其精确</td></tr>
+        <tr><td><span class="kp">内标法</span></td><td>W<sub>i</sub>% = (m<sub>s</sub> / m<sub>样</sub>) · (f<sub>i</sub>′A<sub>i</sub> / f<sub>s</sub>′A<sub>s</sub>) × 100%</td><td>不需所有组分全出峰、<strong>能抵消进样/仪器波动</strong>；内标物须纯、稳、近目标峰、基线分离</td></tr>
+        <tr><td><span class="kp">外标法（标准曲线）</span></td><td>m<sub>i</sub> / A<sub>i</sub> = m<sub>s</sub> / A<sub>s</sub>（或回归曲线）</td><td>操作简便；<strong>必须严格控制进样量与色谱条件高度一致</strong></td></tr>
+      </tbody>
+    </table>
+
+    <h2>13.6 课件真实计算例题与 Checkpoint</h2>
+    <details class="checkpoint" open><summary>必看真题例 1 · 苯二甲酸甲酯化内标法定量（课件第 39 页原题！）</summary>
+      <div class="cp-answer">
+        <strong>题干：</strong>称取苯二甲酸混合物 0.3578 g，加内标物癸二酸 0.1029 g，甲酯化后 GC 分析。间苯二甲酸二甲酯（M=194，对应原酸 M=166）峰面积 A<sub>i</sub>=23.7，相对重量校正因子 f<sub>i</sub>′=0.77；癸二酸二甲酯（M=230，对应原酸 M=202）峰面积 A<sub>s</sub>=24.5，f<sub>s</sub>′=1.00。求间苯二甲酸质量分数！<br>
+        <strong>分步踩分：</strong><br>
+        ① 算内标生成的酯质量：m<sub>s酯</sub> = 0.1029 × (230 / 202) = 0.11716 g；<br>
+        ② 按内标法求待测酯质量：m<sub>i酯</sub> = 0.11716 × (0.77 × 23.7) / (1.00 × 24.5) = 0.08727 g；<br>
+        ③ 换算回原间苯二甲酸质量：m<sub>i</sub> = 0.08727 × (166 / 194) = <strong>0.0747 g</strong>；<br>
+        ④ 含量：W = (0.0747 / 0.3578) × 100% = <strong>20.9%</strong>。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>Checkpoint 2 · 塔板与分配系数全套计算（课件第 16 页原题）</summary>
+      <div class="cp-answer">
+        柱长 L=2 m，t<sub>R</sub>=6.6 min，W=0.5 min，t<sub>M</sub>=1.2 min，F<sub>c</sub>=40 mL/min，V<sub>s</sub>=2.1 mL：<br>
+        ① k = (6.6−1.2)/1.2 = <strong>4.5</strong>；② V<sub>M</sub> = 1.2×40 = <strong>48 mL</strong>；③ V<sub>R</sub>′ = 5.4×40 = <strong>216 mL</strong>；<br>
+        ④ K = V<sub>R</sub>′/V<sub>s</sub> = 216/2.1 = <strong>103</strong>；⑤ N<sub>eff</sub> = 16×(5.4/0.5)<sup>2</sup> = <strong>1866</strong>；⑥ H<sub>eff</sub> = 2/1866 = <strong>1.07×10<sup>−3</sup> m</strong>。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>Checkpoint 3 · 已知柱长 3.0 m，t<sub>M</sub>=1.0、t<sub>RX</sub>=14.0、t<sub>RY</sub>=17.0 min，W<sub>Y</sub>=1.0 min，完全分离需多长柱？</summary>
+      <div class="cp-answer">
+        k<sub>X</sub>=13，k<sub>Y</sub>=16 → α = 16/13 = 1.23。所需塔板数 N<sub>req</sub> = 16×1.5<sup>2</sup>×(1.23/0.23)<sup>2</sup>×(17/16)<sup>2</sup> ≈ <strong>1155</strong>（注意现柱 N = 16×(17/1)<sup>2</sup> = 4624）。故最短柱长 L<sub>min</sub> = 3.0 × (1155/4624) = <strong>0.75 m</strong>！
+      </div>
+    </details>
+    <details class="checkpoint"><summary>Checkpoint 4 · 归一化法测三种甲酯含量（课件第 38 页原题）</summary>
+      <div class="cp-answer">
+        乙酸/丙酸/正丁酸甲酯：A = 18.1, 43.6, 29.9；f′ = 0.60, 0.78, 0.88。<br>
+        Σ(f′A) = 18.1×0.60 + 43.6×0.78 + 29.9×0.88 = 10.86 + 34.01 + 26.31 = 71.18。<br>
+        质量分数：乙酸甲酯 <strong>15.2%</strong>，丙酸甲酯 <strong>47.8%</strong>，正丁酸甲酯 <strong>37.0%</strong>（合计 100.0%）。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>Checkpoint 5 · 为什么把色谱柱长度增加一倍，分析时间翻倍而分离度只提高 41%？</summary>
+      <div class="cp-answer">
+        因 N ∝ L 且 t<sub>R</sub> ∝ L，而基本分离方程中 <strong>R<sub>s</sub> ∝ √N ∝ √L</strong>！柱长加倍时 R<sub>s</sub> 仅增至 √2 ≈ 1.414 倍。提高分离度最有效的杠杆是增大<strong>选择性因子 α</strong>（换固定相或调流动相）。
+      </div>
+    </details>
+  
+
+    <div class="next-cta no-print">
+
+      <div><strong>下一步：</strong>去 Ch14 气相色谱与计算专项馆把 10 分彻底焊死！</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn btn-primary" href="chrom-calc.html">🧮 色谱 + 电位计算专项馆</a>
+        <a class="btn btn-teal" href="ch14.html">下一章：Ch14 气相色谱 GC →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="ac-footer">
+    《分析化学I-2（仪器分析）》独立复习站 · 暖纸张精读讲义（支持浏览器直接打印 A4，已脱敏零个人隐私）
+  </footer>
+
+  <script src="assets/quiz-hub.js"></script>
+  <script>
+    (function () {
+      const chId = "Ch13";
+      const btn = document.getElementById('btn-read-toggle');
+      if (!btn || !window.QuizHub) return;
+      function syncReadUi() {
+        const reads = QuizHub.getReadChapters ? QuizHub.getReadChapters() : {};
+        const done = Boolean(reads[chId] && reads[chId].read);
+        btn.textContent = done ? '✅ 已读（点击取消）' : '☐ 标记本章已读';
+        btn.className = done ? 'btn btn-ok' : 'btn';
+      }
+      btn.addEventListener('click', function () {
+        const reads = QuizHub.getReadChapters ? QuizHub.getReadChapters() : {};
+        const done = Boolean(reads[chId] && reads[chId].read);
+        QuizHub.markChapterRead(chId, !done);
+        syncReadUi();
+      });
+      syncReadUi();
+    })();
+  </script>
+</body>
+</html>

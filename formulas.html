@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>全 13 章公式 · 特征峰 · 检测器一页速查手册 · 分析化学I-2 复习站</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fdf6e3' stroke='%237c4d35' stroke-width='4'/%3E%3Cpath d='M24 12h16v5h-3v12l13 21c2 3.2-.3 7-4 7H18c-3.7 0-6-3.8-4-7l13-21V17h-3z' fill='%230f766e' fill-opacity='.18' stroke='%230f766e' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M20 42h24l5 8c1 1.6-.2 3.5-2 3.5H17c-1.8 0-3-1.9-2-3.5z' fill='%230f766e' fill-opacity='.65'/%3E%3Ccircle cx='28' cy='38' r='2.5' fill='%237c4d35'/%3E%3Ccircle cx='37' cy='34' r='2' fill='%237c4d35'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="ac-topbar no-print">
+    <div class="ac-breadcrumb">
+      <a href="index.html">← 返回总路线图</a>
+      <span>/</span>
+      <strong>公式速查手册</strong>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ 打印 A4</button>
+      <a class="btn" href="wrongbook.html">📕 错题本</a>
+    </div>
+  </header>
+
+  <main>
+    <h1>全 13 章公式 · 特征峰 · 检测器一页速查手册</h1>
+
+    <div class="tldr no-print" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+      <strong>实时检索：</strong>
+      <input id="f-search" type="search" placeholder="输入章节/符号/关键词（如 塔板、LaF3、2720、麦氏、FID）…" style="flex:1;min-width:220px;padding:6px 10px;border:1px solid var(--divider);border-radius:4px;background:#fff;">
+      <span id="f-count" style="font-size:0.86rem;color:var(--ink-light);"></span>
+    </div>
+
+    <table id="formula-table">
+      <thead>
+        <tr><th style="width:80px;">章节</th><th style="width:190px;">核心主题</th><th>公式 / 核心数值 / 判定铁律</th><th style="width:190px;">易错提示与单位</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Ch2</td><td>波谱能量与光栅</td><td><code>ν = c/λ; σ = 1/λ; E = hν = hc/λ = hcσ</code><br><code>d(sinα+sinβ) = Kλ; R = λ/Δλ = KN = Klb</code></td><td>σ 用 cm<sup>−1</sup> 时 λ 先换 cm；1 eV=1.602×10<sup>−19</sup> J</td></tr>
+        <tr><td>Ch3</td><td>AES 光谱项与强度</td><td><code>n<sup>2S+1</sup>L<sub>J</sub></code>（ΔL=±1, ΔS=0, ΔJ=0,±1, J=0↛0）<br><code>I = N<sub>i</sub>A<sub>i</sub>hν<sub>i</sub>; N<sub>i</sub>/N<sub>0</sub> = (g<sub>i</sub>/g<sub>0</sub>)e<sup>−E<sub>i</sub>/kT</sup></code></td><td>自吸/自蚀发生在边缘低温区；ICP 测光选内焰 6000~8000 K</td></tr>
+        <tr><td>Ch3</td><td>赛伯-罗马金 / 内标</td><td><code>I = a c<sup>b</sup> → lg I = b lg c + lg a</code><br><code>R = I/I<sub>0</sub> → lg R = b lg c + lg a</code></td><td>无自吸 b=1；自吸 b&lt;1；分析线对须同为原子或离子线</td></tr>
+        <tr><td>Ch4</td><td>AAS 峰值与灵敏度</td><td><code>N<sub>i</sub>/N<sub>0</sub> &lt; 10<sup>−3</sup></code>（&lt;3000 K）；<code>W = D×S</code><br><code>C<sub>L</sub> = 3S<sub>b</sub>/S</code>；1% 吸收 <code>A = 0.0044</code></td><td>N<sub>i</sub>/N<sub>0</sub> 无量纲；氘灯扣背景仅 &lt;360 nm；塞曼全波段</td></tr>
+        <tr><td>Ch4</td><td>干扰消除四药方</td><td>释放剂 LaCl<sub>3</sub>；保护剂 EDTA；消电离剂 KCl/CsCl；改进剂 NH<sub>4</sub>NO<sub>3</sub></td><td>石墨炉：干燥→灰化→原子化(停气)→净化</td></tr>
+        <tr><td>Ch5</td><td>朗伯-比尔与误差</td><td><code>A = −lg T = εcl; ε = (M/10)·E<sup>1%</sup><sub>1cm</sub></code><br><code>Δc/c = 0.434ΔT/(TlgT)</code>，极小点 T=0.368 (A=0.434)</td><td>最适 A=0.2~0.7；极性溶剂 π→π* 红移、n→π* 蓝移</td></tr>
+        <tr><td>Ch6</td><td>荧光产率寿命与定量</td><td><code>τ<sub>f</sub> = 1/(k<sub>f</sub>+ΣK); Φ<sub>f</sub> = k<sub>f</sub>/(k<sub>f</sub>+ΣK)</code><br><code>Φ<sub>u</sub> = Φ<sub>s</sub>F<sub>u</sub>A<sub>s</sub>/(F<sub>s</sub>A<sub>u</sub>); I<sub>f</sub> = 2.3Φ<sub>f</sub>I<sub>0</sub>εbc</code></td><td>稀溶液 εbc&lt;0.05；90° 直角光路四壁透明；CL 无光源单色器</td></tr>
+        <tr><td>Ch7</td><td>IR 自由度与 Hooke</td><td>非线型 <code>3n−6</code> / 线型 <code>3n−5</code>；活性 <code>Δμ≠0</code><br><code>σ = 1302√(k/μ′)</code>；<code>U = n<sub>4</sub>+1+(n<sub>3</sub>−n<sub>1</sub>)/2</code></td><td>CO<sub>2</sub> 对称伸缩非 IR 活性；分子内氢键不受浓度影响</td></tr>
+        <tr><td>Ch7</td><td>IR 核心官能团波数</td><td>O-H 3600~3200；N-H 3500~3300(伯双仲单)；≡CH ~3300；醛 <strong>2820/2720</strong>；C≡N 2260~2215；C=O 1820~1650；芳环 1600/1500</td><td>CO<sub>2</sub> ~2349 干扰；拉曼活性 <code>dα/dr≠0</code>，水弱干扰</td></tr>
+        <tr><td>Ch8</td><td>NMR 共振与位移</td><td><code>ν<sub>0</sub> = (γ/2π)B<sub>0</sub>; δ = (ν<sub>样</sub>−ν<sub>TMS</sub>)/ν<sub>标</sub> × 10<sup>6</sup></code><br><code>J = |δ<sub>1</sub>−δ<sub>2</sub>|×仪频</code>；弱耦合 <code>|Δν|/J &gt; 10</code></td><td><strong>δ 和 J 不随 B<sub>0</sub> 变！</strong>Δν(Hz) 随 B<sub>0</sub> 正比变大</td></tr>
+        <tr><td>Ch8</td><td><sup>1</sup>H NMR 常见 δ</td><td>烷 0.8~1.7；烯丙/酮α/ArCH<sub>3</sub> 1.7~3.0；炔 ~2.88；O-CH 3.0~4.3；烯 4.5~5.7；芳 6~8.5；醛 9~10；羧 10.5~12</td><td>烯烃 <sup>3</sup>J<sub>反</sub>(12~18)&gt;<sup>3</sup>J<sub>顺</sub>(6~12)&gt;<sup>2</sup>J(0~3)；D<sub>2</sub>O 消活泼氢</td></tr>
+        <tr><td>Ch9</td><td>能斯特与平衡常数</td><td><code>E = φ<sub>右</sub>−φ<sub>左</sub>+φ<sub>液接</sub>; E<sup>θ</sup> = (0.0592/n)lgK<sup>θ</sup></code><br><code>φ = φ<sup>θ</sup> + (0.0592/n)lg(a<sub>Ox</sub>/a<sub>Red</sub>)</code>；法拉第 <code>Q = nFm/M</code></td><td>SCE=+0.2438 V；Ag/AgCl=+0.2000 V；盐桥饱和 KCl</td></tr>
+        <tr><td>Ch10</td><td>ISE / K<sub>ij</sub> / 标准加入</td><td><code>φ = K ± (0.0592/n<sub>i</sub>)lg[a<sub>i</sub> + K<sub>ij</sub>a<sub>j</sub><sup>n<sub>i</sub>/n<sub>j</sub></sup>]</code><br><code>pH<sub>x</sub> = pH<sub>s</sub> + (E<sub>s</sub>−E<sub>x</sub>)/0.0592</code>；<code>c<sub>x</sub> = Δc/(10<sup>ΔE/S</sup>−1)</code></td><td>参比作正极时阳离子反号！碱差 pH&gt;10 偏低；二阶微商最准</td></tr>
+        <tr><td>Ch13</td><td>色谱保留与塔板理论</td><td><code>t<sub>R</sub>′=t<sub>R</sub>−t<sub>M</sub>; k=t<sub>R</sub>′/t<sub>M</sub>=K(V<sub>s</sub>/V<sub>M</sub>); α=k<sub>2</sub>/k<sub>1</sub></code><br><code>N=16(t<sub>R</sub>/W)<sup>2</sup>=5.54(t<sub>R</sub>/W<sub>1/2</sub>)<sup>2</sup>; N<sub>eff</sub>=N[k/(k+1)]<sup>2</sup></code></td><td>H = L/N；塔板理论不能解释 H 随流速 u 变化</td></tr>
+        <tr><td>Ch13</td><td>速率与分离基本方程</td><td><code>H = A + B/u + (C<sub>s</sub>+C<sub>m</sub>)u; u<sub>opt</sub>=√(B/C)</code><br><code>R<sub>s</sub>=(√N/4)·[(α−1)/α]·[k<sub>2</sub>/(1+k<sub>2</sub>)]</code>；基线 <strong>R<sub>s</sub>≥1.5</strong></td><td>毛细管 A=0；HPLC 忽略 B/u；柱长翻倍 R<sub>s</sub> 仅 ×1.414</td></tr>
+        <tr><td>Ch13</td><td>色谱三大定量公式</td><td><code>f<sub>i</sub>′ = m<sub>i</sub>A<sub>s</sub>/(m<sub>s</sub>A<sub>i</sub>)</code>；归一 <code>W<sub>x</sub>=f<sub>x</sub>′A<sub>x</sub>/Σf<sub>i</sub>′A<sub>i</sub></code><br>内标 <code>m<sub>i</sub> = m<sub>s</sub>(f<sub>i</sub>′A<sub>i</sub>)/(f<sub>s</sub>′A<sub>s</sub>)</code></td><td>归一须全出峰全检测；甲酯化注意 M<sub>酯</sub>/M<sub>酸</sub> 双重换算</td></tr>
+        <tr><td>Ch14</td><td>GC 五大检测器</td><td>TCD(通用, H<sub>2</sub>/He, 浓度)；FID(含 C 有机, 质量, 不测水/CO<sub>2</sub>)；ECD(卤/电负, 浓度)；FPD(S 394/P 526)；NPD(N/P)</td><td>检出限 <code>D=3N/S</code>；角鲨烷 P=0, 氧二丙腈 P=100</td></tr>
+        <tr><td>Ch15</td><td>HPLC 正反相与极性</td><td>反相 C<sub>18</sub>：极性大先出，MeOH/H<sub>2</sub>O <code>lg(k<sub>2</sub>/k<sub>1</sub>)=(P<sub>2</sub>′−P<sub>1</sub>′)/2</code>；RID 通用但禁梯度</td><td>正相：固定相极性 &gt; 流动相极性（反相相反）</td></tr>
+        <tr><td>Ch17</td><td>质谱三大黄金律</td><td><code>R = M/ΔM</code>(&gt;10000 高分辨)；<code>m* = m<sub>2</sub><sup>2</sup>/m<sub>1</sub></code><br>氮律：奇 N 奇 M；Cl=3:1, 2Cl=9:6:1, Br=1:1</td><td>麦氏：醛 44/甲酮 58/酸 60/甲酯 74；卓鎓 91；伯醇 31；胺 30</td></tr>
+        <tr><td>Ch17</td><td>MS 源与分析器</td><td>EI(70 eV 硬)/CI/ESI(多电荷大分子)/APCI/MALDI；磁双聚焦/Q(GC-MS)/阱(MS<sup>n</sup>)/TOF(无上限配 MALDI)</td><td>分析器真空 10<sup>−6</sup> Pa；TOF <code>t=L√(m/2zV)</code></td></tr>
+      </tbody>
+    </table>
+
+  </main>
+
+  <footer class="ac-footer">
+    《分析化学I-2（仪器分析）》独立复习站 · 互动练习（进度自动存本地 ac_review_v1_，已脱敏零个人隐私）
+  </footer>
+
+  <script src="assets/quiz-hub.js"></script>
+  <script>
+    (function () {
+      const inp = document.getElementById('f-search');
+      const rows = Array.from(document.querySelectorAll('#formula-table tbody tr'));
+      const cnt = document.getElementById('f-count');
+      function apply() {
+        const q = (inp.value || '').trim().toLowerCase();
+        let shown = 0;
+        rows.forEach((tr) => {
+          const hit = !q || tr.textContent.toLowerCase().includes(q);
+          tr.style.display = hit ? '' : 'none';
+          if (hit) shown += 1;
+        });
+        cnt.textContent = '显示 ' + shown + ' / ' + rows.length + ' 条';
+      }
+      inp.addEventListener('input', apply);
+      apply();
+    })();
+  </script>
+</body>
+</html>

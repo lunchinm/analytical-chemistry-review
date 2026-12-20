@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ch10 电位分析法（ISE / pH / 标准加入 / 滴定终点） · 分析化学I-2 复习站</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fdf6e3' stroke='%237c4d35' stroke-width='4'/%3E%3Cpath d='M24 12h16v5h-3v12l13 21c2 3.2-.3 7-4 7H18c-3.7 0-6-3.8-4-7l13-21V17h-3z' fill='%230f766e' fill-opacity='.18' stroke='%230f766e' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M20 42h24l5 8c1 1.6-.2 3.5-2 3.5H17c-1.8 0-3-1.9-2-3.5z' fill='%230f766e' fill-opacity='.65'/%3E%3Ccircle cx='28' cy='38' r='2.5' fill='%237c4d35'/%3E%3Ccircle cx='37' cy='34' r='2' fill='%237c4d35'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="ac-topbar no-print">
+    <div class="ac-breadcrumb">
+      <a href="index.html">← 返回总路线图</a>
+      <span>/</span>
+      <span>阶段 3：谱图核心与电化学基础</span>
+      <span>/</span>
+      <strong>Ch10 电位分析法</strong>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <button type="button" class="btn" id="btn-read-toggle">☐ 标记本章已读</button>
+      <a class="btn" href="formulas.html">📐 速查</a>
+      <a class="btn" href="exams.html">📝 原卷</a>
+      <a class="btn" href="wrongbook.html">📕 错题本</a>
+    </div>
+  </header>
+
+  <main>
+    <h1>Ch10 电位分析法（ISE / pH / 标准加入 / 滴定终点）</h1>
+
+    <div class="tldr">
+      <strong>一句话主线：</strong>零电流条件下测电池电动势，分为<span class="kp">直接电位法（测游离离子活度，微量 10<sup>−5</sup>~10<sup>−8</sup> mol/L）</span>和<span class="kp">电位滴定法（容量分析，常量）</span>。必考四大点：<span class="kp">pH 玻璃电极与氟电极构造/机理</span>、<span class="kp">选择性系数 K<sub>ij</sub> 与误差计算</span>、<span class="kp">标准加入法</span>、<span class="kp">电位滴定三种终点法</span>。
+    </div>
+
+    <h2>10.1 离子选择性电极 (ISE) 分类与膜电位 <span class="tag-must">必考</span></h2>
+    <p><span class="kp">ISE 与金属电极的本质区别：</span><span class="exp">金属电极靠<strong>电子交换</strong>（自身参与氧化还原）；ISE（膜电极）靠<strong>离子交换或选择性渗透产生膜电位</strong>，无电子转移反应，选择性极高。</span></p>
+    <ul>
+      <li><span class="kp">IUPAC 分类：</span><span class="exp">① <strong>原电极</strong>——<strong>晶体膜电极</strong>（均相单晶如 <strong>LaF<sub>3</sub> 氟离子电极</strong>、非均相）+ <strong>非晶体膜电极</strong>（刚性基质如 <strong>pH 玻璃电极</strong>、流动载体电极）；② <strong>敏化电极</strong>——气敏电极（如氨气敏）、酶电极（如葡萄糖酶电极）。</span></li>
+      <li><span class="kp">膜电位组成：</span><span class="exp">φ<sub>膜</sub> = 外界面电位 + 膜内扩散电位 + 内界面电位 = k′ ± (RT/nF) ln(a<sub>外</sub>/a<sub>内</sub>)。内参比活度恒定时简化为：</span></li>
+    </ul>
+    <div class="formula-box">
+      <div class="f-eq">E<sub>电池</sub> = K′ ± (RT / nF) ln a<sub>i</sub>　　<u>25℃：</u> E = K′ ± (0.0592 / n) lg a<sub>i</sub></div>
+      <div class="f-note">指示电极作正极接右侧时：<strong>阳离子取“+”号、阴离子取“−”号</strong>（若参比电极作正极，则全部反号！算题前先看正负极接线！）。理想能斯特响应斜率 S = <strong>59.2 / n mV/pX</strong>（25℃）。</div>
+    </div>
+
+    <h2>10.2 pH 玻璃电极与氟离子选择性电极 (LaF<sub>3</sub>) <span class="tag-must">必考</span></h2>
+    <table>
+      <thead>
+        <tr><th>对比项目</th><th>pH 玻璃电极（非晶体刚性基质）</th><th>氟离子选择性电极（均相晶体膜）</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="kp">核心敏感膜</span></td><td>Na<sub>2</sub>O–CaO–SiO<sub>2</sub> 球形薄玻璃膜（~0.1 mm）</td><td>掺杂 EuF<sub>2</sub>（提高电导）的 <strong>LaF<sub>3</sub> 单晶膜</strong></td></tr>
+        <tr><td><span class="kp">内部构成</span></td><td>内参比液 0.1 mol/L HCl + Ag/AgCl 内参比电极</td><td>内参比液（NaF + NaCl）+ Ag/AgCl 内参比电极</td></tr>
+        <tr><td><span class="kp">响应机理</span></td><td>浸泡 24 h 形成<strong>水化硅胶层</strong>(10<sup>−4</sup>~10<sup>−5</sup> mm) → H<sup>+</sup> 与膜中 Na<sup>+</sup> <strong>离子交换</strong>形成双电层：<strong>φ<sub>膜</sub> = K′ − 0.0592 pH</strong></td><td>F<sup>−</sup> 嵌入晶格空穴迁移选择性交换响应：<strong>φ<sub>膜</sub> = K′ − 0.0592 lg a<sub>F<sup>−</sup></sub></strong>（25℃）</td></tr>
+        <tr><td><span class="kp">误差 / 干扰与限制</span></td><td>① <strong>不对称电位</strong>（标液定位消除）；② <strong>碱差/钠差</strong>（pH &gt; 10 响应 Na<sup>+</sup> 使测值<strong>偏低</strong>，换锂玻璃电极）；③ <strong>酸差</strong>（pH &lt; 1 水活度下降使测值<strong>偏高</strong>）</td><td><strong>OH<sup>−</sup> 干扰</strong>（与 F<sup>−</sup> 半径/电荷相近，须控制 pH 5～6）；低 pH 下生成 HF 降低游离 F<sup>−</sup>，须加 <strong>TISAB</strong>（含柠檬酸钠掩蔽 Fe<sup>3+</sup>/Al<sup>3+</sup>、缓冲 pH、控离子强度）</td></tr>
+      </tbody>
+    </table>
+    <div class="formula-box">
+      <div class="f-eq">pH 实用操作定义：pH<sub>x</sub> = pH<sub>s</sub> + (E<sub>s</sub> − E<sub>x</sub>) F / (2.303 R T)　　<u>25℃：</u> pH<sub>s</sub> + (E<sub>s</sub> − E<sub>x</sub>) / 0.0592</div>
+      <div class="f-note">必须用已知 pH<sub>s</sub> 标准缓冲溶液定位（消除不对称电位与液接电位），且测液与标液温度尽量一致。</div>
+    </div>
+
+    <h2>10.3 选择性系数 K<sub>ij</sub> 与误差计算 <span class="tag-must">必考计算</span></h2>
+    <div class="formula-box">
+      <div class="f-eq">Nicolsky-Eisenman 方程：φ<sub>ISE</sub> = K ± (RT / n<sub>i</sub>F) ln [ a<sub>i</sub> + K<sub>ij</sub> · a<sub>j</sub><sup>(n<sub>i</sub>/n<sub>j</sub>)</sup> ]</div>
+      <div class="f-note"><strong>K<sub>ij</sub> 越小，电极对主离子 i 的选择性越好！</strong>（并非严格常数，随活度范围变化）。测定法：分别溶液法、混合溶液法（等电位点求值）。<br><strong>干扰相对误差估算（同价 n<sub>i</sub>=n<sub>j</sub> 时）：</strong><code>E<sub>r</sub> ≈ K<sub>ij</sub> · (a<sub>j</sub> / a<sub>i</sub>) × 100%</code>。例：要求干扰误差 &lt;1% 且 K<sub>ij</sub>=10<sup>−3</sup>，则允许 a<sub>j</sub>/a<sub>i</sub> ≤ 10。</div>
+    </div>
+
+    <h2>10.4 四大定量方法与标准加入法计算模板 <span class="tag-must">必考计算</span></h2>
+    <ul>
+      <li><span class="kp">直接比较法 / 标准曲线法：</span><span class="exp">必须加入 <strong>TISAB（总离子强度调节缓冲液）</strong>恒定离子强度、缓冲 pH、掩蔽干扰离子，使活度系数 γ 恒定从而以浓度 c 代替活度 a。</span></li>
+      <li><span class="kp">一次标准加入法（适用复杂基体）：</span><span class="exp">先测原液 V<sub>x</sub> 的 E<sub>1</sub>，再加入小体积 V<sub>s</sub>（浓度 c<sub>s</sub>）标液后测 E<sub>2</sub>（ΔE = E<sub>2</sub> − E<sub>1</sub>，注意极性正负号！）。</span></li>
+    </ul>
+    <div class="formula-box">
+      <div class="f-eq">忽略稀释时：c<sub>x</sub> = Δc / (10<sup>ΔE/S</sup> − 1)　　｜　　严格考虑稀释：c′ = (V<sub>x</sub>c<sub>x</sub> + V<sub>s</sub>c<sub>s</sub>) / (V<sub>x</sub> + V<sub>s</sub>)，|E<sub>2</sub>−E<sub>1</sub>| = S lg(c′/c<sub>x</sub>)</div>
+      <div class="f-note"><strong>Gran 作图法：</strong>多次标准加入法的线性图解处理，提高准确度与精度。</div>
+    </div>
+    <blockquote>易错提醒（源自学习指导习题 9 真实踩坑！）：遇到“<strong>以参比电极为正极</strong>”组成电池测阳离子时，E = φ<sub>参比</sub> − φ<sub>ISE</sub> = K′ <strong>− S·lg a<sub>M<sup>n+</sup></sub></strong>！加入标准阳离子浓度变大时 E 反而<strong>减小</strong>！若代公式算出负浓度，立刻回头核查正负极号！</blockquote>
+
+    <h2>10.5 电位滴定法及三种终点确定方法 <span class="tag-freq">高频</span></h2>
+    <p><span class="exp">电位滴定不受溶液浑浊、有色影响，适于酸碱（pH 玻璃电极）、氧化还原（Pt 惰性电极）、沉淀（Ag/ISE）、配位（pM 电极，如 Cu-ISE 指示 EDTA 滴定 Ca<sup>2+</sup>）四大滴定。</span></p>
+    <table>
+      <thead>
+        <tr><th>终点确定法</th><th>作图坐标</th><th>终点判据与优缺点</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="kp">E–V 曲线法</span></td><td>E 对 V</td><td>S 形曲线的<strong>拐点</strong>；直观但拐点难精确读取</td></tr>
+        <tr><td><span class="kp">一阶微商法</span></td><td>ΔE/ΔV 对 V̄</td><td>尖峰<strong>最高点</strong>；灵敏度优于 E–V 法</td></tr>
+        <tr><td><span class="kp">二阶微商法</span></td><td>Δ<sup>2</sup>E/ΔV<sup>2</sup> 对 V</td><td><strong>Δ<sup>2</sup>E/ΔV<sup>2</sup> = 0（穿越零线处）</strong>；<strong>最准确</strong>，可线性内插精算终点体积</td></tr>
+      </tbody>
+    </table>
+
+    <h2>10.6 学习指导精选 Checkpoint</h2>
+    <details class="checkpoint"><summary>Checkpoint 1 · 氟电极标准加入法真题（学习指导习题 8，含稀释效应）</summary>
+      <div class="cp-answer">
+        取水样 25.00 mL 加 TISAB 定容至 50 mL，测得 E<sub>1</sub>=137 mV；再加 1.00 mL 1.00×10<sup>−3</sup> mol/L F<sup>−</sup> 标液后 E<sub>2</sub>=117 mV（斜率 S=58.0 mV/pF）。<br>
+        ① E<sub>1</sub>−E<sub>2</sub> = 20.0 = 58.0 lg(c′/c<sub>x</sub>) → c′/c<sub>x</sub> = 10<sup>0.3448</sup> = 2.213。<br>
+        ② c′ = (50c<sub>x</sub> + 1.00×10<sup>−3</sup>)/51 = 2.213 c<sub>x</sub> → 62.9 c<sub>x</sub> = 1.00×10<sup>−3</sup> → c<sub>x</sub> = 1.59×10<sup>−5</sup> mol/L。<br>
+        ③ 折回原水样：c<sub>0</sub> = c<sub>x</sub> × (50/25) = <strong>3.18×10<sup>−5</sup> mol/L</strong>。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>Checkpoint 2 · 钙电极测 Ca<sup>2+</sup> 电位下降陷阱（学习指导习题 9）</summary>
+      <div class="cp-answer">
+        25.00 mL 试液（参比电极为正极），E<sub>1</sub>=0.4695 V；加 1.00 mL 5.45×10<sup>−2</sup> mol/L CaCl<sub>2</sub> 后降至 E<sub>2</sub>=0.4117 V（n=2 → S=0.0296 V）。<br>
+        因参比为正极，0.4695 − 0.4117 = 0.0578 = 0.0296 lg(c′/c<sub>x</sub>) → c′/c<sub>x</sub> = 89.8。<br>
+        代入 (25c<sub>x</sub> + 0.0545)/26 = 89.8 c<sub>x</sub> → c<sub>x</sub> = <strong>2.36×10<sup>−5</sup> mol/L</strong>。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>Checkpoint 3 · K<sup>+</sup> 电极在 0.01 mol/L (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub> 中的电位（学习指导习题 10）</summary>
+      <div class="cp-answer">
+        已知 K<sub>K<sup>+</sup>,NH<sub>4</sub><sup>+</sup></sub>=0.02，Ag/AgCl 内参比 0.222 V，内参比液 0.01 mol/L KCl。<br>
+        ① 内外均为 0.01 mol/L KCl 时膜电位为 0 → K + 0.0592 lg(0.01) = 0.222 → K = 0.3404 V。<br>
+        ② [NH<sub>4</sub><sup>+</sup>] = 0.02 mol/L，[K<sup>+</sup>] = 0 → φ<sub>ISE</sub> = 0.3404 + 0.0592 lg(0.02×0.02) = 0.3404 − 0.2012 = <strong>0.139 V</strong>。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>Checkpoint 4 · 为何测 pH &gt; 10 的强碱液时普通玻璃电极读数偏低？</summary>
+      <div class="cp-answer">
+        pH &gt; 10 时 [H<sup>+</sup>] 极低而 [Na<sup>+</sup>] 很高，玻璃膜水化层开始对 <strong>Na<sup>+</sup> 发生响应（碱差/钠差）</strong>，等效于电极“多感应到了阳离子”，使电动势变化像 H<sup>+</sup> 浓度比实际偏高，导致读出 pH 偏低。换用<strong>锂玻璃电极</strong>可大幅改善。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>Checkpoint 5 · TISAB 缓冲液的三大核心作用是什么？</summary>
+      <div class="cp-answer">
+        ① <strong>维持总离子强度恒定</strong>（使待测物活度系数 γ 不变，可用浓度代替活度）；② <strong>控制溶液 pH 在最佳区间</strong>（如测 F<sup>−</sup> 控制 pH 5～6 防 OH<sup>−</sup> 干扰和 HF 形成）；③ <strong>掩蔽干扰离子</strong>（如柠檬酸钠掩蔽 Fe<sup>3+</sup>、Al<sup>3+</sup> 防止与 F<sup>−</sup> 络合）。
+      </div>
+    </details>
+  
+
+    <div class="next-cta no-print">
+
+      <div><strong>阶段 3 收官（Ch7–Ch10）：</strong>谱图核心 + 电化学综合闯关 24 题！</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn btn-primary" href="quiz-s3.html">⚔️ 阶段 3 综合闯关（24 题）</a>
+        <a class="btn btn-teal" href="ch13.html">下一章：Ch13 色谱法导论（10 分计算）→</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="ac-footer">
+    《分析化学I-2（仪器分析）》独立复习站 · 暖纸张精读讲义（支持浏览器直接打印 A4，已脱敏零个人隐私）
+  </footer>
+
+  <script src="assets/quiz-hub.js"></script>
+  <script>
+    (function () {
+      const chId = "Ch10";
+      const btn = document.getElementById('btn-read-toggle');
+      if (!btn || !window.QuizHub) return;
+      function syncReadUi() {
+        const reads = QuizHub.getReadChapters ? QuizHub.getReadChapters() : {};
+        const done = Boolean(reads[chId] && reads[chId].read);
+        btn.textContent = done ? '✅ 已读（点击取消）' : '☐ 标记本章已读';
+        btn.className = done ? 'btn btn-ok' : 'btn';
+      }
+      btn.addEventListener('click', function () {
+        const reads = QuizHub.getReadChapters ? QuizHub.getReadChapters() : {};
+        const done = Boolean(reads[chId] && reads[chId].read);
+        QuizHub.markChapterRead(chId, !done);
+        syncReadUi();
+      });
+      syncReadUi();
+    })();
+  </script>
+</body>
+</html>

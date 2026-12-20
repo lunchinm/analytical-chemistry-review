@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ch5 紫外-可见吸收光谱法（UV-Vis） · 分析化学I-2 复习站</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fdf6e3' stroke='%237c4d35' stroke-width='4'/%3E%3Cpath d='M24 12h16v5h-3v12l13 21c2 3.2-.3 7-4 7H18c-3.7 0-6-3.8-4-7l13-21V17h-3z' fill='%230f766e' fill-opacity='.18' stroke='%230f766e' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M20 42h24l5 8c1 1.6-.2 3.5-2 3.5H17c-1.8 0-3-1.9-2-3.5z' fill='%230f766e' fill-opacity='.65'/%3E%3Ccircle cx='28' cy='38' r='2.5' fill='%237c4d35'/%3E%3Ccircle cx='37' cy='34' r='2' fill='%237c4d35'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="ac-topbar no-print">
+    <div class="ac-breadcrumb">
+      <a href="index.html">← 返回总路线图</a>
+      <span>/</span>
+      <span>阶段 2：分子电子光谱</span>
+      <span>/</span>
+      <strong>Ch5 紫外-可见 UV-Vis</strong>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <button type="button" class="btn" id="btn-read-toggle">☐ 标记本章已读</button>
+      <a class="btn" href="formulas.html">📐 速查</a>
+      <a class="btn" href="exams.html">📝 原卷</a>
+      <a class="btn" href="wrongbook.html">📕 错题本</a>
+    </div>
+  </header>
+
+  <main>
+    <h1>Ch5 紫外-可见吸收光谱法（UV-Vis）</h1>
+
+    <div class="tldr">
+      <strong>一句话主线：</strong>UV-Vis 是分子电子跃迁带状光谱（<span class="kp">E<sub>分子</sub> = E<sub>电子</sub> + E<sub>振动</sub> + E<sub>转动</sub></span>）。必拿满分点：<span class="kp">四类有机跃迁与 R/K/B/E 谱带</span>、<span class="kp">溶剂极性对 π→π*（红移）与 n→π*（蓝移）的相反效应</span>、<span class="kp">朗伯-比尔定律 A = εcl、偏离因素与最适误差范围 A = 0.2～0.7</span>。
+    </div>
+
+    <h2>5.1 电子跃迁类型（有机 4+1 类 / 无机 2 类） <span class="tag-must">必考</span></h2>
+    <p><span class="kp">价电子能级顺序：σ &lt; π &lt; n &lt; π* &lt; σ*</span>；<span class="kp">跃迁能量顺序：σ→σ* &gt; n→σ* &gt; π→π* &gt; n→π*。</span></p>
+    <table>
+      <thead>
+        <tr><th>跃迁类型</th><th>存在基团 / 化合物</th><th>波长区 λ<sub>max</sub></th><th>ε<sub>max</sub> 与特征</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="kp">σ → σ*</span></td><td>饱和烃单键（CH<sub>4</sub> 125 nm，C<sub>2</sub>H<sub>6</sub> 135 nm）</td><td>&lt; 200 nm（远紫外）</td><td>能量最高，常作紫外透明溶剂</td></tr>
+        <tr><td><span class="kp">n → σ*</span></td><td>含 N、O、S、X 孤对电子的饱和有机物</td><td>~200 nm（近紫外）</td><td>100～300，弱；电负性越大 λ 越短</td></tr>
+        <tr><td><span class="kp">π → π*</span></td><td>含 C=C、C=O、芳环等不饱和键</td><td>~200 nm，共轭显著红移</td><td>随共轭增大（&gt;10<sup>4</sup>），<strong>K/E/B 带</strong></td></tr>
+        <tr><td><span class="kp">n → π*</span></td><td>含杂原子不饱和基（C=O、N=N、C=S）</td><td>200～400 nm</td><td><strong>&lt; 100（弱带）</strong>，如丙酮 279 nm (ε=30)</td></tr>
+        <tr><td><span class="kp">电荷迁移 (CT)</span></td><td>有机 D–A / 无机配体→金属氧化还原</td><td>可见光区</td><td><strong>&gt; 10<sup>4</sup>（极强宽带）</strong>，定量首选</td></tr>
+        <tr><td><span class="kp">配位场 (d–d / f–f)</span></td><td>过渡金属/稀土离子配合物</td><td>可见光区</td><td>&lt; 100（弱带），常用于配合物结构研究</td></tr>
+      </tbody>
+    </table>
+
+    <h2>5.2 核心术语与四类特征吸收带（R / K / B / E） <span class="tag-must">必考</span></h2>
+    <ul>
+      <li><span class="kp">生色团 vs 助色团：</span><span class="exp"><strong>生色团</strong>含不饱和键可产生 π→π* 或 n→π*（C=C、C=O、—NO<sub>2</sub>、—N=N—）；<strong>助色团</strong>含孤对电子的饱和基团（—OH、—NH<sub>2</sub>、—OR、—SH、—X），自身在 &gt;200 nm 无强吸收，但与生色团相连时使 λ<sub>max</sub> <strong>红移且增色</strong>。</span></li>
+      <li><span class="kp">四向位移：</span><span class="exp">红移（长波）/ 蓝移（短波）；增色（ε↑）/ 减色（ε↓）。强带 ε &gt; 10<sup>4</sup>，弱带 ε &lt; 10<sup>2</sup>。</span></li>
+    </ul>
+    <table>
+      <thead>
+        <tr><th>吸收带</th><th>跃迁机理</th><th>常见波段</th><th>摩尔吸光系数 ε 与特征</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="kp">R 带</span></td><td>n → π*（含杂原子不饱和基）</td><td>200～400 nm</td><td>ε &lt; 10<sup>2</sup>，弱带；极性溶剂中<strong>蓝移</strong></td></tr>
+        <tr><td><span class="kp">K 带</span></td><td>共轭体系 π → π*</td><td>217～280 nm（可延伸）</td><td><strong>ε &gt; 10<sup>4</sup>，强带</strong>，定量应用最广</td></tr>
+        <tr><td><span class="kp">B 带</span></td><td>芳香族 π → π*（苯环特征）</td><td>230～270 nm</td><td>ε ≈ 200，具<strong>精细振动结构</strong>（气体/非极性溶剂）</td></tr>
+        <tr><td><span class="kp">E 带</span></td><td>芳香族 π → π*</td><td>E<sub>1</sub> ~180 nm；E<sub>2</sub> ~200 nm</td><td>E<sub>1</sub> ≈ 4.7×10<sup>4</sup>；E<sub>2</sub> ≈ 7×10<sup>3</sup></td></tr>
+      </tbody>
+    </table>
+
+    <h2>5.3 影响吸收谱带的五大因素 <span class="tag-must">必考</span></h2>
+    <table>
+      <thead>
+        <tr><th>因素</th><th>效应方向</th><th>本质原因</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="kp">共轭效应</span></td><td><strong>红移 + 增色</strong></td><td>形成大 π 键，电子离域范围扩大，π→π* 能级差减小</td></tr>
+        <tr><td><span class="kp">空间位阻</span></td><td><strong>蓝移 + 减色</strong></td><td>破坏共轭体系共平面性，有效共轭减弱（如邻位二取代联苯、顺式&lt;反式）</td></tr>
+        <tr><td><span class="kp">溶剂极性 ↑（π→π*）</span></td><td><strong>红移</strong></td><td>激发态极性大于基态，极性溶剂更稳定激发态，ΔE 变小</td></tr>
+        <tr><td><span class="kp">溶剂极性 ↑（n→π*）</span></td><td><strong>蓝移</strong></td><td>基态 n 孤对电子与极性溶剂形成氢键被显著稳定，ΔE 变大；且精细结构消失</td></tr>
+        <tr><td><span class="kp">pH 变化</span></td><td>红移或蓝移</td><td>改变酸碱质子化/电离形态，增减共轭离域（如酚/酸碱指示剂）</td></tr>
+      </tbody>
+    </table>
+    <blockquote>易错提醒：极性溶剂增大时<strong>π→π* 红移、n→π* 蓝移</strong>——这是选择题万年坑，背口诀“派大星红了（π→π* 极性红移），n→π* 反着蓝”。</blockquote>
+
+    <h2>5.4 朗伯-比尔定律、偏离因素与最佳测量范围 <span class="tag-must">必考</span></h2>
+    <div class="formula-box">
+      <div class="f-eq">A = −lg T = lg(I<sub>0</sub> / I) = ε c l　　｜　　ε = (M / 10) · E<sup>1%</sup><sub>1cm</sub>　　｜　　A<sub>总</sub> = Σ ε<sub>i</sub> c<sub>i</sub> l</div>
+      <div class="f-note">ε 为摩尔吸光系数 [L/(mol·cm)]，一般不超过 10<sup>5</sup>；A 具有<strong>加和性</strong>，是多组分联立方程同时定量的依据。</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-eq">浓度测量相对误差：Δc / c = 0.434 ΔT / (T lg T)</div>
+      <div class="f-note">暗噪声占主导时，<strong>T = 0.368（A = 0.434）相对误差最小</strong>；实用最适吸光度范围为 <strong>A = 0.2～0.7</strong>（透光率 20%～63%）。</div>
+    </div>
+    <p><span class="kp">偏离朗伯-比尔定律的三大来源：</span><span class="exp">① <strong>化学因素</strong>（高浓度缔合如亚甲基蓝二聚体、Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> 水解，需控酸度/稀浓度）；② <strong>光学因素</strong>（<strong>非单色光</strong>最常见——需选 λ<sub>max</sub> 平坦处和窄带宽；杂散光、微粒散射 ∝ 1/λ<sup>4</sup>、界面反射、非平行光）；③ <strong>检测噪声</strong>（暗噪声 ΔT 限制高低端 A；散粒噪声 ΔT ∝ √I）。</span></p>
+
+    <h2>5.5 分光光度计部件、类型与校准 <span class="tag-freq">高频</span></h2>
+    <ul>
+      <li><span class="kp">关键部件：</span><span class="exp">光源（氘灯约 190～400 nm，课件 P44 标 200～400 nm + 卤钨灯 &gt;350 nm）；单色器（铝面光栅主流，置于<strong>样品池之前</strong>）；吸收池（<strong>光学玻璃仅可见区，熔融石英紫外-可见通用</strong>）；检测器（光电池/光电管/PMT/PDA 100 ms 全谱）。</span></li>
+      <li><span class="kp">三大校准：</span><span class="exp">波长校准用<strong>镨钕玻璃或钬玻璃</strong>；吸光度校准用 K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> / CuSO<sub>4</sub> 标准溶液；吸收池配对用交换法（透光率差 &lt;1%）。</span></li>
+    </ul>
+    <table>
+      <thead>
+        <tr><th>光度计类型</th><th>光路特点</th><th>核心优势 / 局限</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="kp">单光束</span></td><td>一束光，手工换参比池与样品池</td><td>便宜简单，但不能实时抵消光源波动</td></tr>
+        <tr><td><span class="kp">双光束</span></td><td>切光器分参比+样品两束</td><td>自动扣光源波动、可全波段扫描；成本高</td></tr>
+        <tr><td><span class="kp">双波长</span></td><td>两台单色器交替射出 λ<sub>1</sub>、λ<sub>2</sub></td><td>消除浑浊背景/共存组分干扰，高选择性</td></tr>
+        <tr><td><span class="kp">二极管阵列 (PDA)</span></td><td>复合光先过样品再经光栅照 1024 二极管</td><td><strong>~100 ms 瞬时全谱扫描</strong>，适动力学跟踪</td></tr>
+        <tr><td><span class="kp">光纤探头式</span></td><td>光纤传输代替传统吸收池光路</td><td>原位在线检测、微型便携</td></tr>
+      </tbody>
+    </table>
+    <p><span class="kp">定量应用拓展：</span><span class="exp">标准曲线法、对照法、多组分联立方程/等吸收双波长法、导数光谱法（d<sup>n</sup>A/dλ<sup>n</sup> 消除宽背景、提升分辨率）、测酸碱解离常数 K<sub>a</sub>、GB 7467-1987 二苯碳酰二肼法测水中 Cr<sup>6+</sup>（λ<sub>max</sub> = 540 nm，ε ≈ 4×10<sup>4</sup>）。</span></p>
+
+    <h2>5.6 高频自测 Checkpoint</h2>
+    <details class="checkpoint"><summary>Checkpoint 1 · 丙酮（CH<sub>3</sub>COCH<sub>3</sub>）在己烷与水中测得的 R 带 λ<sub>max</sub> 哪个更短？</summary>
+      <div class="cp-answer">
+        <strong>水中更短（蓝移）！</strong>丙酮 R 带属 n→π* 跃迁，水为强极性氢键溶剂，稳定了基态氧原子上的孤对 n 电子，使 n→π* 能级差 ΔE 增大，吸收峰向短波移动（蓝移）。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>Checkpoint 2 · 为什么定量分析应尽量把吸光度控制在 A = 0.2～0.7，而不是越大越好？</summary>
+      <div class="cp-answer">
+        由相对误差公式 Δc/c = 0.434ΔT/(TlgT)，A 过小（T→1）时 T 读数微小抖动会被 lgT 分母放大；A 过大（T→0）时透射光极弱、暗噪声和杂散光占比急剧上升。理论极小误差在 <strong>T = 36.8%（A = 0.434）</strong>，工程上取 0.2～0.7。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>Checkpoint 3 · 测 254 nm 苯的吸收时不小心用了普通玻璃比色皿，结果会怎样？</summary>
+      <div class="cp-answer">
+        普通光学玻璃在 <strong>&lt; 320 nm 紫外区强吸收几乎不透光</strong>，会导致背景吸光度爆表、检测不到真实样品信号。254 nm 必须使用<strong>熔融石英吸收池</strong>。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>Checkpoint 4 · 已知某分子 M = 400 g/mol，E<sup>1%</sup><sub>1cm</sub> = 250，求 ε。</summary>
+      <div class="cp-answer">
+        直接代入 ε = (M / 10) · E<sup>1%</sup><sub>1cm</sub> = (400 / 10) × 250 = <strong>1.0×10<sup>4</sup> L/(mol·cm)</strong>（属强吸收带）。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>Checkpoint 5 · 为什么选择 λ<sub>max</sub> 定量不仅灵敏度高，还能减轻“非单色光”引起的偏离？</summary>
+      <div class="cp-answer">
+        λ<sub>max</sub> 处不仅 ε 最大、灵敏度最高，而且吸收曲线处于平坦峰顶，单色器有限带宽内各波长的 ε 近似相等，最接近理想单色光条件，因此对朗伯-比尔定律的负偏离最小。
+      </div>
+    </details>
+  
+
+    <div class="next-cta no-print">
+
+      <div><strong>本章通关练习：</strong>刷完 25 道问卷星新增原卷（注意标待复核项）！</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn btn-primary" href="exams.html#ch5">📝 站内刷 Ch5 原卷（25 题）</a>
+        <a class="btn" href="https://ks.wjx.top/vm/eqVB4yT.aspx" target="_blank" rel="noopener">↗ 问卷星老师原卷（Ch5）</a>
+        <a class="btn btn-teal" href="ch06.html">下一章：Ch6 分子发光 →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="ac-footer">
+    《分析化学I-2（仪器分析）》独立复习站 · 暖纸张精读讲义（支持浏览器直接打印 A4，已脱敏零个人隐私）
+  </footer>
+
+  <script src="assets/quiz-hub.js"></script>
+  <script>
+    (function () {
+      const chId = "Ch5";
+      const btn = document.getElementById('btn-read-toggle');
+      if (!btn || !window.QuizHub) return;
+      function syncReadUi() {
+        const reads = QuizHub.getReadChapters ? QuizHub.getReadChapters() : {};
+        const done = Boolean(reads[chId] && reads[chId].read);
+        btn.textContent = done ? '✅ 已读（点击取消）' : '☐ 标记本章已读';
+        btn.className = done ? 'btn btn-ok' : 'btn';
+      }
+      btn.addEventListener('click', function () {
+        const reads = QuizHub.getReadChapters ? QuizHub.getReadChapters() : {};
+        const done = Boolean(reads[chId] && reads[chId].read);
+        QuizHub.markChapterRead(chId, !done);
+        syncReadUi();
+      });
+      syncReadUi();
+    })();
+  </script>
+</body>
+</html>

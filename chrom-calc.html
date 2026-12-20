@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>色谱 + 电位计算专项馆（直击期末 10 分计算） · 分析化学I-2 复习站</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fdf6e3' stroke='%237c4d35' stroke-width='4'/%3E%3Cpath d='M24 12h16v5h-3v12l13 21c2 3.2-.3 7-4 7H18c-3.7 0-6-3.8-4-7l13-21V17h-3z' fill='%230f766e' fill-opacity='.18' stroke='%230f766e' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M20 42h24l5 8c1 1.6-.2 3.5-2 3.5H17c-1.8 0-3-1.9-2-3.5z' fill='%230f766e' fill-opacity='.65'/%3E%3Ccircle cx='28' cy='38' r='2.5' fill='%237c4d35'/%3E%3Ccircle cx='37' cy='34' r='2' fill='%237c4d35'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .calc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:8px; margin:8px 0; }
+    .calc-grid label { display:flex; flex-direction:column; font-size:0.84rem; font-weight:700; color:var(--accent); }
+    .calc-grid input { margin-top:3px; padding:5px 8px; border:1px solid var(--divider); border-radius:4px; background:#fff; font-family:inherit; }
+    .calc-out { margin-top:8px; padding:8px 12px; background:#f0fdfa; border-left:4px solid var(--accent-teal); border-radius:4px; font-size:0.92rem; }
+  </style>
+</head>
+<body>
+  <header class="ac-topbar no-print">
+    <div class="ac-breadcrumb">
+      <a href="index.html">← 返回总路线图</a>
+      <span>/</span>
+      <strong>计算专项馆</strong>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <a class="btn" href="ch10.html">Ch10 电位</a>
+      <a class="btn" href="ch13.html">Ch13 色谱</a>
+      <a class="btn" href="formulas.html">📐 公式速查</a>
+    </div>
+  </header>
+
+  <main>
+    <h1>色谱 + 电位计算专项馆（直击期末 10 分计算）</h1>
+
+    <div class="tldr">
+      <strong>计算防丢分三准则：</strong>① 先统一单位（<code>min</code> 与 <code>mL/min</code>、<code>m</code> 与 <code>mm</code>、<code>mV</code> 与 <code>V</code>）；② 区分 <code>t<sub>R</sub></code> 与 <code>t<sub>R</sub>′ = t<sub>R</sub>−t<sub>M</sub></code>（算 <code>k / α / K / N<sub>eff</sub></code> 必扣死时间！）；③ 电位题动笔前先看清<strong>谁是正极</strong>！
+    </div>
+
+    <h2>一、即时验算小工具（纯本地 JS 计算，考前练手专用）</h2>
+
+    <h3>1. 色谱柱效、分离度 R<sub>s</sub> 与所需塔板数计算器</h3>
+    <div class="q-card">
+      <div class="calc-grid">
+        <label>死时间 t<sub>M</sub> (min)<input id="c-tm" type="number" step="0.01" value="1.0"></label>
+        <label>t<sub>R1</sub> (min)<input id="c-tr1" type="number" step="0.01" value="14.0"></label>
+        <label>t<sub>R2</sub> (min)<input id="c-tr2" type="number" step="0.01" value="17.0"></label>
+        <label>W<sub>1</sub> (min)<input id="c-w1" type="number" step="0.01" value="1.0"></label>
+        <label>W<sub>2</sub> (min)<input id="c-w2" type="number" step="0.01" value="1.0"></label>
+        <label>柱长 L (m)<input id="c-len" type="number" step="0.1" value="3.0"></label>
+      </div>
+      <button type="button" class="btn btn-teal" id="btn-calc-rs">⚡ 计算 k / α / N / R<sub>s</sub> / L<sub>min</sub></button>
+      <div class="calc-out" id="out-rs">点击按钮即时查看逐步结果（默认数据即课件 3.0 m 柱例题）。</div>
+    </div>
+
+    <h3>2. 归一化法质量分数计算器（最多 4 组分）</h3>
+    <div class="q-card">
+      <div class="calc-grid">
+        <label>A<sub>1</sub><input id="n-a1" type="number" step="0.1" value="18.1"></label>
+        <label>f<sub>1</sub>′<input id="n-f1" type="number" step="0.01" value="0.60"></label>
+        <label>A<sub>2</sub><input id="n-a2" type="number" step="0.1" value="43.6"></label>
+        <label>f<sub>2</sub>′<input id="n-f2" type="number" step="0.01" value="0.78"></label>
+        <label>A<sub>3</sub><input id="n-a3" type="number" step="0.1" value="29.9"></label>
+        <label>f<sub>3</sub>′<input id="n-f3" type="number" step="0.01" value="0.88"></label>
+        <label>A<sub>4</sub> (可选)<input id="n-a4" type="number" step="0.1" value="0"></label>
+        <label>f<sub>4</sub>′ (可选)<input id="n-f4" type="number" step="0.01" value="1"></label>
+      </div>
+      <button type="button" class="btn btn-teal" id="btn-calc-norm">⚡ 计算归一化质量分数</button>
+      <div class="calc-out" id="out-norm">默认数据即课件三种甲酯例题（15.2% / 47.8% / 37.0%）。</div>
+    </div>
+
+    <h3>3. 电位一次标准加入法（含稀释效应）计算器</h3>
+    <div class="q-card">
+      <div class="calc-grid">
+        <label>试液 V<sub>x</sub> (mL)<input id="p-vx" type="number" step="0.1" value="50"></label>
+        <label>加标 V<sub>s</sub> (mL)<input id="p-vs" type="number" step="0.1" value="1.0"></label>
+        <label>标液 c<sub>s</sub> (mol/L)<input id="p-cs" type="number" step="0.0001" value="0.001"></label>
+        <label>|ΔE| (mV)<input id="p-de" type="number" step="0.1" value="20.0"></label>
+        <label>实测斜率 S (mV/dec)<input id="p-s" type="number" step="0.1" value="58.0"></label>
+      </div>
+      <button type="button" class="btn btn-teal" id="btn-calc-pot">⚡ 算待测液浓度 c<sub>x</sub></button>
+      <div class="calc-out" id="out-pot">默认数据即学习指导习题 8 氟电极（50 mL 定容后 c<sub>x</sub> ≈ 1.59×10<sup>−5</sup> mol/L）。</div>
+    </div>
+
+    <h2>二、必练四大计算母题（步步踩分自测）</h2>
+    <details class="checkpoint"><summary>母题 1 · 苯二甲酸甲酯化内标法定量（摩尔质量双重换算！）</summary>
+      <div class="cp-answer">
+        <p>称取样品 0.3578 g，内标癸二酸 0.1029 g，甲酯化后测得：间苯二甲酸二甲酯(M=194) A=23.7, f′=0.77；癸二酸二甲酯(M=230) A=24.5, f′=1.00（原酸 M=166 与 202）。</p>
+        <p>m<sub>i</sub> = 0.1029 × (230/202) × (0.77×23.7)/(1.00×24.5) × (166/194) = 0.0747 g → W = 0.0747/0.3578 = <strong>20.9%</strong>。<br>记住口诀：<strong>“先酸变酯算内标，再按峰比算待测酯，最后酯变酸除总样！”</strong></p>
+      </div>
+    </details>
+    <details class="checkpoint"><summary>母题 2 · 由分配系数 K 反推所需塔板数 N 与洗脱时间（Ch13 p17）</summary>
+      <div class="cp-answer">
+        已知 K<sub>A</sub>=6.50, K<sub>B</sub>=6.31, 相体积比 V<sub>s</sub>/V<sub>M</sub>=0.422, 柱长 L=806 cm, 流速 u=7.10 cm/s。<br>
+        ① k<sub>A</sub> = K<sub>A</sub>(V<sub>s</sub>/V<sub>M</sub>) = 2.743；k<sub>B</sub> = 2.663。<br>
+        ② α = 6.50/6.31 = 1.030。<br>
+        ③ R<sub>s</sub>=1.5 所需 N = 16×1.5<sup>2</sup>×(1.030/0.030)<sup>2</sup>×(3.743/2.743)<sup>2</sup> ≈ <strong>7.9×10<sup>4</sup></strong>。<br>
+        ④ 死时间 t<sub>M</sub> = L/u = 806/7.10 = 113.5 s = 1.89 min；t<sub>RB</sub> = 1.89×(1+2.663) = <strong>6.92 min</strong>；t<sub>RA</sub> = 1.89×(1+2.743) = <strong>7.07 min</strong>。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>母题 3 · 反相 HPLC 流动相配比调整（Ch15 p23）</summary>
+      <div class="cp-answer">
+        30% MeOH (P′=5.1) + 70% H<sub>2</sub>O (P′=10.2) 时 t<sub>R</sub>=25.6 min, t<sub>M</sub>=0.35 min，求使 k<sub>2</sub>=5 的配比。<br>
+        ① k<sub>1</sub> = (25.6−0.35)/0.35 = 72.1；P<sub>1</sub>′ = 0.3×5.1 + 0.7×10.2 = 8.67。<br>
+        ② lg(5/72.1) = (P<sub>2</sub>′−8.67)/2 → P<sub>2</sub>′ ≈ 6.35 (≈6.38)。<br>
+        ③ 6.35 = 5.1φ + 10.2(1−φ) → φ ≈ <strong>0.75（75% 甲醇 + 25% 水）</strong>。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>母题 4 · 离子选择性电极干扰误差估算（K<sub>ij</sub> 公式）</summary>
+      <div class="cp-answer">
+        某单价阳离子电极对干扰单价阳离子 j 的选择性系数 K<sub>ij</sub> = 2.0×10<sup>−3</sup>，当 a<sub>i</sub> = 1.0×10<sup>−3</sup>、a<sub>j</sub> = 2.0×10<sup>−2</sup> mol/L 时，产生相对误差：<br>
+        <code>E<sub>r</sub> ≈ K<sub>ij</sub>(a<sub>j</sub>/a<sub>i</sub>)×100% = 2.0×10<sup>−3</sup> × 20 × 100% = <strong>+4.0%</strong></code>（偏高 4%）。
+      </div>
+    </details>
+
+  </main>
+
+  <footer class="ac-footer">
+    《分析化学I-2（仪器分析）》独立复习站 · 互动练习（进度自动存本地 ac_review_v1_，已脱敏零个人隐私）
+  </footer>
+
+  <script src="assets/quiz-hub.js"></script>
+  <script>
+    (function () {
+      function num(id) { return Number(document.getElementById(id).value); }
+      document.getElementById('btn-calc-rs').addEventListener('click', function () {
+        const tm = num('c-tm'), tr1 = num('c-tr1'), tr2 = num('c-tr2');
+        const w1 = num('c-w1'), w2 = num('c-w2'), L = num('c-len');
+        const out = document.getElementById('out-rs');
+        if (!(tm > 0 && tr2 > tr1 && tr1 > tm && w1 > 0 && w2 > 0 && L > 0)) {
+          out.textContent = '请输入合法正值且满足 tR2 > tR1 > tM。';
+          return;
+        }
+        const k1 = (tr1 - tm) / tm, k2 = (tr2 - tm) / tm, alpha = k2 / k1;
+        const Rs = (2 * (tr2 - tr1)) / (w1 + w2);
+        const N2 = 16 * Math.pow(tr2 / w2, 2);
+        const Nreq = 16 * 2.25 * Math.pow(alpha / (alpha - 1), 2) * Math.pow((k2 + 1) / k2, 2);
+        const Lmin = L * (Nreq / N2);
+        out.innerHTML = 'k<sub>1</sub> = <strong>' + k1.toFixed(2) + '</strong>，k<sub>2</sub> = <strong>' + k2.toFixed(2) +
+          '</strong>，α = <strong>' + alpha.toFixed(3) + '</strong>，R<sub>s</sub> = <strong>' + Rs.toFixed(2) +
+          '</strong><br>现柱 N<sub>2</sub> = <strong>' + Math.round(N2) + '</strong>，达 R<sub>s</sub>=1.5 需 N<sub>req</sub> = <strong>' +
+          Math.round(Nreq) + '</strong>，理论最短柱长 L<sub>min</sub> = <strong>' + Lmin.toFixed(2) + ' m</strong>。';
+      });
+      document.getElementById('btn-calc-norm').addEventListener('click', function () {
+        const vals = [1, 2, 3, 4].map((i) => ({ a: num('n-a' + i), f: num('n-f' + i) })).filter((x) => x.a > 0 && x.f > 0);
+        const sum = vals.reduce((s, x) => s + x.a * x.f, 0);
+        const out = document.getElementById('out-norm');
+        if (!sum) { out.textContent = '请至少填入一组正值 A 与 f′。'; return; }
+        out.innerHTML = 'Σ(f<sub>i</sub>′A<sub>i</sub>) = <strong>' + sum.toFixed(2) + '</strong> ｜ 各组分含量：' +
+          vals.map((x, idx) => 'W<sub>' + (idx + 1) + '</sub> = <strong>' + ((x.a * x.f / sum) * 100).toFixed(1) + '%</strong>').join('，');
+      });
+      document.getElementById('btn-calc-pot').addEventListener('click', function () {
+        const vx = num('p-vx'), vs = num('p-vs'), cs = num('p-cs'), de = Math.abs(num('p-de')), s = num('p-s');
+        const out = document.getElementById('out-pot');
+        if (!(vx > 0 && vs > 0 && cs > 0 && de > 0 && s > 0)) { out.textContent = '所有参数均须大于 0。'; return; }
+        const ratio = Math.pow(10, de / s);
+        const cx = (vs * cs) / (ratio * (vx + vs) - vx);
+        out.innerHTML = 'c′/c<sub>x</sub> = 10<sup>' + (de / s).toFixed(4) + '</sup> = <strong>' + ratio.toFixed(3) +
+          '</strong> ｜ 含稀释校正 c<sub>x</sub> = <strong>' + cx.toExponential(2) + ' mol/L</strong>。';
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ch8 核磁共振波谱法（NMR） · 分析化学I-2 复习站</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fdf6e3' stroke='%237c4d35' stroke-width='4'/%3E%3Cpath d='M24 12h16v5h-3v12l13 21c2 3.2-.3 7-4 7H18c-3.7 0-6-3.8-4-7l13-21V17h-3z' fill='%230f766e' fill-opacity='.18' stroke='%230f766e' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M20 42h24l5 8c1 1.6-.2 3.5-2 3.5H17c-1.8 0-3-1.9-2-3.5z' fill='%230f766e' fill-opacity='.65'/%3E%3Ccircle cx='28' cy='38' r='2.5' fill='%237c4d35'/%3E%3Ccircle cx='37' cy='34' r='2' fill='%237c4d35'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="ac-topbar no-print">
+    <div class="ac-breadcrumb">
+      <a href="index.html">← 返回总路线图</a>
+      <span>/</span>
+      <span>阶段 3：三大谱图解析核心</span>
+      <span>/</span>
+      <strong>Ch8 核磁共振 NMR</strong>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <button type="button" class="btn" id="btn-read-toggle">☐ 标记本章已读</button>
+      <a class="btn" href="formulas.html">📐 速查</a>
+      <a class="btn" href="exams.html">📝 原卷</a>
+      <a class="btn" href="wrongbook.html">📕 错题本</a>
+    </div>
+  </header>
+
+  <main>
+    <h1>Ch8 核磁共振波谱法（NMR）</h1>
+
+    <div class="tldr">
+      <strong>一句话主线：</strong>NMR 看的是分子里的<strong>氢（骨架碳）住在什么邻居环境中</strong>！牢记 3 大读谱参数：<span class="kp">化学位移 δ（位置，不随 B<sub>0</sub> 变！）</span>、<span class="kp">自旋裂分 n+1 律与 J 值（邻居个数与构型，J 也不随 B<sub>0</sub> 变！）</span>、<span class="kp">积分面积（各组氢个数比）</span>。
+    </div>
+
+    <h2>8.1 原子核自旋、磁性核与共振条件 <span class="tag-must">必考</span></h2>
+    <p><span class="kp">磁性核判定（质子数 p、中子数 n 与自旋量子数 I）：</span><span class="exp"><strong>I ≠ 0 为磁性核</strong>（有磁矩 μ = γP，能出 NMR 信号）；I = 0 为非磁性核（无信号）。</span></p>
+    <ul>
+      <li>① p 与 n <strong>同为偶数 → I = 0</strong>（无 NMR 信号）：<sup>12</sup>C、<sup>16</sup>O、<sup>32</sup>S。</li>
+      <li>② p 与 n <strong>同为奇数 → I = 整数</strong>：<sup>2</sup>H（I=1）、<sup>6</sup>Li。</li>
+      <li>③ p + n = <strong>奇数 → I = 半整数</strong>：尤以 <strong>I = 1/2 最宜测 NMR</strong>（无电四极矩、谱线尖锐）——<sup>1</sup>H、<sup>13</sup>C、<sup>15</sup>N、<sup>19</sup>F、<sup>31</sup>P。</li>
+    </ul>
+    <div class="formula-box">
+      <div class="f-eq">ΔE = hν<sub>0</sub> = (γ h / 2π) B<sub>0</sub>　→　共振频率：ν<sub>0</sub> = (γ / 2π) B<sub>0</sub>　（选律 Δm = ±1）</div>
+      <div class="f-note"><strong>产生 NMR 的三要素：</strong>① 磁性核（内因）；② 静磁场 B<sub>0</sub>（外因）；③ 射频电磁波（无线电波区，MHz 级）。例：B<sub>0</sub> = 2.35 T 时，<sup>1</sup>H 在 100 MHz 共振、<sup>13</sup>C 在 25 MHz、<sup>19</sup>F 在 94 MHz、<sup>31</sup>P 在 40.5 MHz。</div>
+    </div>
+    <p><span class="kp">灵敏度、饱和与弛豫时间 (T<sub>1</sub>、T<sub>2</sub>)：</span><span class="exp">热平衡服从玻尔兹曼分布；1.4 T (60 MHz, 300 K) 时低能级 α 核仅比高能级 β 核多约百万分之十，NMR 信号即靠这微弱净吸收！当高能级核来不及回落导致 N<sub>α</sub>=N<sub>β</sub> 时信号消失，称为<strong>饱和</strong>。</span></p>
+    <ul>
+      <li><span class="kp">自旋-晶格弛豫 (T<sub>1</sub>，纵向)：</span><span class="exp">能量传给周围环境/溶剂分子，恢复热平衡。</span></li>
+      <li><span class="kp">自旋-自旋弛豫 (T<sub>2</sub>，横向)：</span><span class="exp">能量传给邻近同类低能态核（反映分子核间作用）。</span></li>
+    </ul>
+
+    <h2>8.2 波谱仪结构、CW vs FT-NMR 与溶剂/标准样 <span class="tag-freq">高频</span></h2>
+    <p><span class="kp">仪器 6 大部件：</span><span class="exp">磁体（永久 &lt;2.1 T / 电磁 &lt;2.35 T / <strong>液氦 4 K 超导磁铁</strong>为主流，B<sub>0</sub> 越强灵敏度和频率差分辨率越高）、匀场线圈、射频源、探头（装样品管并兼发射接收）、接收机、计算机系统。三大技术指标：<strong>分辨率、稳定性、灵敏度</strong>。</span></p>
+    <table>
+      <thead>
+        <tr><th>对比项</th><th>连续波 CW-NMR</th><th>脉冲傅里叶变换 FT-NMR</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="kp">激发方式</span></td><td>扫频（定 B<sub>0</sub>）或扫场（定 ν），逐个扫</td><td><strong>强而短的射频脉冲</strong>同时激发该同位素全部核</td></tr>
+        <tr><td><span class="kp">信号与效率</span></td><td>直接得频域谱，大部分核在等待，慢且灵敏低</td><td>测时域 FID 衰减信号 → FT 转频域；累加多次大幅提高信噪比（S/N），省时灵敏</td></tr>
+      </tbody>
+    </table>
+    <p><span class="kp">溶剂与内标标准物 TMS（四甲基硅烷，Si(CH<sub>3</sub>)<sub>4</sub>）：</span><span class="exp">溶液浓度一般 2%～15%，常用不含 <sup>1</sup>H 的<strong>氘代溶剂</strong>（CDCl<sub>3</sub> 残峰 δ 7.26、氘代丙酮、C<sub>6</sub>D<sub>6</sub> 等）。<strong>选 TMS 的 5 大优点：</strong>① 12 个等效氢出<strong>尖锐单峰</strong>；② 硅电负性小、电子云屏蔽最大，定为 <strong>δ = 0 ppm</strong>（绝大多数有机 H 都在左侧低场）；③ 惰性稳定易溶、沸点低（27℃）易回收；④ 少量即够强；⑤ 水溶液可用 DSS / TSP-d<sub>4</sub> 替代。</span></p>
+
+    <h2>8.3 化学位移 δ（核心必考：δ 与 B<sub>0</sub> 无关！） <span class="tag-must">必考</span></h2>
+    <div class="formula-box">
+      <div class="f-eq">ν = (γ / 2π) (1 − σ) B<sub>0</sub>　　｜　　δ = [(ν<sub>样</sub> − ν<sub>TMS</sub>) / ν<sub>标</sub>] × 10<sup>6</sup> ≈ (σ<sub>TMS</sub> − σ<sub>样</sub>) × 10<sup>6</sup> （ppm）</div>
+      <div class="f-note">σ 为屏蔽常数。<strong>铁律：δ 数值完全不随外磁场 B<sub>0</sub> 改变</strong>（无量纲 ppm），但<strong>以 Hz 表示的共振频率差 Δν = ν<sub>样</sub> − ν<sub>TMS</sub> 随 B<sub>0</sub> 增大而成正比增大</strong>，因此高场仪分辨率更高！<strong>方向口诀：左低场、去屏蔽、δ 大；右高场、屏蔽强、δ 小。</strong></div>
+    </div>
+    <blockquote>易错提醒：考试常挖坑问“同一化合物在 300 MHz 和 500 MHz 仪上测得的 δ 和 Δν(Hz) 以及 J(Hz) 怎么变？”——答案：<strong>δ 不变，J 不变，唯独 Δν(Hz) 随频率成比例变大（500/300 倍）！</strong></blockquote>
+
+    <h2>8.4 影响化学位移的五大因素 <span class="tag-must">必考</span></h2>
+    <table>
+      <thead>
+        <tr><th>因素</th><th>位移方向</th><th>经典证据与实例（课件原值）</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="kp">1. 诱导效应</span></td><td>吸电子基 → 去屏蔽 → <strong>低场（δ↑，左移）</strong>；有加合性与渐远渐减性</td><td>加合：CH<sub>3</sub>Cl (3.05) &lt; CH<sub>2</sub>Cl<sub>2</sub> (5.30) &lt; <strong>CHCl<sub>3</sub> (7.27)</strong><br>渐远：CH<sub>3</sub>Br (2.68) → CH<sub>3</sub>CH<sub>2</sub>Br (1.65) → 末端 (0.90)</td></tr>
+        <tr><td><span class="kp">2. 共轭效应</span></td><td><strong>p–π 共轭</strong>（—OR/—NH<sub>2</sub>）→ 电子云↑ → <strong>高场（δ↓）</strong><br><strong>π–π 共轭</strong>（—C=O/—NO<sub>2</sub>）→ 电子云↓ → <strong>低场（δ↑）</strong></td><td>乙烯 (5.25)；烯醚 =CH– (<strong>4.03</strong>，高场！)；烯酮 β-H (<strong>6.27</strong>，低场！)。苯胺邻对位高场、硝基苯邻位低场</td></tr>
+        <tr><td><span class="kp">3. 磁各向异性</span></td><td>芳环/双键外侧平面 → <strong>去屏蔽（低场）</strong><br>叁键轴向 / 环上方正中心 → <strong>屏蔽（高场）</strong></td><td><strong>芳氢 (~7.27) &gt; 烯氢 (4.5～5.7) &gt; 炔氢 (~2.88) &gt; 烷氢 (0.8～1.7)</strong>；环多烯内侧 H 甚至出现 δ &lt; 0（−3.0 ppm）</td></tr>
+        <tr><td><span class="kp">4. 氢键效应</span></td><td>成氢键电子云↓ → <strong>显著低场（δ↑）</strong>且峰变宽</td><td>烯醇分子内氢键 <strong>11～16 ppm</strong>（与浓度无关）；醇 —OH 随浓度从 1 升至 5.5（分子间氢键受浓度/温度影响）</td></tr>
+        <tr><td><span class="kp">5. 溶剂与范德华</span></td><td>空间拥挤电子排斥 δ↑；苯溶剂各向异性可拉散重叠峰</td><td>CDCl<sub>3</sub> 中混少量 C<sub>6</sub>D<sub>6</sub> 可分开 DMF 氮上两个不等价甲基（~3.0/2.9）</td></tr>
+      </tbody>
+    </table>
+
+    <h2>8.5 典型质子化学位移 δ 速查表（解谱金表） <span class="tag-must">必背</span></h2>
+    <table>
+      <thead>
+        <tr><th>质子类型</th><th>δ 范围 (ppm)</th><th>质子类型</th><th>δ 范围 (ppm)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="kp">烷烃 R–CH<sub>3</sub> / R<sub>2</sub>CH<sub>2</sub> / R<sub>3</sub>CH</span></td><td>0.8～1.2 / 1.2～1.5 / ~1.5（CH<sub>3</sub>&lt;CH<sub>2</sub>&lt;CH）</td><td><span class="kp">烯氢 C=C–H</span></td><td>4.5～5.7（5.9）</td></tr>
+        <tr><td><span class="kp">烯丙 / 苄基 / 酮α-H</span>（Ar–CH、CH–C=O）</td><td>1.7～3.0（CH<sub>3</sub>CO ~2.1，ArCH<sub>3</sub> ~2.3）</td><td><span class="kp">芳氢 Ar–H</span>（苯 7.27）</td><td><strong>6.0～8.5</strong>（苯环特征区）</td></tr>
+        <tr><td><span class="kp">炔氢 —C≡C–H</span></td><td>~2.88（2.0～3.1）</td><td><span class="kp">醛基氢 R–CHO</span></td><td><strong>9.0～10.0</strong>（特征单/小偶合峰）</td></tr>
+        <tr><td><span class="kp">N–CH<sub>3</sub> / 与 O,X 相连</span>（HC–OR, HC–OH）</td><td>2.2～3.2 / <strong>3.0～4.1</strong>（RCOOCH ~3.7–4.1）</td><td><span class="kp">羧基氢 R–COOH</span></td><td><strong>10.5～12.0</strong>（宽峰）</td></tr>
+        <tr><td><span class="kp">醇 —OH / 胺 —NH</span>（活泼氢）</td><td>0.5(1)～5.5（重水 D<sub>2</sub>O 交换消失！）</td><td><span class="kp">酚 —OH / 烯醇 —OH</span></td><td>4～12 / <strong>14～16</strong>（极低场）</td></tr>
+      </tbody>
+    </table>
+
+    <h2>8.6 自旋耦合、n+1 裂分律、J 值与等价性 <span class="tag-must">必考</span></h2>
+    <ul>
+      <li><span class="kp">n+1 裂分律（一级图谱）：</span><span class="exp">对 I=1/2 核（<sup>1</sup>H、<sup>13</sup>C），邻近有 n 个<strong>磁等价且化学位移不同</strong>的质子时，目标峰裂分为 <strong>N = n+1</strong> 重峰（通用公式 2nI+1），峰高比符合二项式系数：d (1:1)、t (1:2:1)、q (1:3:3:1)。若相邻有两组不等价质子（n、m），且 J 不同 → 最多 <strong>(n+1)(m+1)</strong> 重峰；若 J 接近 → m+n+1。</span></li>
+      <li><span class="kp">一级图谱 vs 二级图谱：</span><span class="exp">以 <strong>|Δν| / J &gt; 10</strong>（弱耦合）为一阶谱，严格服从 n+1 律，直接从多重峰中心读 δ、从相邻裂距读 J；&lt; 10 为高级/二级谱（如对位不同二取代苯为左右对称 <strong>AA'BB'</strong> 假二重双峰！）。</span></li>
+      <li><span class="kp">耦合常数 J (Hz)：</span><span class="exp">J = |δ<sub>1</sub>−δ<sub>2</sub>| × 仪频（<strong>单位：ppm × MHz = Hz</strong>），<strong>与 B<sub>0</sub> 无关</strong>！典型大小：<strong>烯烃 <sup>3</sup>J<sub>反</sub> (12～18 Hz) &gt; <sup>3</sup>J<sub>顺</sub> (6～12 Hz) &gt; <sup>2</sup>J<sub>同碳</sub> (0～3 Hz)</strong>；饱和单键自由旋转 <sup>3</sup>J ≈ 6～8 Hz（~7 Hz）；超过 3 个键远程耦合 J≈0。</span></li>
+      <li><span class="kp">化学等价 vs 磁等价：</span><span class="exp">化学等价核（可经对称操作或快速旋转互换）δ 相同；<strong>磁等价</strong>须同时满足“化学等价 + <strong>对分子中任意其他核的 J 都相同</strong>”。磁等价核之间无裂分（如 CH<sub>2</sub>F<sub>2</sub>、TMS、ClCH<sub>2</sub>CH<sub>2</sub>Cl 均为单峰）；化学等价但磁不等价会产生复杂裂分（如 1,1-二氟乙烯、对二取代苯 AA'BB'）。</span></li>
+    </ul>
+
+    <h2>8.7 真实课件综合氢谱解析四连 + <sup>13</sup>C 谱速览 <span class="tag-must">30分实战</span></h2>
+    <p><span class="kp">解析六步法：</span><span class="exp">① 撇除溶剂峰（如 CDCl<sub>3</sub> 7.26）/TMS/杂质峰 → ② 算不饱和度 Ω = 1 + n<sub>C</sub> − n<sub>H</sub>/2 + n<sub>N</sub>/2 → ③ 积分面积定各组 H 数 → ④ 看 δ 定基团环境、看裂分和 J 拼邻居碎片 → ⑤ 拼出候选结构 → ⑥ 反向指认核验（活泼氢做 D<sub>2</sub>O 交换）。</span></p>
+    <table>
+      <thead>
+        <tr><th>分子式与 Ω</th><th>主要 <sup>1</sup>H NMR 特征</th><th>推断结构与关键推理</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="kp">C<sub>10</sub>H<sub>12</sub>O<sub>2</sub></span>（Ω=5）</td><td>7.3 (5H, s)；4.30 (2H, t)；3.0 (2H, t)；2.1 (3H, s)</td><td><strong>Ph–CH<sub>2</sub>CH<sub>2</sub>–O–CO–CH<sub>3</sub></strong>（4.30 与 3.0 为相互耦合的 –OCH<sub>2</sub>CH<sub>2</sub>–，氧连 4.30 更低场，2.1 为 CH<sub>3</sub>CO–）</td></tr>
+        <tr><td><span class="kp">C<sub>7</sub>H<sub>16</sub>O<sub>3</sub></span>（Ω=0）</td><td>5.30 (1H, s)；3.38 (6H, q)；1.37 (9H, t)</td><td><strong>HC(OCH<sub>2</sub>CH<sub>3</sub>)<sub>3</sub></strong>（三组乙氧基 q+t 相互耦合；CH 连 3 个氧剧烈去屏蔽至 5.30）</td></tr>
+        <tr><td><span class="kp">C<sub>8</sub>H<sub>8</sub>O<sub>2</sub></span>（Ω=5）</td><td>9.87 (1H, s)；7～8 (4H, 对称双d)；3.87 (3H, s)</td><td><strong>对甲氧基苯甲醛 CH<sub>3</sub>O–C<sub>6</sub>H<sub>4</sub>–CHO</strong>（9.87 醛基、对位二取代 AA'BB'、3.87 甲氧基）</td></tr>
+        <tr><td><span class="kp">C<sub>3</sub>H<sub>8</sub>O</span>（Ω=0）</td><td>4.0 (1H, m)；1.6 (1H, br s)；1.2 (6H, d)</td><td><strong>异丙醇 (CH<sub>3</sub>)<sub>2</sub>CHOH</strong>（典型异丙基 d 6H + m 1H；1.6 宽单峰活泼 OH）</td></tr>
+      </tbody>
+    </table>
+    <p><span class="kp"><sup>13</sup>C NMR 简介：</span><span class="exp">研究碳骨架，化学位移范围极宽（<strong>0～250 ppm</strong>，也用 TMS 为 0），<sup>13</sup>C 天然丰度仅 1.1%，几乎无 <sup>13</sup>C–<sup>13</sup>C 偶合；但相对灵敏度仅为 <sup>1</sup>H 的 <strong>1/5600</strong>，常规为对 <sup>1</sup>H 全去耦谱（每类碳出 1 条单线），<strong>峰面积通常与碳数不成正比</strong>！典型范围：烷烃 &lt;50、炔 65～90、烯/芳 100～150、酮/醛羰基 ~200+ ppm。</span></p>
+
+    <h2>8.8 高频自测 Checkpoint</h2>
+    <details class="checkpoint"><summary>Checkpoint 1 · 化合物 C<sub>9</sub>H<sub>10</sub>O<sub>2</sub> 仅出 3 个单峰：δ 7.29 (面积 84)、5.00 (34)、1.98 (50)，求结构！（课件例 2）</summary>
+      <div class="cp-answer">
+        Ω = 1 + 9 − 10/2 = 5（含苯环）。面积比 84 : 34 : 50 ≈ <strong>5 : 2 : 3</strong>（总 10H）。<br>
+        7.29 (5H, s) 为单取代苯基 Ph–；5.00 (2H, s) 是<strong>同时接苯环与酯氧</strong>的低场 –CH<sub>2</sub>–O–（若接羰基不会高达 5.0！）；1.98 (3H, s) 为 CH<sub>3</sub>–CO–O–。故结构为<strong>乙酸苄酯 Ph–CH<sub>2</sub>–O–CO–CH<sub>3</sub></strong>。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>Checkpoint 2 · 在 400 MHz 仪上测得某反式烯烃双峰 δ=7.720 和 7.680，求耦合常数 J 并判断构型。</summary>
+      <div class="cp-answer">
+        J = |7.720 − 7.680| × 400 = <strong>16 Hz</strong>。因处于烯烃反式范围（12～18 Hz，大于顺式 6～12 Hz），故为<strong>反式构型</strong>。且换用 500 MHz 仪测时 J 仍为 16 Hz！
+      </div>
+    </details>
+    <details class="checkpoint"><summary>Checkpoint 3 · 判断下列哪些核无 NMR 信号：<sup>12</sup>C、<sup>13</sup>C、<sup>16</sup>O、<sup>19</sup>F、<sup>32</sup>S、<sup>31</sup>P。</summary>
+      <div class="cp-answer">
+        <strong>无信号（p、n 同偶，I = 0）：</strong><sup>12</sup>C、<sup>16</sup>O、<sup>32</sup>S。<br>
+        <strong>有信号（I = 1/2）：</strong><sup>13</sup>C、<sup>19</sup>F、<sup>31</sup>P。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>Checkpoint 4 · 为什么乙醇（CH<sub>3</sub>CH<sub>2</sub>OH）中 CH<sub>3</sub> 是三重峰、CH<sub>2</sub> 是四重峰、OH 常见单峰？</summary>
+      <div class="cp-answer">
+        CH<sub>3</sub> 邻碳有 2 个等效 H → 2+1 = <strong>三重峰 (1:2:1)</strong>；CH<sub>2</sub> 邻碳有 3 个等效 H → 3+1 = <strong>四重峰 (1:3:3:1)</strong>；通常微量酸催化使 OH 发生<strong>快速质子交换</strong>，平均掉了与 CH<sub>2</sub> 的偶合作用，故呈单峰（超纯无水乙醇中才可见偶合）。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>Checkpoint 5 · 为何单取代苯胺的邻/对位氢比间位氢更靠高场，而硝基苯恰好相反？</summary>
+      <div class="cp-answer">
+        苯胺的 –NH<sub>2</sub> 与苯环发生 <strong>p–π 共轭</strong>，将电子云推向<strong>邻、对位</strong> → 屏蔽增大 → 高场（δ 最小是对位三重峰，最高场）；硝基苯的 –NO<sub>2</sub> 为强吸电子并具 π–π 共轭拉走电子云，邻位受去屏蔽最强烈 → 移至最低场（双重峰）。
+      </div>
+    </details>
+  
+
+    <div class="next-cta no-print">
+
+      <div><strong>阶段 3 上半程完成！</strong>接下来在 Stage 2B 会补齐 Ch9/Ch10 电化学与三大谱图专项馆。</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn btn-primary" href="exams.html#ms">📝 先体验 Ch17 分子质谱原卷</a>
+        <a class="btn" href="index.html">← 回总路线图打卡进度</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="ac-footer">
+    《分析化学I-2（仪器分析）》独立复习站 · 暖纸张精读讲义（支持浏览器直接打印 A4，已脱敏零个人隐私）
+  </footer>
+
+  <script src="assets/quiz-hub.js"></script>
+  <script>
+    (function () {
+      const chId = "Ch8";
+      const btn = document.getElementById('btn-read-toggle');
+      if (!btn || !window.QuizHub) return;
+      function syncReadUi() {
+        const reads = QuizHub.getReadChapters ? QuizHub.getReadChapters() : {};
+        const done = Boolean(reads[chId] && reads[chId].read);
+        btn.textContent = done ? '✅ 已读（点击取消）' : '☐ 标记本章已读';
+        btn.className = done ? 'btn btn-ok' : 'btn';
+      }
+      btn.addEventListener('click', function () {
+        const reads = QuizHub.getReadChapters ? QuizHub.getReadChapters() : {};
+        const done = Boolean(reads[chId] && reads[chId].read);
+        QuizHub.markChapterRead(chId, !done);
+        syncReadUi();
+      });
+      syncReadUi();
+    })();
+  </script>
+</body>
+</html>

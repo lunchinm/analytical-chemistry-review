@@ -1,0 +1,359 @@
+/* === 《分析化学I-2（仪器分析）》复习站 · ExamPass 暖纸张共享样式 === */
+:root {
+  --paper: #fdf6e3;
+  --paper-dark: #f5ecd7;
+  --ink: #2c2c2c;
+  --ink-light: #555;
+  --accent: #7c4d35;
+  --accent-blue: #1d4ed8;
+  --accent-teal: #0f766e;
+  --divider: #d6c8a8;
+  --card-bg: #fef9ef;
+  --card-border: #e8dcc8;
+  --correct: #16a34a;
+  --correct-bg: #f0fdf4;
+  --wrong: #dc2626;
+  --wrong-bg: #fef2f2;
+  --warn: #d97706;
+  --warn-bg: #fffbeb;
+  --radius: 6px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11.2pt;
+  line-height: 1.72;
+  color: var(--ink);
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 18px 18px 56px;
+  background: var(--paper);
+}
+
+a { color: var(--accent-blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* 化学上下标精准排版 */
+sub, sup {
+  font-size: 0.76em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+sup { top: -0.45em; }
+sub { bottom: -0.22em; }
+
+/* 顶部面包屑与阅读打卡条 */
+.ac-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  margin-bottom: 14px;
+  background: var(--paper-dark);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius);
+  font-size: 0.92rem;
+}
+.ac-breadcrumb { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ac-breadcrumb a { color: var(--accent); font-weight: 700; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--divider);
+  background: var(--card-bg);
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn:hover { border-color: var(--accent); background: var(--paper-dark); text-decoration: none; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-primary:hover { background: #643c28; color: #fff; }
+.btn-ok { background: var(--correct); border-color: var(--correct); color: #fff; }
+.btn-warn { background: var(--warn); border-color: var(--warn); color: #fff; }
+.btn-bad { background: var(--wrong); border-color: var(--wrong); color: #fff; }
+.btn-teal { background: var(--accent-teal); border-color: var(--accent-teal); color: #fff; }
+
+h1 { font-size: 1.55em; border-bottom: 2px solid var(--divider); padding-bottom: 8px; margin: 0 0 12px; }
+h2 { font-size: 1.2em; border-bottom: 1px solid var(--divider); padding-bottom: 4px; margin: 22px 0 10px; }
+h3 { font-size: 1.05em; margin: 16px 0 6px; }
+
+/* 双色扫读 & 四色标签 & 待复核徽章 */
+.kp { font-weight: 700; color: var(--ink); }
+.exp { color: var(--ink-light); font-weight: 400; }
+
+.tag-must, .tag-key, .tag-freq, .tag-info, .tag-pending, .tag-verified, .tag-calc {
+  display: inline-block;
+  font-size: 0.74rem;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-weight: 700;
+  vertical-align: middle;
+  margin-left: 4px;
+}
+.tag-must { background: #fee2e2; color: #991b1b; }
+.tag-key { background: #fef3c7; color: #92400e; }
+.tag-freq { background: #dbeafe; color: #1e40af; }
+.tag-info { background: #e2e8f0; color: #334155; }
+.tag-pending { background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
+.tag-verified { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.tag-calc { background: #ccfbf1; color: #115e59; }
+
+/* 结论框 / 易错红框 / 折叠自测 */
+.tldr {
+  background: var(--paper-dark);
+  border-left: 4px solid var(--accent);
+  padding: 10px 14px;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  margin: 10px 0 14px;
+}
+blockquote {
+  margin: 10px 0;
+  padding: 8px 12px;
+  background: var(--wrong-bg);
+  border-left: 4px solid var(--wrong);
+  color: #7f1d1d;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: 0.94em;
+}
+.checkpoint {
+  margin: 10px 0;
+  padding: 8px 12px;
+  background: #eff6ff;
+  border-left: 4px solid var(--accent-blue);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.checkpoint summary { cursor: pointer; font-weight: 700; color: #1e40af; }
+.cp-answer { margin-top: 6px; color: var(--ink); }
+
+/* 化学公式框 */
+.formula-box {
+  margin: 10px 0;
+  padding: 10px 14px;
+  background: #f0fdfa;
+  border: 1px solid #99f6e4;
+  border-left: 4px solid var(--accent-teal);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: "Cambria Math", "Times New Roman", "Microsoft YaHei", serif;
+  font-size: 1.05em;
+  overflow-x: auto;
+}
+.formula-box .f-eq {
+  font-size: 1.15em;
+  font-weight: 700;
+  color: #134e4a;
+  letter-spacing: 0.02em;
+}
+.formula-box .f-note {
+  margin-top: 4px;
+  font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  font-size: 0.88em;
+  color: #374151;
+}
+
+/* 通用表格 & 谱图数据表 */
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 0.92em; background: var(--card-bg); }
+th, td { border: 1px solid var(--divider); padding: 6px 9px; text-align: left; vertical-align: top; }
+th { background: var(--paper-dark); font-weight: 700; }
+
+.spec-table {
+  width: auto;
+  min-width: 240px;
+  max-width: 100%;
+  margin: 8px 0;
+  font-variant-numeric: tabular-nums;
+}
+.spec-table th { background: #e6dfd0; text-align: center; }
+.spec-table td { text-align: center; padding: 4px 12px; }
+.spec-table tr.base-peak td { font-weight: 700; background: #fef3c7; }
+
+/* 首页网格与卡片 */
+.score-bar {
+  display: grid;
+  grid-template-columns: 5fr 3fr 1fr 1fr;
+  gap: 4px;
+  margin: 10px 0 16px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-align: center;
+}
+.score-bar div {
+  padding: 6px 4px;
+  border-radius: 4px;
+  border: 1px solid var(--divider);
+}
+.sb-obj { background: #dbeafe; color: #1e3a8a; }
+.sb-spec { background: #fef3c7; color: #92400e; }
+.sb-calc { background: #ccfbf1; color: #115e59; }
+.sb-essay { background: #fee2e2; color: #991b1b; }
+
+.stage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+  margin: 10px 0 16px;
+}
+.nav-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 11px 13px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.nav-card:hover { border-color: var(--accent); background: var(--paper-dark); text-decoration: none; }
+.nav-card .nc-title { font-weight: 700; font-size: 0.98rem; color: var(--ink); }
+.nav-card .nc-sub { font-size: 0.84rem; color: var(--ink-light); }
+.nav-card .nc-meta { font-size: 0.78rem; color: var(--accent); font-weight: 600; margin-top: 2px; }
+.nav-card.spec-card { border-left-color: var(--accent-teal); }
+.nav-card.exam-card { border-left-color: #b91c1c; background: #fffaf5; }
+
+.stat-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 14px;
+  background: var(--paper-dark);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius);
+  margin: 10px 0 14px;
+  font-size: 0.94rem;
+}
+.stat-strip strong { color: var(--accent); }
+
+/* 章末闯关跳转卡片 */
+.next-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+  padding: 14px 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--divider);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+}
+
+/* 测验卡片与引擎样式 */
+.quiz-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--paper-dark);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius);
+  margin-bottom: 14px;
+}
+.q-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin: 10px 0;
+}
+.q-card.correct { border-left: 4px solid var(--correct); background: var(--correct-bg); }
+.q-card.wrong   { border-left: 4px solid var(--wrong); background: var(--wrong-bg); }
+.q-card.partial { border-left: 4px solid var(--warn); background: var(--warn-bg); }
+.q-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; }
+.q-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-weight: 700; }
+.q-images { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.q-images img { max-width: 100%; height: auto; border: 1px solid var(--divider); border-radius: 4px; background: #fff; padding: 3px; }
+.q-fill-input {
+  width: 100%;
+  padding: 7px 10px;
+  margin-top: 6px;
+  border: 1px solid var(--divider);
+  border-radius: 4px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 0.95em;
+}
+.q-textarea {
+  width: 100%;
+  min-height: 76px;
+  margin-top: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--divider);
+  border-radius: 4px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 0.94em;
+}
+.option {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 5px 10px;
+  margin: 4px 0;
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  cursor: pointer;
+  background: #fefcf5;
+}
+.option:hover { background: var(--paper-dark); }
+.option.correct-answer { border-color: var(--correct); background: var(--correct-bg); }
+.option.wrong-answer { border-color: var(--wrong); background: var(--wrong-bg); }
+.rubric-box {
+  margin-top: 8px;
+  padding: 10px 12px;
+  background: var(--paper);
+  border: 1px solid var(--divider);
+  border-radius: 4px;
+  font-size: 0.92em;
+}
+.self-rate-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.result-box {
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: #fff;
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  font-size: 0.92em;
+}
+.source-note { margin-top: 5px; font-size: 0.84em; color: #78350f; }
+.weak-table { margin-top: 10px; }
+
+footer.ac-footer {
+  margin-top: 32px;
+  padding-top: 12px;
+  border-top: 1px solid var(--divider);
+  font-size: 0.85rem;
+  color: var(--ink-light);
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  body { padding: 12px 12px 44px; font-size: 10.5pt; }
+  .score-bar { grid-template-columns: 1fr 1fr; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff !important; color: #000 !important; max-width: 100%; padding: 0; font-size: 10pt; line-height: 1.42; }
+  .q-card, .tldr, .formula-box, .nav-card, table, th, td { background: #fff !important; break-inside: avoid; page-break-inside: avoid; }
+  th { background: #f1f5f9 !important; }
+  blockquote { background: #fef2f2 !important; }
+  a { color: #000 !important; text-decoration: none !important; }
+}

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>动态错题重做室 · 分析化学I-2 复习站</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fdf6e3' stroke='%237c4d35' stroke-width='4'/%3E%3Cpath d='M24 12h16v5h-3v12l13 21c2 3.2-.3 7-4 7H18c-3.7 0-6-3.8-4-7l13-21V17h-3z' fill='%230f766e' fill-opacity='.18' stroke='%230f766e' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M20 42h24l5 8c1 1.6-.2 3.5-2 3.5H17c-1.8 0-3-1.9-2-3.5z' fill='%230f766e' fill-opacity='.65'/%3E%3Ccircle cx='28' cy='38' r='2.5' fill='%237c4d35'/%3E%3Ccircle cx='37' cy='34' r='2' fill='%237c4d35'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="ac-topbar no-print">
+    <div class="ac-breadcrumb">
+      <a href="index.html">← 返回总路线图</a>
+      <span>/</span>
+      <strong>错题重做室</strong>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <a class="btn" href="exams.html">📝 老师原卷</a>
+      <a class="btn" href="final-mock.html">🏆 期末模拟</a>
+    </div>
+  </header>
+
+  <main>
+    <h1>动态错题重做室</h1>
+
+    <div class="stat-strip" id="wb-stats">
+      <span>📕 待消错题：<strong id="wb-total">0</strong> 题</span>
+      <span>｜ 🗂️ 存储域：<code>ac_review_v1_wrongbook</code></span>
+    </div>
+    <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 14px;">
+      <select id="wb-filter" style="padding:6px 10px;border:1px solid var(--divider);border-radius:4px;background:#fff;font-family:inherit;">
+        <option value="">全部章节</option>
+      </select>
+      <button type="button" class="btn btn-primary" id="wb-btn-redo">↻ 互动重做筛选题</button>
+      <button type="button" class="btn btn-bad" id="wb-btn-clear">🗑️ 清空错题本</button>
+    </div>
+
+    <div id="wb-empty" class="tldr" style="display:none;background:#f0fdf4;border-left-color:#16a34a;">
+      <strong>🎉 当前筛选下没有待消错题！</strong>去做一套 <a href="exams.html">老师原卷</a> 或 <a href="final-mock.html">期末全真模拟 A/B 卷</a>，答错或自评“漏要点/不会”的题会自动汇集到这里。
+    </div>
+    <div id="wb-list"></div>
+    <div id="quiz-root" style="margin-top:14px;"></div>
+
+  </main>
+
+  <footer class="ac-footer">
+    《分析化学I-2（仪器分析）》独立复习站 · 互动练习（进度自动存本地 ac_review_v1_，已脱敏零个人隐私）
+  </footer>
+
+  <script src="assets/quiz-hub.js"></script>
+  <script>
+    (function () {
+      const totalEl = document.getElementById('wb-total');
+      const filterEl = document.getElementById('wb-filter');
+      const listEl = document.getElementById('wb-list');
+      const emptyEl = document.getElementById('wb-empty');
+      const quizRoot = document.getElementById('quiz-root');
+
+      function getAll() {
+        const book = QuizHub.getWrongBook ? QuizHub.getWrongBook() : {};
+        return Object.values(book || {}).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+      }
+
+      function syncFilterOptions(items) {
+        const cur = filterEl.value;
+        const chs = [...new Set(items.map((x) => x.lecture || x.chapter || '综合'))].sort();
+        filterEl.innerHTML = '<option value="">全部章节（' + items.length + '）</option>' +
+          chs.map((c) => '<option value="' + c + '">' + c + '</option>').join('');
+        if (chs.includes(cur)) filterEl.value = cur;
+      }
+
+      function filtered() {
+        const f = filterEl.value;
+        const all = getAll();
+        return f ? all.filter((x) => (x.lecture || x.chapter || '综合') === f) : all;
+      }
+
+      function render() {
+        const all = getAll();
+        totalEl.textContent = all.length;
+        syncFilterOptions(all);
+        const items = filtered();
+        listEl.innerHTML = '';
+        if (!items.length) {
+          emptyEl.style.display = 'block';
+          return;
+        }
+        emptyEl.style.display = 'none';
+        items.forEach((q, idx) => {
+          const card = document.createElement('div');
+          card.className = 'q-card wrong';
+          const ansStr = Array.isArray(q.answer) ? q.answer.join('') : (q.answer || '');
+          const head = document.createElement('div');
+          head.className = 'q-head';
+          const meta = document.createElement('div');
+          meta.className = 'q-meta';
+          meta.textContent = (idx + 1) + '. [' + (q.lecture || q.chapter || '综合') + ']';
+          const actions = document.createElement('div');
+          actions.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;';
+          if (q.refUrl) {
+            const a = document.createElement('a');
+            a.className = 'btn';
+            a.href = q.refUrl;
+            a.textContent = q.refLabel || '回看讲义';
+            actions.appendChild(a);
+          }
+          const okBtn = document.createElement('button');
+          okBtn.type = 'button';
+          okBtn.className = 'btn btn-ok';
+          okBtn.textContent = '✅ 已掌握·消错';
+          okBtn.addEventListener('click', () => {
+            QuizHub.removeWrongById(q.id);
+            render();
+          });
+          actions.appendChild(okBtn);
+          head.append(meta, actions);
+
+          const body = document.createElement('div');
+          body.innerHTML = q.q || '';
+          const exp = document.createElement('div');
+          exp.className = 'source-note';
+          exp.textContent = '参考答案：' + ansStr + (q.explanation ? ' ｜ ' + q.explanation : '');
+          card.append(head, body, exp);
+          listEl.appendChild(card);
+        });
+      }
+
+      document.getElementById('wb-btn-redo').addEventListener('click', function () {
+        const items = filtered();
+        if (!items.length) return;
+        listEl.innerHTML = '';
+        QuizHub.mountQuiz({
+          containerId: 'quiz-root',
+          quizId: 'wrongbook_redo',
+          questions: items,
+          mode: 'practice',
+          durationMinutes: 45,
+          onComplete: function () {
+            const tip = document.createElement('div');
+            tip.className = 'tldr';
+            tip.innerHTML = '<strong>重做结束！</strong>客观题答对的项目可点下方按钮一键移出错题本。';
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'btn btn-ok';
+            btn.style.marginLeft = '8px';
+            btn.textContent = '一键消除本次答对的客观题';
+            btn.addEventListener('click', () => {
+              items.forEach((q) => {
+                if (q.type === 'short' || q.type === 'fill') return;
+                const card = quizRoot.querySelector('[data-qid="' + q.id + '"]');
+                if (card && card.classList.contains('correct')) QuizHub.removeWrongById(q.id);
+              });
+              quizRoot.innerHTML = '';
+              render();
+            });
+            tip.appendChild(btn);
+            quizRoot.prepend(tip);
+          },
+        });
+      });
+
+      document.getElementById('wb-btn-clear').addEventListener('click', function () {
+        if (!confirm('确认清空全部错题本记录吗？该操作不可撤销。')) return;
+        QuizHub.clearWrongBook();
+        quizRoot.innerHTML = '';
+        render();
+      });
+
+      filterEl.addEventListener('change', () => { quizRoot.innerHTML = ''; render(); });
+      render();
+    })();
+  </script>
+</body>
+</html>

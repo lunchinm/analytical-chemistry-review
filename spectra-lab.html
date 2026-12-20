@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>三大谱图解析馆（IR / NMR / MS · 30 分核心） · 分析化学I-2 复习站</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fdf6e3' stroke='%237c4d35' stroke-width='4'/%3E%3Cpath d='M24 12h16v5h-3v12l13 21c2 3.2-.3 7-4 7H18c-3.7 0-6-3.8-4-7l13-21V17h-3z' fill='%230f766e' fill-opacity='.18' stroke='%230f766e' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M20 42h24l5 8c1 1.6-.2 3.5-2 3.5H17c-1.8 0-3-1.9-2-3.5z' fill='%230f766e' fill-opacity='.65'/%3E%3Ccircle cx='28' cy='38' r='2.5' fill='%237c4d35'/%3E%3Ccircle cx='37' cy='34' r='2' fill='%237c4d35'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="ac-topbar no-print">
+    <div class="ac-breadcrumb">
+      <a href="index.html">← 返回总路线图</a>
+      <span>/</span>
+      <strong>三大谱图解析馆</strong>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <a class="btn" href="ch07.html">Ch7 IR</a>
+      <a class="btn" href="ch08.html">Ch8 NMR</a>
+      <a class="btn" href="ch17.html">Ch17 MS</a>
+      <a class="btn btn-primary" href="exams.html#ms">📝 100分质谱原卷</a>
+    </div>
+  </header>
+
+  <main>
+    <h1>三大谱图解析馆（IR / NMR / MS · 30 分核心）</h1>
+
+    <div class="tldr">
+      <strong>30 分通关铁律（四步联合解谱法）：</strong>① <strong>MS + 元素分析</strong>定 M<sup>+·</sup>、氮律、Cl/Br 同位素峰 → 得分子式与不饱和度 <code>U = 1 + n<sub>C</sub> + n<sub>N</sub>/2 − (n<sub>H</sub>+n<sub>X</sub>)/2</code>；② <strong>IR</strong> 先看 &gt;3000 / 2820+2720 / 2250 / 1820–1650 / 1600+1500 → 圈官能团；③ <strong><sup>1</sup>H NMR</strong> 查积分比、化学位移 δ 与 <code>n+1</code> 裂分 → 拼碳氢碎片；④ <strong>MS 碎片</strong>回检（失 15/18/28/31、基峰 91/105/77/43/57/31/30）确认唯一结构！
+    </div>
+
+    <h2>一、考场 10 秒三联指纹对照卡</h2>
+    <table>
+      <thead>
+        <tr><th>维度</th><th>IR（cm<sup>−1</sup>）黄金信号</th><th><sup>1</sup>H NMR（δ, ppm）黄金信号</th><th>MS（m/z）黄金信号</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="kp">苯环</span></td><td>~3050 + 1600/1500；γ<sub>=CH</sub> 定取代</td><td>6.5～8.5（单取代 5H；对位 AA′BB′ 4H）</td><td><strong>77 / 51 / 39</strong>；苄基卓鎓 <strong>91</strong>；苯甲酰 <strong>105</strong></td></tr>
+        <tr><td><span class="kp">羟基 / 羧基</span></td><td>醇 3600~3200 宽 + 1050~1150；酸 3400~2500 超宽 + 1700</td><td>醇 0.5~5.5（D<sub>2</sub>O 消失）；酚 4~12；羧酸 <strong>10.5~12</strong></td><td>伯醇 <strong>31</strong> (CH<sub>2</sub>OH<sup>+</sup>) + M−18 脱水峰</td></tr>
+        <tr><td><span class="kp">醛 / 酮 / 酯</span></td><td>醛 1725 + <strong>2820/2720</strong>；酮 ~1715；酯 <strong>1735 + 1250 宽</strong></td><td>醛基 <strong>9~10</strong>；酮α-CH<sub>3</sub> ~2.1；酯氧连 –OCH<sub>2</sub>– <strong>3.7~4.3</strong></td><td>麦氏：醛 44 / 甲酮 58 / 酸 60 / 甲酯 74；乙酰 <strong>43</strong>；失 CO = −28</td></tr>
+        <tr><td><span class="kp">含氮 / 卤素</span></td><td>伯胺/酰胺 3500/3400 双峰；腈 2260~2215；硝基 1550+1350</td><td>—NH<sub>2</sub> 宽峰；N–CH<sub>3</sub> 2.2~3.2</td><td><strong>奇数 M → 奇数个 N</strong>；胺 30；<strong>Cl 3:1、2Cl 9:6:1、Br 1:1</strong></td></tr>
+      </tbody>
+    </table>
+
+    <h2>二、综合联解特训（4 道真题级案例，先想再展开！）</h2>
+
+    <details class="checkpoint"><summary>特训 1 · C<sub>9</sub>H<sub>10</sub>O<sub>2</sub> 三谱联解（课件 Ch17 p64–65 原例）</summary>
+      <div class="cp-answer">
+        <p><strong>已知：</strong>IR：3030, 1600, 1500, 750, 700, <strong>1750</strong>, 1225, 1050 cm<sup>−1</sup>。NMR：δ 1.96 (18格, s)、5.00 (12格, s)、7.22 (31格, s)。MS：m/z 150(M), 108(M−42), <strong>91</strong>, 43。</p>
+        <p><strong>四步拆解：</strong>① U = 1+9−5 = 5（苯环+C=O）；② IR 1600/1500 + 750/700 锁定<strong>单取代苯环</strong>，1750 + 1225/1050 锁定<strong>酯基</strong>；③ NMR 积分比 18:12:31 ≈ 3:2:5，δ 5.00 (2H, s) 同时接苯环和酯氧（<strong>Ph–CH<sub>2</sub>–O–</strong>），1.96 (3H, s) 为 <strong>–COCH<sub>3</sub></strong>；④ MS 91（卓鎓）+ 43（CH<sub>3</sub>CO<sup>+</sup>）+ 108（失乙烯酮 42）双重验证！<br><strong>结论：乙酸苄酯 Ph–CH<sub>2</sub>–O–CO–CH<sub>3</sub>。</strong></p>
+      </div>
+    </details>
+
+    <details class="checkpoint"><summary>特训 2 · 未知含氮物（C 49.40%, H 9.6%, N 19.1%, M=73）三谱联解（Ch17 p65–66）</summary>
+      <div class="cp-answer">
+        <p><strong>已知：</strong>UV &gt;200 nm 无强吸收；IR：3500 双峰, 1680；NMR：δ 1.2 (3H, t), 2.2 (2H, q), 6.5 (2H, br)；MS：m/z 73, 57, 44, 29。</p>
+        <p><strong>四步拆解：</strong>① M=73 为<strong>奇数</strong> → 遵循氮规则含奇数个 N！算原子数 C<sub>3</sub>H<sub>7</sub>NO，U=1；② IR 3500 双峰 (–NH<sub>2</sub>) + 1680 (酰胺Ⅰ带 C=O) → <strong>伯酰胺</strong>；③ NMR 1.2(t, 3H) + 2.2(q, 2H) 为 <strong>CH<sub>3</sub>CH<sub>2</sub>–</strong> 乙基，6.5(br, 2H) 为 –CONH<sub>2</sub>；④ MS 44 (NH<sub>2</sub>CO<sup>+</sup>)、57 (M−16, 失 NH<sub>2</sub>)、29 (C<sub>2</sub>H<sub>5</sub><sup>+</sup>)。<br><strong>结论：丙酰胺 CH<sub>3</sub>CH<sub>2</sub>CONH<sub>2</sub>。</strong></p>
+      </div>
+    </details>
+
+    <details class="checkpoint"><summary>特训 3 · C<sub>8</sub>H<sub>8</sub>O<sub>2</sub> 同分异构三胞胎大辨析（考场最容易混淆！）</summary>
+      <div class="cp-answer">
+        三者分子式都是 C<sub>8</sub>H<sub>8</sub>O<sub>2</sub>（M=136，U=5），用三谱秒杀区分：
+        <ul>
+          <li><strong>苯甲酰甲醇 Ph–CO–CH<sub>2</sub>OH：</strong>MS <strong>基峰 105</strong> → 77 → 51，<strong>无 91</strong>；IR 有宽 O–H 与共轭 C=O。</li>
+          <li><strong>对甲氧基苯甲醛 CH<sub>3</sub>O–C<sub>6</sub>H<sub>4</sub>–CHO：</strong>IR <strong>2820/2720</strong> 双峰；NMR <strong>δ 9.87 (1H, s) + 3.87 (3H, s) + 7~8 对称 4H (AA′BB′)</strong>。</li>
+          <li><strong>羟基苯乙酮 HO–C<sub>6</sub>H<sub>4</sub>–COCH<sub>3</sub>：</strong>MS 136 → <strong>121 (M−15) → 93 (−CO) → 65 (−CO)</strong> + <strong>43 (CH<sub>3</sub>CO<sup>+</sup>)</strong>；NMR 有 δ 2.5 左右单峰 3H 与酚羟基。</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="checkpoint"><summary>特训 4 · 含卤未知物 M=154（M+2 ≈ 33%）碎片推理（排除异丙基陷阱！）</summary>
+      <div class="cp-answer">
+        <p><strong>数据：</strong>m/z 154(100), 156(33), 139(65), 111(48), 77(22), 51(14), 43(30)。</p>
+        <p><strong>关键得分点：</strong>① M:M+2 ≈ <strong>3:1</strong> → 含 1 个 Cl；② 推得分子式 C<sub>8</sub>H<sub>7</sub>ClO（U=5，苯环）；③ 154−15=139（失 CH<sub>3</sub>·），139−28=111（失 CO），77/51 苯环；④ <strong>为何 m/z 43 不是 C<sub>3</sub>H<sub>7</sub><sup>+</sup>？</strong>若为丙基苯氯代物，β-断裂必出 m/z 125（Cl–C<sub>6</sub>H<sub>4</sub>–CH<sub>2</sub><sup>+</sup>），谱中完全没有！故 43 必为 CH<sub>3</sub>CO<sup>+</sup>。<br><strong>结论：氯代苯乙酮 Cl–C<sub>6</sub>H<sub>4</sub>–CO–CH<sub>3</sub></strong>（仅凭 MS 无法定邻/间/对位置）。</p>
+      </div>
+    </details>
+
+    <h2>三、推荐联机检索谱库</h2>
+    <p>
+      <a class="btn" href="https://webbook.nist.gov/chemistry/" target="_blank" rel="noopener">🌐 NIST Chemistry WebBook</a>
+      <a class="btn" href="https://sdbs.db.aist.go.jp/" target="_blank" rel="noopener">🌐 SDBS 有机化合物谱库（日本 AIST）</a>
+      <a class="btn btn-teal" href="exams.html#ms">📝 去刷完整 100 分 MS 原卷</a>
+    </p>
+
+  </main>
+
+  <footer class="ac-footer">
+    《分析化学I-2（仪器分析）》独立复习站 · 互动练习（进度自动存本地 ac_review_v1_，已脱敏零个人隐私）
+  </footer>
+
+  <script src="assets/quiz-hub.js"></script>
+</body>
+</html>

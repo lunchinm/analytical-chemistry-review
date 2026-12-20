@@ -1,0 +1,7 @@
+# 构建产物与临时缓存
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak
+__pycache__/

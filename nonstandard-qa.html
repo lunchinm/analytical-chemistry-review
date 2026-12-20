@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>非标简答模板与仪器方法横向选型矩阵（10 分专项） · 分析化学I-2 复习站</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fdf6e3' stroke='%237c4d35' stroke-width='4'/%3E%3Cpath d='M24 12h16v5h-3v12l13 21c2 3.2-.3 7-4 7H18c-3.7 0-6-3.8-4-7l13-21V17h-3z' fill='%230f766e' fill-opacity='.18' stroke='%230f766e' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M20 42h24l5 8c1 1.6-.2 3.5-2 3.5H17c-1.8 0-3-1.9-2-3.5z' fill='%230f766e' fill-opacity='.65'/%3E%3Ccircle cx='28' cy='38' r='2.5' fill='%237c4d35'/%3E%3Ccircle cx='37' cy='34' r='2' fill='%237c4d35'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="ac-topbar no-print">
+    <div class="ac-breadcrumb">
+      <a href="index.html">← 返回总路线图</a>
+      <span>/</span>
+      <strong>非标简答与选型</strong>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <a class="btn" href="formulas.html">📐 公式速查</a>
+      <a class="btn" href="wrongbook.html">📕 错题本</a>
+    </div>
+  </header>
+
+  <main>
+    <h1>非标简答模板与仪器方法横向选型矩阵（10 分专项）</h1>
+
+    <div class="tldr">
+      <strong>非标开放简答满分三段式：</strong>① <strong>亮明首选方法/方案</strong>（明确到仪器+关键部件，如“GC-ECD”而非泛写“色谱”）；② <strong>紧扣机理与指标给 2～3 条硬理由</strong>（沸点/极性/灵敏度/干扰消除）；③ <strong>主动点出局限与前处理对策</strong>（如衍生化、TISAB、背景校正、盐窗防潮、联用 MS 定性）。
+    </div>
+
+    <h2>一、仪器分析核心方法横向选型总表（12 类对比）</h2>
+    <table>
+      <thead>
+        <tr><th>方法</th><th>测定对象与核心信息</th><th>检出限/量级</th><th>王牌优势</th><th>主要局限 / 禁忌</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="kp">ICP-AES</span></td><td>70+ 金属及部分非金属元素总量</td><td>ng/mL (μg/L)</td><td>多元素同时测、线性宽 4~6 数量级</td><td>贵、无价态/结构信息、非金属弱</td></tr>
+        <tr><td><span class="kp">AAS</span></td><td>单元素金属/半金属定量</td><td>火焰 μg/mL；石墨炉 ng/mL</td><td>选择性好、精密度高、便宜</td><td>通常一次一元素、石墨炉背景干扰大</td></tr>
+        <tr><td><span class="kp">AFS</span></td><td>As/Sb/Bi/Hg/Se 等氢化物元素</td><td>亚 ng/mL (极低)</td><td>灵敏度极高、线性宽、干扰少</td><td>覆盖元素范围较窄</td></tr>
+        <tr><td><span class="kp">UV-Vis</span></td><td>含生色团有机物/有色配合物</td><td>10<sup>−4</sup>~10<sup>−6</sup> mol/L</td><td>简单快准、通用定量基石</td><td>选择性有限、难做精细结构确证</td></tr>
+        <tr><td><span class="kp">分子荧光/磷光</span></td><td>刚性共轭发光体</td><td>比 UV-Vis 低 2~4 个数量级</td><td>暗背景高敏、可增 I<sub>0</sub> 放大</td><td>仅适用能发光分子、易受 O<sub>2</sub>/内滤猝灭</td></tr>
+        <tr><td><span class="kp">化学发光 CL</span></td><td>氧化还原反应/免疫标记(CLIA)</td><td>极低（pmol～fmol）</td><td><strong>无需光源单色器</strong>、无散射干扰</td><td>需特定化学发光体系</td></tr>
+        <tr><td><span class="kp">FTIR</span></td><td>极性官能团识别、指纹对照</td><td>常量/微量</td><td>快(&lt;1 s)、特征强、库全</td><td><strong>怕水（盐窗+强吸收）</strong>、定量精度不如 UV</td></tr>
+        <tr><td><span class="kp">拉曼 (SERS/RRS)</span></td><td>非极性对称骨架、水相生物样</td><td>常规弱；SERS 可达单分子</td><td><strong>不受水干扰</strong>、互补 IR</td><td>易受样品荧光干扰（换近红外激光）</td></tr>
+        <tr><td><span class="kp">NMR (<sup>1</sup>H/<sup>13</sup>C)</span></td><td>有机分子精确碳氢骨架与构型</td><td>mg 级（偏低）</td><td>无损、信息量最丰（定唯一异构体！）</td><td>贵、灵敏度低、需氘代溶剂</td></tr>
+        <tr><td><span class="kp">GC</span></td><td>挥发/热稳定混合物 (bp&lt;500℃, M&lt;400)</td><td>FID/ECD 极低</td><td>分离极强、毛细管塔板 10<sup>4</sup>~10<sup>6</sup></td><td>不挥发/热敏样须衍生化或换 HPLC</td></tr>
+        <tr><td><span class="kp">HPLC</span></td><td>高沸、强极性、大分子、热敏混合物</td><td>取决于 UV/FLD/MS</td><td>适用 80% 有机物、流动相可调 α</td><td>缺高敏通用检测器（RID 不能梯度）</td></tr>
+        <tr><td><span class="kp">MS (GC/LC-MS)</span></td><td>分子量、分子式、碎片与痕量确证</td><td>pg～fg 级</td><td>定性定量全能王、ESI/MALDI 测大分子</td><td>设备昂贵、高真空、单靠 MS 难分苯环位置异构</td></tr>
+        <tr><td><span class="kp">电位法 (ISE)</span></td><td>pH、F<sup>−</sup> 等游离离子活度/浑浊滴定</td><td>10<sup>−5</sup>~10<sup>−8</sup> mol/L</td><td>便宜便携、直接测活度、不怕浑浊有色</td><td>选择性受 K<sub>ij</sub> 与离子强度制约（须 TISAB）</td></tr>
+      </tbody>
+    </table>
+
+    <h2>二、六道高频非标开放情景题（按三段式练手！）</h2>
+    <details class="checkpoint"><summary>场景 1 · 检测饮用水中微克级 As<sup>3+</sup>/As<sup>5+</sup> 与 30 种痕量重金属总量，分别怎么选？</summary>
+      <div class="cp-answer">
+        测 30 种金属总量选 <strong>ICP-AES（全谱直读）</strong>：多元素同时测定、线性宽、速度快；测超痕量 As 优先选 <strong>氢化物发生-AFS 或石墨炉 AAS</strong>（气液分离消除基体干扰、检出限极低）。若还要区分 As<sup>3+</sup>/As<sup>5+</sup> 形态，须与 <strong>HPLC 联用（HPLC-ICP-MS/AFS）</strong>。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>场景 2 · 食品中有机氯农药残留（极微量、含 Cl）与酒中乙醇+水同时测定，GC 配啥检测器？</summary>
+      <div class="cp-answer">
+        有机氯农残选 <strong>GC-ECD</strong>（对卤素等强电负性物质灵敏度极高，毛细管柱+不分流进样）；酒中水与乙醇同时测定必选 <strong>GC-TCD</strong>（FID 对水无响应！），载气优先高导热 H<sub>2</sub>/He。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>场景 3 · 测定难挥发、热不稳定的强极性蛋白质或多肽分子量与序列？</summary>
+      <div class="cp-answer">
+        不可用 GC 或 EI-MS（加热分解且无分子离子峰）。应选 <strong>LC-ESI-MS</strong>（电喷雾软电离产生多电荷离子，适配液相流水相）或 <strong>MALDI-TOF-MS</strong>（耐盐耐杂质、m/z 无上限，可测 40 万 Da 以上生物大分子）。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>场景 4 · 测定深色浑浊工业废水的酸碱度/终点，以及区分邻/间/对二取代苯异构体？</summary>
+      <div class="cp-answer">
+        深色浑浊废水滴定选 <strong>pH 玻璃电极电位滴定法</strong>（不受颜色/浑浊干扰，用二阶微商法精准定终点）；区分邻/间/对苯环位置异构体单靠 MS 往往不行，须结合 <strong><sup>1</sup>H NMR</strong>（对称性：对位 AA′BB′、间位单峰 H）或 <strong>IR 指纹区 γ<sub>=CH</sub></strong>。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>场景 5 · 为什么水溶液中蛋白质构象与二硫键 (–S–S–) 研究用拉曼不用 IR？</summary>
+      <div class="cp-answer">
+        IR 强吸收水并腐蚀盐窗，且非极性对称键 (–S–S–, C=C) 偶极矩变化极小几乎无信号；<strong>拉曼中水散射极弱</strong>，非极性/对称振动极化度变化大信号强，还可借共振拉曼 (RRS) 选择性增强活性中心信号。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>场景 6 · 为什么色谱单独用不适合可靠定性？真实未知物鉴定怎么搭黄金组合？</summary>
+      <div class="cp-answer">
+        不同物质在特定柱上可能具有完全相同的保留时间 t<sub>R</sub>（共洗脱误判）。黄金组合是 <strong>“色谱分离 + 波谱/质谱确证”</strong>：挥发样用 <strong>GC-MS</strong>，高沸极性样用 <strong>LC-MS/MS</strong> 或 <strong>LC-DAD-MS</strong>，纯净未知有机物最终用 <strong>IR + NMR + HRMS</strong> 三谱闭环锁死结构。
+      </div>
+    </details>
+
+  </main>
+
+  <footer class="ac-footer">
+    《分析化学I-2（仪器分析）》独立复习站 · 互动练习（进度自动存本地 ac_review_v1_，已脱敏零个人隐私）
+  </footer>
+
+  <script src="assets/quiz-hub.js"></script>
+</body>
+</html>

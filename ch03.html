@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ch3 原子发射光谱法（AES） · 分析化学I-2 复习站</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fdf6e3' stroke='%237c4d35' stroke-width='4'/%3E%3Cpath d='M24 12h16v5h-3v12l13 21c2 3.2-.3 7-4 7H18c-3.7 0-6-3.8-4-7l13-21V17h-3z' fill='%230f766e' fill-opacity='.18' stroke='%230f766e' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M20 42h24l5 8c1 1.6-.2 3.5-2 3.5H17c-1.8 0-3-1.9-2-3.5z' fill='%230f766e' fill-opacity='.65'/%3E%3Ccircle cx='28' cy='38' r='2.5' fill='%237c4d35'/%3E%3Ccircle cx='37' cy='34' r='2' fill='%237c4d35'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="ac-topbar no-print">
+    <div class="ac-breadcrumb">
+      <a href="index.html">← 返回总路线图</a>
+      <span>/</span>
+      <span>阶段 1：光谱基础与原子光谱</span>
+      <span>/</span>
+      <strong>Ch3 原子发射 AES</strong>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <button type="button" class="btn" id="btn-read-toggle">☐ 标记本章已读</button>
+      <a class="btn" href="formulas.html">📐 速查</a>
+      <a class="btn" href="exams.html">📝 原卷</a>
+      <a class="btn" href="wrongbook.html">📕 错题本</a>
+    </div>
+  </header>
+
+  <main>
+    <h1>Ch3 原子发射光谱法（AES）</h1>
+
+    <div class="tldr">
+      <strong>一句话主线：</strong>原子发射光谱（AES）是“热/电激发气态原子 → 外层电子跳回低能级发光”的元素多组分分析法。考纲死磕四大件：<span class="kp">光谱项 n<sup>2S+1</sup>L<sub>J</sub> 与选择定则</span>、<span class="kp">赛伯-罗马金 I = ac<sup>b</sup>（自吸 b&lt;1）</span>、<span class="kp">ICP 光源三区特性</span>、<span class="kp">内标法 lgR = blgc + lga</span>。
+    </div>
+    <div class="tldr" style="background:#f0fdfa;border-left-color:#0f766e;">
+      <strong>资料来源说明：</strong>本章讲义以清晰核验的《3AES-学习指导.pdf》及课程提纲为主骨架编撰，已彻底排除原课件 PDF 中的 CMap 乱码页，保证符号与公式零乱码准确可读。
+    </div>
+
+    <h2>3.1 基本原理、特点与共振线 <span class="tag-key">核心</span></h2>
+    <p><span class="kp">定义：</span><span class="exp">处于激发态的气态原子外层电子经约 10<sup>−8</sup> s 返回基态或较低能级时发射特征辐射，用于 70 多种金属及部分非金属元素的定性、半定量与定量分析（不能给出元素价态/形态或分子结构信息）。</span></p>
+    <p><span class="kp">分析特点：</span><span class="exp">灵敏度高（检出限 ng/mL 级）、选择性好、准确度较高（相对误差可达 1% 以下）、分析快、试样用量少（固体几 mg，液体 μL～nL）、可<strong>多元素同时测定</strong>。</span></p>
+    <div class="formula-box">
+      <div class="f-eq">ΔE = E<sub>2</sub> − E<sub>1</sub> = hν = hc / λ</div>
+      <div class="f-note"><strong>共振线：</strong>高能级直接跃迁回基态发射的谱线。<strong>第一共振线（主共振线）：</strong>第一激发态 → 基态，激发电位最低、发生概率最大、强度最大。</div>
+    </div>
+
+    <h2>3.2 光谱项 n<sup>2S+1</sup>L<sub>J</sub>、量子数与选择定则 <span class="tag-must">必考</span></h2>
+    <p><span class="kp">原子能级符号（光谱项）：n<sup>2S+1</sup>L<sub>J</sub>。</span><span class="exp">四个量子数：主量子数 n（1,2,3…，决定能量与离核远近）、角量子数 l（0~n−1 对应 s,p,d,f）、磁量子数 m（0,±1,…,±l）、自旋量子数 m<sub>s</sub>（±1/2）。</span></p>
+    <table>
+      <thead>
+        <tr><th>符号位</th><th>物理含义</th><th>取值与写法提示</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="kp">n</span></td><td>主量子数（最大/激发电子所在壳层）</td><td>1, 2, 3…</td></tr>
+        <tr><td><span class="kp">2S+1</span></td><td>光谱项多重性（S = Σm<sub>s</sub> 为总自旋量子数）</td><td>S=0 单重态(1)；S=1/2 双重态(2)；S=1 三重态(3)</td></tr>
+        <tr><td><span class="kp">L</span></td><td>总角量子数（矢量合成）</td><td>0→S, 1→P, 2→D, 3→F, 4→G</td></tr>
+        <tr><td><span class="kp">J</span></td><td>内量子数（L 与 S 耦合）</td><td>J = L+S, L+S−1, …, |L−S|（如 Na 3p 线：<sup>2</sup>P<sub>3/2</sub>、<sup>2</sup>P<sub>1/2</sub>）</td></tr>
+      </tbody>
+    </table>
+    <div class="formula-box">
+      <div class="f-eq">光谱选择定则（允许跃迁）：Δn 任意　｜　ΔL = ±1　｜　ΔS = 0　｜　ΔJ = 0, ±1（J=0 → J=0 禁阻）</div>
+      <div class="f-note">即 S↔P、P↔D、D↔F 允许；单重态只跃迁到单重态、三重态只跃迁到三重态。</div>
+    </div>
+    <blockquote>易错提醒（原卷 Q3 洪特规则排坑）：基态电子排布必须遵循<strong>洪特规则</strong>——简并轨道先各填一个自旋平行电子，再成对。例如 Fe 外层 3d<sup>6</sup>4s<sup>2</sup> 为 3d：(↑↓)(↑)(↑)(↑)(↑)，4s：(↑↓)，含 4 个未成对电子。</blockquote>
+
+    <h2>3.3 谱线强度、自吸与自蚀 <span class="tag-must">必考</span></h2>
+    <div class="formula-box">
+      <div class="f-eq">I<sub>i</sub> = N<sub>i</sub> A<sub>i</sub> hν<sub>i</sub>　　其中　N<sub>i</sub> = N<sub>0</sub> (g<sub>i</sub> / g<sub>0</sub>) exp(−E<sub>i</sub> / kT)</div>
+      <div class="f-note">I<sub>i</sub> 与统计权重比 g<sub>i</sub>/g<sub>0</sub>、跃迁概率 A<sub>i</sub>、基态原子数 N<sub>0</sub>（∝浓度 c）成正比；与激发电位 E<sub>i</sub> 呈负指数关系；随温度 T 升高先增后因电离加剧使原子线减弱、离子线增强。</div>
+    </div>
+    <p><span class="kp">自吸（Self-absorption）：</span><span class="exp">等离子体/弧焰中心高温区发射的特征辐射穿过边缘低温区时，被边缘处同类基态原子吸收，导致谱线中心强度减弱、灵敏度与准确度下降。浓度越大、弧层越厚，自吸越严重。</span></p>
+    <p><span class="kp">自蚀（Self-reversal）：</span><span class="exp">自吸极度严重时，谱线中心辐射几乎被完全吸收，只剩两侧边缘形成“凹陷双峰”的现象。</span></p>
+
+    <h2>3.4 四类激发光源与 ICP 三区特性 <span class="tag-must">必考</span></h2>
+    <table>
+      <thead>
+        <tr><th>激发光源</th><th>温度 / 特征</th><th>优点</th><th>缺点 / 典型适用</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="kp">直流电弧</span></td><td>4000～7000 K，电极头热</td><td>灵敏度高、检出限低，蒸发原子化能力强</td><td>放电不稳、重现性差、弧层厚易自吸、有氰带干扰；适定性及难熔痕量</td></tr>
+        <tr><td><span class="kp">交流电弧</span></td><td>间歇放电，平均电流小</td><td>弧温较高、激发能力强、稳定性优于直流</td><td>灵敏度低于直流；常用于金属/合金中低含量定量</td></tr>
+        <tr><td><span class="kp">高压电容火花</span></td><td>&gt;10 000 K 瞬时高密度</td><td>放电稳、重现性好，可激发高电位原子线/离子线</td><td>电极冷蒸发弱、灵敏度差；适难激发、高含量及低熔点易挥发物</td></tr>
+        <tr><td><span class="kp">电感耦合等离子体 (ICP)</span></td><td>氩气惰性工作气；三区温度梯度</td><td>灵敏度极高(10<sup>−5</sup>~10<sup>−1</sup> μg/mL)、RSD≤1%、<span class="kp">自吸小</span>、线性宽(4~6 数量级)、多元素同时测</td><td>氩气耗量大、购置维护贵；对气体与部分非金属灵敏度偏低</td></tr>
+      </tbody>
+    </table>
+    <p><span class="kp">ICP 焰炬三区必背：</span><span class="exp">① <strong>焰心区</strong>（~10 000 K，白色发亮，预热蒸发，背景强）；② <strong>内焰区</strong>（6 000～8 000 K，原子化与激发，背景低，<strong>最佳测光区</strong>）；③ <strong>尾焰区</strong>（&lt;6 000 K，温度低、复合反应区）。工作气选<strong>氩气（Ar）</strong>的原因：惰性单原子气体、不形成分子带、不额外消耗离解能、背景光谱简单。</span></p>
+
+    <h2>3.5 分光、检测与仪器的四大类型 <span class="tag-freq">高频</span></h2>
+    <ul>
+      <li><span class="kp">中阶梯光栅（Echelle Grating）：</span><span class="exp">刻痕密度低但刻槽深，利用高级次和大衍射角获得极高分辨率与色散率，搭配棱镜交叉色散形成二维光谱图投射到 CCD/CID 上，仪器紧凑、无移动部件。</span></li>
+      <li><span class="kp">检测方式：</span><span class="exp">目视法（可见半定量）→ 摄谱法（感光板黑度 S = lg(i<sub>0</sub>/i)，用乳剂特性曲线 BC 线性段定量；繁琐线性窄）→ 光电法（PMT/CCD/CID，准确线性宽）。</span></li>
+      <li><span class="kp">四类仪器：</span><span class="exp">摄谱仪、多道直读光谱仪（固定多狭缝+多 PMT，元素受限）、单道扫描光谱仪（灵活但不能同时测）、<strong>全谱直读光谱仪</strong>（ICP + 中阶梯光栅 + CCD/CID，当前高端主流）。</span></li>
+    </ul>
+
+    <h2>3.6 定性、半定量与定量分析（赛伯-罗马金 + 内标法） <span class="tag-must">必考</span></h2>
+    <ul>
+      <li><span class="kp">定性关键概念：</span><span class="exp"><strong>灵敏线</strong>（激发电位低、强度大，多为共振线）；<strong>最后线</strong>（浓度降至最低时最后消失的谱线，即最灵敏线）；确认一种元素须同时检出 <strong>2 条以上</strong>灵敏线。<strong>铁光谱比较法：</strong>因铁谱线多、间距小、波长精确且易得，常作为定性波长标尺。</span></li>
+      <li><span class="kp">半定量：</span><span class="exp">谱线黑度比较法、谱线呈现法。</span></li>
+    </ul>
+    <div class="formula-box">
+      <div class="f-eq">赛伯-罗马金公式：I = a c<sup>b</sup>　→　lg I = b lg c + lg a</div>
+      <div class="f-note">a 与试样组成、蒸发及激发过程有关；<strong>b 为自吸系数</strong>（低浓度无自吸时 b = 1；随浓度增大自吸出现时 b &lt; 1，工作曲线向横轴弯曲）。</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-eq">内标法基本公式：R = I / I<sub>0</sub>　→　lg R = b lg c + lg a（综合常数）</div>
+      <div class="f-note">通过测待测分析线 I 与内标线 I<sub>0</sub> 的<strong>相对强度比 R</strong>，抵消光源波动、蒸发不稳及感光板波动。定量常用标准曲线法与标准加入法。</div>
+    </div>
+    <p><span class="kp">内标元素与“分析线对”选择五原则：</span><span class="exp">① 内标元素含量固定已知（基体主元素或外加固定量）；② 蒸发性质与待测元素相近；③ 两线波长邻近、无干扰且自吸小；④ <strong>同为原子线对或同为离子线对</strong>；⑤ 激发电位（若为离子线还需电离电位）相近。</span></p>
+
+    <h2>3.7 学习指导核心 Checkpoint</h2>
+    <details class="checkpoint"><summary>Checkpoint 1 · 为什么 ICP 能同时测 70 多种元素且线性范围达 4～6 个数量级？</summary>
+      <div class="cp-answer">
+        ICP 高频感应加热形成的环状焰炬使样品从中心通道穿过，停留时间长、温度均匀（内焰测光区 6000～8000 K）且周围高温透明、<strong>自吸效应极小</strong>，使赛伯-罗马金系数 b 接近 1；同时采用惰性氩气，光谱背景简单、干扰小，配合中阶梯光栅+CCD 即可全谱直读。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>Checkpoint 2 · 为什么自吸会导致工作曲线向下弯曲（b &lt; 1）？</summary>
+      <div class="cp-answer">
+        高浓度时焰体边缘低温区同类基态原子密度急剧增加，大量吸收中心高温区发出的共振辐射，实际检测到的谱线强度 I 增长慢于浓度 c 的线性增长，在 lgI–lgc 曲线上表现为斜率 b &lt; 1（严重时甚至出现自蚀）。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>Checkpoint 3 · 写出允许跃迁判据并判断 <sup>1</sup>S<sub>0</sub>→<sup>1</sup>P<sub>1</sub>、<sup>1</sup>S<sub>0</sub>→<sup>3</sup>P<sub>1</sub> 是否允许。</summary>
+      <div class="cp-answer">
+        选择定则：Δn 不限、ΔL = ±1、ΔS = 0、ΔJ = 0, ±1（J=0↛0）。<br>
+        <strong><sup>1</sup>S<sub>0</sub>→<sup>1</sup>P<sub>1</sub>：</strong>ΔL=+1、ΔS=0、ΔJ=+1，<strong>允许</strong>。<br>
+        <strong><sup>1</sup>S<sub>0</sub>→<sup>3</sup>P<sub>1</sub>：</strong>ΔS=+1≠0（单重态↔三重态），按 LS 耦合规则为<strong>禁阻跃迁</strong>。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>Checkpoint 4 · 为什么定性时铁谱是理想标尺？为什么不能只靠 1 条灵敏线就断定元素存在？</summary>
+      <div class="cp-answer">
+        铁谱线丰富均匀、间距小、波长测量极其精确且纯铁易得；不能只凭 1 条线是因为不同元素之间可能存在<strong>谱线重叠干扰</strong>，必须同时检出 2 条以上（最好 3 条）灵敏线或最后线才能可靠确认元素。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>Checkpoint 5 · 若内标线选原子线而分析线选离子线，会有什么问题？</summary>
+      <div class="cp-answer">
+        原子线与离子线对等离子体/电弧温度变化的响应趋势相反（升温电离加剧时原子线减弱、离子线增强），无法同步抵消光源温度波动，反而放大误差！因此必须保证为“匀称线对”（同为原子线对或同为离子线对且激发电位接近）。
+      </div>
+    </details>
+  
+
+    <div class="next-cta no-print">
+
+      <div><strong>本章通关练习：</strong>完成 21 道合并原卷（含 Q3 洪特规则排坑）！</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn btn-primary" href="exams.html#ch3">📝 站内刷 Ch3 原卷（21 题）</a>
+        <a class="btn" href="https://ks.wjx.top/vm/QLDc7FQ.aspx" target="_blank" rel="noopener">↗ 问卷星老师原卷（Ch3）</a>
+        <a class="btn btn-teal" href="ch04.html">下一章：Ch4 AAS →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="ac-footer">
+    《分析化学I-2（仪器分析）》独立复习站 · 暖纸张精读讲义（支持浏览器直接打印 A4，已脱敏零个人隐私）
+  </footer>
+
+  <script src="assets/quiz-hub.js"></script>
+  <script>
+    (function () {
+      const chId = "Ch3";
+      const btn = document.getElementById('btn-read-toggle');
+      if (!btn || !window.QuizHub) return;
+      function syncReadUi() {
+        const reads = QuizHub.getReadChapters ? QuizHub.getReadChapters() : {};
+        const done = Boolean(reads[chId] && reads[chId].read);
+        btn.textContent = done ? '✅ 已读（点击取消）' : '☐ 标记本章已读';
+        btn.className = done ? 'btn btn-ok' : 'btn';
+      }
+      btn.addEventListener('click', function () {
+        const reads = QuizHub.getReadChapters ? QuizHub.getReadChapters() : {};
+        const done = Boolean(reads[chId] && reads[chId].read);
+        QuizHub.markChapterRead(chId, !done);
+        syncReadUi();
+      });
+      syncReadUi();
+    })();
+  </script>
+</body>
+</html>
