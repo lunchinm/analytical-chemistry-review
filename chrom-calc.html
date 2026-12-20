@@ -63,7 +63,7 @@
         <label>f<sub>4</sub>′ (可选)<input id="n-f4" type="number" step="0.01" value="1"></label>
       </div>
       <button type="button" class="btn btn-teal" id="btn-calc-norm">⚡ 计算归一化质量分数</button>
-      <div class="calc-out" id="out-norm">默认数据即课件三种甲酯例题（15.2% / 47.8% / 37.0%）。</div>
+      <div class="calc-out" id="out-norm">默认数据即课件三种甲酯例题（15.3% / 47.8% / 37.0%）。</div>
     </div>
 
     <h3>3. 电位一次标准加入法（含稀释效应）计算器</h3>
@@ -133,6 +133,10 @@
         const N2 = 16 * Math.pow(tr2 / w2, 2);
         const Nreq = 16 * 2.25 * Math.pow(alpha / (alpha - 1), 2) * Math.pow((k2 + 1) / k2, 2);
         const Lmin = L * (Nreq / N2);
+        if (![k1, k2, alpha, Rs, N2, Nreq, Lmin].every(Number.isFinite) || alpha <= 1 + 1e-6 || Nreq > 1e12) {
+          out.textContent = '数值超出计算范围或 α 过接近 1，无法求得有限塔板数/柱长，请检查输入。';
+          return;
+        }
         out.innerHTML = 'k<sub>1</sub> = <strong>' + k1.toFixed(2) + '</strong>，k<sub>2</sub> = <strong>' + k2.toFixed(2) +
           '</strong>，α = <strong>' + alpha.toFixed(3) + '</strong>，R<sub>s</sub> = <strong>' + Rs.toFixed(2) +
           '</strong><br>现柱 N<sub>2</sub> = <strong>' + Math.round(N2) + '</strong>，达 R<sub>s</sub>=1.5 需 N<sub>req</sub> = <strong>' +
@@ -147,11 +151,16 @@
           vals.map((x, idx) => 'W<sub>' + (idx + 1) + '</sub> = <strong>' + ((x.a * x.f / sum) * 100).toFixed(1) + '%</strong>').join('，');
       });
       document.getElementById('btn-calc-pot').addEventListener('click', function () {
-        const vx = num('p-vx'), vs = num('p-vs'), cs = num('p-cs'), de = Math.abs(num('p-de')), s = num('p-s');
+        const vx = num('p-vx'), vs = num('p-vs'), cs = num('p-cs'), de = num('p-de'), s = num('p-s');
         const out = document.getElementById('out-pot');
-        if (!(vx > 0 && vs > 0 && cs > 0 && de > 0 && s > 0)) { out.textContent = '所有参数均须大于 0。'; return; }
+        if (!(vx > 0 && vs > 0 && cs > 0 && de > 0 && s > 0)) { out.textContent = '所有参数均须大于 0（若电位下降请输入正的 |ΔE|）。'; return; }
         const ratio = Math.pow(10, de / s);
-        const cx = (vs * cs) / (ratio * (vx + vs) - vx);
+        const denom = ratio * (vx + vs) - vx;
+        const cx = (vs * cs) / denom;
+        if (!Number.isFinite(ratio) || !Number.isFinite(cx) || denom <= 0) {
+          out.textContent = '数值超出计算范围（如 |ΔE| 过大或斜率 S 过小），请检查输入（常见 |ΔE| 为 5～200 mV）。';
+          return;
+        }
         out.innerHTML = 'c′/c<sub>x</sub> = 10<sup>' + (de / s).toFixed(4) + '</sup> = <strong>' + ratio.toFixed(3) +
           '</strong> ｜ 含稀释校正 c<sub>x</sub> = <strong>' + cx.toExponential(2) + ' mol/L</strong>。';
       });

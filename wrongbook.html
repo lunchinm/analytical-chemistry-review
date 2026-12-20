@@ -61,11 +61,24 @@
         return Object.values(book || {}).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
       }
 
+      function escHtml(s) {
+        return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function renderSpecTable(rows) {
+        if (!Array.isArray(rows) || !rows.length) return '';
+        const trs = rows.map((r) => {
+          const isBase = String(r[1] ?? '').trim() === '100';
+          return '<tr' + (isBase ? ' class="base-peak"' : '') + '><td>' + escHtml(r[0]) + '</td><td>' + escHtml(r[1]) + '</td></tr>';
+        }).join('');
+        return '<table class="spec-table"><thead><tr><th>m/z</th><th>相对强度 / %</th></tr></thead><tbody>' + trs + '</tbody></table>';
+      }
+
       function syncFilterOptions(items) {
         const cur = filterEl.value;
         const chs = [...new Set(items.map((x) => x.lecture || x.chapter || '综合'))].sort();
         filterEl.innerHTML = '<option value="">全部章节（' + items.length + '）</option>' +
-          chs.map((c) => '<option value="' + c + '">' + c + '</option>').join('');
+          chs.map((c) => '<option value="' + escHtml(c) + '">' + escHtml(c) + '</option>').join('');
         if (chs.includes(cur)) filterEl.value = cur;
       }
 
@@ -117,10 +130,16 @@
 
           const body = document.createElement('div');
           body.innerHTML = q.q || '';
+          card.append(head, body);
+          if (Array.isArray(q.table) && q.table.length) {
+            const tblWrap = document.createElement('div');
+            tblWrap.innerHTML = renderSpecTable(q.table);
+            card.appendChild(tblWrap);
+          }
           const exp = document.createElement('div');
           exp.className = 'source-note';
           exp.textContent = '参考答案：' + ansStr + (q.explanation ? ' ｜ ' + q.explanation : '');
-          card.append(head, body, exp);
+          card.appendChild(exp);
           listEl.appendChild(card);
         });
       }

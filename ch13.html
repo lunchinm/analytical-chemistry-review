@@ -92,6 +92,23 @@
       </tbody>
     </table>
 
+    <h3>色谱定性分析（提纲第 6 条） <span class="tag-freq">高频</span></h3>
+    <p><span class="exp">色谱法本质上主要用于分离而非独立结构鉴定，但在固定色谱条件下可借保留值与标准物质对照实现可靠初判：</span></p>
+    <ul>
+      <li><span class="kp">保留时间对照法（已知物对照）：</span><span class="exp">相同色谱系统与操作条件下，对比未知峰与标准品的保留时间 t<sub>R</sub>（或相对保留值 r<sub>i,s</sub>），一致则可初步认定为同一物质；若向样品中加入标准品后峰高增大而无新峰，可进一步佐证。</span></li>
+      <li><span class="kp">变条件复核（防共洗脱误判）：</span><span class="exp">更换固定相/色谱柱、改变流动相组成或柱温后，若未知峰与标准品 t<sub>R</sub> 仍保持一致，定性可靠性大幅提高。</span></li>
+      <li><span class="kp">Kováts 保留指数（I）定性法：</span><span class="exp">以正构烷烃 H(CH<sub>2</sub>)<sub>n</sub>H 为统一标尺，规定其保留指数 <strong>I = 100n</strong>（如正己烷 I=600、正辛烷 I=800）。用紧邻未知物 x 前后的两个正构烷烃（碳数 n、n+1）标定，可抵消柱温/流速微小波动并与文献值对照：</span></li>
+    </ul>
+    <div class="formula-box">
+      <div class="f-eq">I = 100 × [ n + (lg t<sub>R</sub>′<sub>(x)</sub> − lg t<sub>R</sub>′<sub>(n)</sub>) / (lg t<sub>R</sub>′<sub>(n+1)</sub> − lg t<sub>R</sub>′<sub>(n)</sub>) ]</div>
+      <div class="f-note">满足 t<sub>R</sub>′<sub>(n)</sub> &lt; t<sub>R</sub>′<sub>(x)</sub> &lt; t<sub>R</sub>′<sub>(n+1)</sub>；同系物相邻两成员的保留指数通常相差 100（正构烷烃即 ΔI = 100）。</div>
+    </div>
+    <details class="checkpoint"><summary>Checkpoint 6 · 色谱定性为何不能只靠单根柱子上的 t<sub>R</sub>？如何用 Kováts 保留指数提高可比性？</summary>
+      <div class="cp-answer">
+        不同物质在特定色谱柱上可能发生<strong>共洗脱（t<sub>R</sub> 相同）</strong>造成误判；因此须结合<strong>加标增峰 + 变条件复核</strong>（换极性不同的柱子/调流动相或柱温），或联用 MS/IR 确证。<strong>Kováts 保留指数 I</strong> 利用相邻正构烷烃（I=100n）对数插值标定，消除了操作参数差异，可直接查文献对照。
+      </div>
+    </details>
+
     <h2>13.6 课件真实计算例题与 Checkpoint</h2>
     <details class="checkpoint" open><summary>必看真题例 1 · 苯二甲酸甲酯化内标法定量（课件第 39 页原题！）</summary>
       <div class="cp-answer">

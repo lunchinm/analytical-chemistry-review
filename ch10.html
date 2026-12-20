@@ -39,7 +39,7 @@
     </ul>
     <div class="formula-box">
       <div class="f-eq">E<sub>电池</sub> = K′ ± (RT / nF) ln a<sub>i</sub>　　<u>25℃：</u> E = K′ ± (0.0592 / n) lg a<sub>i</sub></div>
-      <div class="f-note">指示电极作正极接右侧时：<strong>阳离子取“+”号、阴离子取“−”号</strong>（若参比电极作正极，则全部反号！算题前先看正负极接线！）。理想能斯特响应斜率 S = <strong>59.2 / n mV/pX</strong>（25℃）。</div>
+      <div class="f-note">指示电极作正极接右侧时：<strong>阳离子取“+”号、阴离子取“−”号</strong>（若参比电极作正极，则全部反号！算题前先看正负极接线！）。理想能斯特响应斜率 S = <strong>59.2 / n mV/pX</strong>（25℃）。<br>电池液接电位与<strong>盐桥作用详见 <a href="ch09.html">Ch9 §9.1</a></strong>（饱和 KCl 盐桥将 φ<sub>液接</sub> 压至 ~1–2 mV，测 Cl<sup>−</sup>/Ag<sup>+</sup> 换双液接 NaNO<sub>3</sub> 盐桥）。</div>
     </div>
 
     <h2>10.2 pH 玻璃电极与氟离子选择性电极 (LaF<sub>3</sub>) <span class="tag-must">必考</span></h2>
@@ -71,8 +71,8 @@
       <li><span class="kp">一次标准加入法（适用复杂基体）：</span><span class="exp">先测原液 V<sub>x</sub> 的 E<sub>1</sub>，再加入小体积 V<sub>s</sub>（浓度 c<sub>s</sub>）标液后测 E<sub>2</sub>（ΔE = E<sub>2</sub> − E<sub>1</sub>，注意极性正负号！）。</span></li>
     </ul>
     <div class="formula-box">
-      <div class="f-eq">忽略稀释时：c<sub>x</sub> = Δc / (10<sup>ΔE/S</sup> − 1)　　｜　　严格考虑稀释：c′ = (V<sub>x</sub>c<sub>x</sub> + V<sub>s</sub>c<sub>s</sub>) / (V<sub>x</sub> + V<sub>s</sub>)，|E<sub>2</sub>−E<sub>1</sub>| = S lg(c′/c<sub>x</sub>)</div>
-      <div class="f-note"><strong>Gran 作图法：</strong>多次标准加入法的线性图解处理，提高准确度与精度。</div>
+      <div class="f-eq">忽略稀释时：c<sub>x</sub> = Δc / (10<sup>|ΔE|/S</sup> − 1)　（其中 Δc = c<sub>s</sub> · V<sub>s</sub> / V<sub>x</sub>）　｜　严格考虑稀释：c′ = (V<sub>x</sub>c<sub>x</sub> + V<sub>s</sub>c<sub>s</sub>) / (V<sub>x</sub> + V<sub>s</sub>)，|ΔE| = |E<sub>2</sub>−E<sub>1</sub>| = S lg(c′/c<sub>x</sub>)</div>
+      <div class="f-note">使用 <strong>|ΔE|</strong> 前须先确认加标后浓度增大时电位按正确极性方向变化（若参比作正极测阳离子则 E<sub>2</sub> &lt; E<sub>1</sub>，取 E<sub>1</sub> − E<sub>2</sub> = |ΔE|）。<strong>Gran 作图法：</strong>多次标准加入法的线性图解处理，提高准确度与精度。</div>
     </div>
     <blockquote>易错提醒（源自学习指导习题 9 真实踩坑！）：遇到“<strong>以参比电极为正极</strong>”组成电池测阳离子时，E = φ<sub>参比</sub> − φ<sub>ISE</sub> = K′ <strong>− S·lg a<sub>M<sup>n+</sup></sub></strong>！加入标准阳离子浓度变大时 E 反而<strong>减小</strong>！若代公式算出负浓度，立刻回头核查正负极号！</blockquote>
 
