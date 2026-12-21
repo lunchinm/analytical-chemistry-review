@@ -63,13 +63,29 @@
     return readJson(storage, 'chapters_read', {});
   }
 
-  // 2) 客观题判分（single / tf / multi 全匹配）
+  // tf 归一化兜底：布尔/符号/中英文统一归一为 A(正确)/B(错误)
+  function normTf(v) {
+    if (v === true) return 'A';
+    if (v === false) return 'B';
+    const s = String(v ?? '').trim().toUpperCase();
+    if (['TRUE', 'T', '√', '✓', '对', '正确', 'YES', 'Y'].includes(s)) return 'A';
+    if (['FALSE', 'F', '×', '✗', '错', '错误', 'NO', 'N'].includes(s)) return 'B';
+    return s;
+  }
+
+  // 2) 客观题判分（single / tf / multi 全匹配；tf 支持布尔/符号/中英文归一化兜底）
   function gradeObjective(q, userAnswer) {
     if (!q) return { correct: false, status: 'wrong' };
     if (q.type === 'multi') {
-      const expected = Array.isArray(q.answer) ? [...q.answer].map((v) => String(v).trim().toUpperCase()).sort() : [];
+      const expected = Array.isArray(q.answer) ? [...new Set(q.answer.map((v) => String(v).trim().toUpperCase()))].sort() : [];
       const actual = Array.isArray(userAnswer) ? [...new Set(userAnswer.map((v) => String(v).trim().toUpperCase()))].sort() : [];
       const ok = expected.length > 0 && expected.length === actual.length && expected.every((v, i) => v === actual[i]);
+      return { correct: ok, status: ok ? 'correct' : 'wrong' };
+    }
+    if (q.type === 'tf') {
+      const exp = normTf(q.answer);
+      const act = normTf(userAnswer);
+      const ok = Boolean(exp) && exp === act;
       return { correct: ok, status: ok ? 'correct' : 'wrong' };
     }
     const exp = String(q.answer ?? '').trim().toUpperCase();

@@ -41,26 +41,26 @@
     <h2>17.2 五大离子源与五大质量分析器对比 <span class="tag-must">必考</span></h2>
     <table>
       <thead>
-        <tr><th>离子源</th><th>硬/软</th><th>原理特点与适用范围</th></tr>
+        <tr><th>离子源</th><th>硬/软</th><th>核心优点</th><th>主要缺点 / 局限与适用</th></tr>
       </thead>
       <tbody>
-        <tr><td><span class="kp">EI（电子轰击）</span></td><td><strong>硬电离</strong></td><td><strong>70 eV</strong> 电子束轰击气态样；<strong>碎片极其丰富、有标准谱库、重现好</strong>，但易碎到无 M<sup>+·</sup>，不适热敏/难挥发大分子</td></tr>
-        <tr><td><span class="kp">CI（化学电离）</span></td><td>软电离</td><td>充 1000 倍 CH<sub>4</sub> 等反应气，经质子转移生 <strong>[M+H]<sup>+</sup> 准分子离子</strong>，碎片少易定分子量</td></tr>
-        <tr><td><span class="kp">ESI（电喷雾）</span></td><td>软电离</td><td>高压毛细管雾化带电液滴蒸发；<strong>产生多电荷离子</strong>，专治<strong>强极性生物大分子（蛋白/肽/糖）</strong>，LC-MS 首选</td></tr>
-        <tr><td><span class="kp">APCI（大气压化学）</span></td><td>软电离</td><td>电晕放电离子化溶剂再转移电荷；适合<strong>中/低极性小分子</strong>的 LC-MS 联用</td></tr>
-        <tr><td><span class="kp">MALDI（基质辅助激光）</span></td><td>软电离</td><td>激光轰击样品+基质共结晶；耐杂质、可测 <strong>&gt;40 万 Da</strong>，<strong>常与 TOF 联用</strong></td></tr>
+        <tr><td><span class="kp">EI（电子轰击）</span></td><td><strong>硬电离</strong>（70 eV）</td><td>碎片极其丰富、重现性好、<strong>有成熟标准质谱库</strong></td><td>易碎到<strong>无 M<sup>+·</sup> 峰</strong>；须加热气化，不适热敏/难挥发大分子</td></tr>
+        <tr><td><span class="kp">CI（化学电离）</span></td><td>软电离</td><td>CH<sub>4</sub> 等反应气质子化得 <strong>[M+H]<sup>+</sup> 准分子离子</strong>，易定分子量</td><td>碎片信息少，无通用谱库；同样需样品可气化</td></tr>
+        <tr><td><span class="kp">ESI（电喷雾）</span></td><td>软电离</td><td>产生<strong>多电荷离子</strong>（拓宽表观 m/z 范围），常温直连 LC-MS</td><td><strong>耐盐差</strong>、易受基质抑制；适强极性/热不稳定大分子（蛋白/肽）</td></tr>
+        <tr><td><span class="kp">APCI（大气压化学）</span></td><td>软电离</td><td>电晕放电电离溶剂，抗基质抑制优于 ESI，直连 LC-MS</td><td>不适合超高分子量蛋白；主攻<strong>中/低极性小分子</strong></td></tr>
+        <tr><td><span class="kp">MALDI（基质辅助激光）</span></td><td>软电离</td><td><strong>耐盐耐杂质</strong>、可测 <strong>&gt;40 万 Da</strong>，配 <strong>TOF</strong></td><td>需与基质共结晶、低质量区基质峰干扰大、定量重现性一般</td></tr>
       </tbody>
     </table>
     <table>
       <thead>
-        <tr><th>质量分析器</th><th>核心方程 / 机理</th><th>突出特点与联用</th></tr>
+        <tr><th>质量分析器</th><th>核心方程 / 机理</th><th>核心优点</th><th>主要缺点 / 局限与联用</th></tr>
       </thead>
       <tbody>
-        <tr><td><span class="kp">磁式（双聚焦）</span></td><td>m/z = B<sup>2</sup>R<sup>2</sup> / (2V)（加静电扇消除能量色散）</td><td>分辨率极高（可达 160 000），精准测元素组成</td></tr>
-        <tr><td><span class="kp">四极杆 (Q)</span></td><td>直流+射频电压比 U/V 筛选稳定轨迹</td><td>扫描快（&lt;1 s）、成本适中，m/z ≤1000，<strong>GC-MS 最常用</strong></td></tr>
-        <tr><td><span class="kp">离子阱 (Ion Trap)</span></td><td>三维电场贮存离子，调压逐个甩出</td><td>小巧便宜，<strong>天然支持多级质谱 MS<sup>n</sup></strong> 解析结构</td></tr>
-        <tr><td><span class="kp">飞行时间 (TOF)</span></td><td>t = L √(m / 2zV)（轻先到、重后到）</td><td><strong>m/z 理论无上限！</strong>超快（10<sup>−5</sup> s）、高敏，配 <strong>MALDI</strong> 测蛋白</td></tr>
-        <tr><td><span class="kp">FT-ICR</span></td><td>超导磁场回旋频率仅与 B 和 m/z 相关</td><td>超高分辨与超高精度</td></tr>
+        <tr><td><span class="kp">磁式（双聚焦）</span></td><td>m/z = B<sup>2</sup>R<sup>2</sup> / (2V)（配静电扇）</td><td><strong>分辨率极高</strong>（可达 160 000），精准测元素组成</td><td>体积庞大、昂贵、磁场滞后致<strong>扫描慢</strong></td></tr>
+        <tr><td><span class="kp">四极杆 (Q)</span></td><td>直流+射频电压比 U/V 筛轨</td><td>扫描快（&lt;1 s）、体积小成本低、<strong>GC-MS 主力</strong></td><td><strong>分辨率低</strong>（单位质量）、m/z 上限小（≤1000～4000）</td></tr>
+        <tr><td><span class="kp">离子阱 (Ion Trap)</span></td><td>三维电场贮存后逐个甩出</td><td>小巧便宜、灵敏高、<strong>天然支持 MS<sup>n</sup></strong> 多级解析</td><td><strong>空间电荷效应</strong>影响容量、定量线性不如三重四极杆</td></tr>
+        <tr><td><span class="kp">飞行时间 (TOF)</span></td><td>t = L √(m / 2zV)（轻先到）</td><td><strong>m/z 理论无上限</strong>、超快（10<sup>−5</sup> s）、配 <strong>MALDI</strong></td><td>须脉冲/正交采样，初始动能分散需反射器改善分辨率</td></tr>
+        <tr><td><span class="kp">FT-ICR</span></td><td>超导磁场回旋频率仅与 B 和 m/z 相关</td><td><strong>超高分辨与超高精度</strong>（HRMS 巅峰）</td><td>需液氦超导磁体，造价与运维成本极高、扫描相对慢</td></tr>
       </tbody>
     </table>
 

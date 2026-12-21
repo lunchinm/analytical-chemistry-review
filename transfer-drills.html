@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>举一反三·考场拓展迁移特训馆（28 题） · 分析化学I-2 复习站</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fdf6e3' stroke='%237c4d35' stroke-width='4'/%3E%3Cpath d='M24 12h16v5h-3v12l13 21c2 3.2-.3 7-4 7H18c-3.7 0-6-3.8-4-7l13-21V17h-3z' fill='%230f766e' fill-opacity='.18' stroke='%230f766e' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M20 42h24l5 8c1 1.6-.2 3.5-2 3.5H17c-1.8 0-3-1.9-2-3.5z' fill='%230f766e' fill-opacity='.65'/%3E%3Ccircle cx='28' cy='38' r='2.5' fill='%237c4d35'/%3E%3Ccircle cx='37' cy='34' r='2' fill='%237c4d35'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="ac-topbar no-print">
+    <div class="ac-breadcrumb">
+      <a href="index.html">← 返回总路线图</a>
+      <span>/</span>
+      <strong>拓展迁移特训馆</strong>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <a class="btn" href="spectra-lab.html">📊 谱图馆</a>
+      <a class="btn" href="nonstandard-qa.html">🧭 选型矩阵</a>
+      <a class="btn" href="formulas.html">📐 速查</a>
+      <a class="btn" href="wrongbook.html">📕 错题本</a>
+    </div>
+  </header>
+
+  <main>
+    <h1>举一反三 · 考场拓展迁移特训馆（28 题）</h1>
+
+    <div class="tldr">
+      <strong>馆内定位：</strong>考场遇到没背过的“变形题、陌生分子、条件突变、仪器选型”怎么办？本馆精选 <strong>28 道原创拓展迁移题</strong>（① 条件变动推理 8 + ② 跨章选型与干扰排除 6 + ③ 陌生分子综合谱图变形 6 + ④ 易混陷阱判断/多选 8），<strong>每题解析均以【考场推导心法】开头</strong>，练的是“没背过原题也能现场推出来”的硬功夫；答错或自评漏点自动进错题本（<code>ac_review_v1_</code>）。
+    </div>
+
+    <div id="td-tabs" class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 8px;">
+      <button type="button" class="btn btn-primary" data-cat="all">全部（28 题）</button>
+      <button type="button" class="btn" data-cat="cond">① 条件变动推理（8）</button>
+      <button type="button" class="btn" data-cat="select">② 跨章选型与干扰排除（6）</button>
+      <button type="button" class="btn" data-cat="spec">③ 陌生分子谱图变形（6）</button>
+      <button type="button" class="btn" data-cat="trap">④ 易混陷阱判断/多选（8）</button>
+    </div>
+    <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px;">
+      <button type="button" class="btn btn-teal" id="btn-mode-practice">📝 练手模式</button>
+      <button type="button" class="btn" id="btn-mode-exam">⏱️ 45 分钟计时</button>
+    </div>
+    <div id="td-meta" class="stat-strip"></div>
+    <div id="quiz-root"></div>
+  </main>
+
+  <footer class="ac-footer">
+    《分析化学I-2（仪器分析）》独立复习站 · 举一反三拓展迁移特训（进度自动存本地 ac_review_v1_，已脱敏零个人隐私）
+  </footer>
+
+  <script src="assets/quiz-hub.js"></script>
+  <script>
+    const QUESTIONS = [
+      {
+        "id": "td_01",
+        "category": "cond",
+        "lecture": "Ch5",
+        "type": "single",
+        "badge": "条件变动推理",
+        "q": "某有机物在正己烷中测得一弱吸收带 λ<sub>max</sub> = 315 nm，换乙醇后移至 298 nm，换水后移至 285 nm。若该分子同时存在另一处 π→π* 吸收带（正己烷中 218 nm），当溶剂由正己烷换成水时，该 π→π* 峰的移动方向以及 315 nm 峰对应的跃迁类型分别是（  ）",
+        "options": [
+          "A. 红移（λmax > 218 nm）；315 nm 为 n→π* 跃迁",
+          "B. 蓝移（λmax < 218 nm）；315 nm 为 n→π* 跃迁",
+          "C. 红移（λmax > 218 nm）；315 nm 为 π→π* 跃迁",
+          "D. 不移动（λmax = 218 nm）；315 nm 为 σ→σ* 跃迁"
+        ],
+        "answer": "A",
+        "explanation": "【考场推导心法】溶剂极性增大时，记住“氢键抓孤对、极性稳极态”：基态含 n 孤对电子更易与水形成氢键被拉低能级 → n→π* 蓝移（λmax 从 315→298→285 nm）；而 π→π* 激发态极性通常大于基态，被极性溶剂优先稳定、能级差缩小 → 红移（λmax > 218 nm）。",
+        "refUrl": "ch05.html",
+        "refLabel": "回看 Ch5"
+      },
+      {
+        "id": "td_02",
+        "category": "cond",
+        "lecture": "Ch13",
+        "type": "single",
+        "badge": "条件变动推理",
+        "q": "某气相色谱分析中难分离组分对的分离度 R<sub>s</sub> = 0.75。若保持线速度 u、板高 H、k 与 α 全部不变，仅将色谱柱长度 L <strong>翻倍（L → 2L）</strong>，则新的 R<sub>s</sub> 与保留时间 t<sub>R</sub> 分别约为（  ）",
+        "options": [
+          "A. Rs ≈ 1.50，tR 变为 2 倍",
+          "B. Rs ≈ 1.06，tR 变为 2 倍",
+          "C. Rs ≈ 1.06，tR 变为 1.41 倍",
+          "D. Rs ≈ 1.50，tR 变为 4 倍"
+        ],
+        "answer": "B",
+        "explanation": "【考场推导心法】写比例式最不容易错：N = L/H ∝ L，而基本分离方程 Rs ∝ √N，因此柱长翻倍只让 Rs 乘 √2（0.75×1.414 ≈ 1.06，仍远低于基线分离 1.5！）；而 tR = L(1+k)/u ∝ L，时间实打实翻 2 倍。要靠加长柱把 Rs 从 0.75 拉到 1.5 必须加到 4 倍柱长，所以考场选型常优先改固定相/柱温调 α。",
+        "refUrl": "ch13.html",
+        "refLabel": "回看 Ch13"
+      },
+      {
+        "id": "td_03",
+        "category": "cond",
+        "lecture": "Ch15",
+        "type": "single",
+        "badge": "条件变动推理",
+        "q": "在 C<sub>18</sub> 反相高效液相色谱（RP-HPLC）等度洗脱中，操作者把流动相由「甲醇 : 水 = 70 : 30」调整为「甲醇 : 水 = 45 : 55」（即提高水的比例），弱极性被测物的容量因子 k 与出峰时间 t<sub>R</sub> 将如何变化？（  ）",
+        "options": [
+          "A. k 减小，tR 缩短",
+          "B. k 不变，tR 仅随流速改变",
+          "C. k 增大，tR 延长",
+          "D. k 减小，但分离度 Rs 必然归零"
+        ],
+        "answer": "C",
+        "explanation": "【考场推导心法】反相色谱牢记口诀“水是最弱、有机最强”：固定相 C₁₈ 是非极性油相，提高水的比例使流动相极性增大、洗脱能力变弱，弱极性溶质更不愿离开 C₁₈，因此 k 增大、tR 延长（常用于拉开前头挤在一起的峰；正相色谱则完全相反）。",
+        "refUrl": "ch15.html",
+        "refLabel": "回看 Ch15"
+      },
+      {
+        "id": "td_04",
+        "category": "cond",
+        "lecture": "Ch8",
+        "type": "single",
+        "badge": "条件变动推理",
+        "q": "将某含乙基化合物的 <sup>1</sup>H NMR 谱由 <strong>300 MHz</strong> 仪器改用 <strong>600 MHz</strong> 仪器（同一溶剂）测定。其中 —CH<sub>2</sub>— 质子的化学位移 δ（3.65 ppm）、与邻近 —CH<sub>3</sub>（1.20 ppm）的偶合常数 J（7.0 Hz）及二者间的共振频率差 Δν（Hz）分别变为（  ）",
+        "options": [
+          "A. δ = 7.30 ppm，J = 14.0 Hz，Δν = 1470 Hz",
+          "B. δ = 3.65 ppm，J = 7.0 Hz，Δν = 1470 Hz",
+          "C. δ = 3.65 ppm，J = 14.0 Hz，Δν = 735 Hz",
+          "D. δ = 1.83 ppm，J = 7.0 Hz，Δν = 735 Hz"
+        ],
+        "answer": "B",
+        "explanation": "【考场推导心法】按单位查真相：δ 是相对 ppm 比值（Δν/ν₀×10⁶），消掉了场强 B₀，故不变（3.65 ppm）；J 来自化学键内电子自旋偶合，与外磁场无关，故不变（7.0 Hz）；唯有绝对频率差 Δν(Hz) = Δδ × ν₀ 随场强线性翻倍：(3.65 − 1.20)×300 = 735 Hz → ×600 = 1470 Hz。这正是高场仪让 Δν/J 变大、二级谱变成清晰一级谱的原因。",
+        "refUrl": "ch08.html",
+        "refLabel": "回看 Ch8"
+      },
+      {
+        "id": "td_05",
+        "category": "cond",
+        "lecture": "Ch4",
+        "type": "single",
+        "badge": "条件变动推理",
+        "q": "火焰 AAS 测定时，操作者误把空心阴极灯（HCL）工作电流大幅调高（远超额定值），同时又把单色器狭缝调得过宽。此操作最可能导致的联合后果是（  ）",
+        "options": [
+          "A. 发射线自吸变宽加剧且混入非吸收线，灵敏度下降、工作曲线弯曲",
+          "B. 光源亮度提高，检出限大幅降低且线性范围明显变宽",
+          "C. 消除火焰自身直流热发射，完全替代光源脉冲调制",
+          "D. 消除 PO₄³⁻ 化学干扰，使释放剂 LaCl₃ 不再必要"
+        ],
+        "answer": "A",
+        "explanation": "【考场推导心法】问自己“峰值吸收的前提是什么？”——发射线必须比吸收线窄，且只让共振线入检测器！灯电流过高→灯内蒸气太密+升温→自吸变宽与多普勒变宽加剧（破坏锐线条件）；狭缝过宽→邻线与背景光钻入检测器。两者都使有效吸收比例下降、曲线向浓度轴弯曲、灵敏度变差。",
+        "refUrl": "ch04.html",
+        "refLabel": "回看 Ch4"
+      },
+      {
+        "id": "td_06",
+        "category": "cond",
+        "lecture": "Ch7",
+        "type": "single",
+        "badge": "条件变动推理",
+        "q": "某含羟基有机物的 IR 谱在 3350 cm<sup>−1</sup> 有一强而宽的 O—H 伸缩峰。将其用非极性 CCl<sub>4</sub> 逐级稀释后重测，若发现该宽峰显著减弱而在 3610 cm<sup>−1</sup> 长出尖锐游离 O—H 峰；对比另一化合物稀释前后 3200 cm<sup>−1</sup> 宽峰几乎毫无变化。两化合物的氢键类型分别是（  ）",
+        "options": [
+          "A. 前者无氢键，后者为分子间氢键",
+          "B. 前者为分子内氢键，后者为分子间氢键",
+          "C. 前者为分子间氢键，后者为分子内氢键",
+          "D. 二者均为溶剂与羟基形成的共价键"
+        ],
+        "answer": "C",
+        "explanation": "【考场推导心法】物理直觉一秒判定：分子间氢键靠分子碰在一起才成键，一稀释分子距离拉远，氢键被打断，宽钝低波数峰消失、游离高波数尖峰（~3610 cm⁻¹）冒出；分子内氢键（如邻羟基苯甲醛/邻硝基苯酚）关在同一个分子五/六元环内，再怎么稀释也拆不开，位置和峰形基本不变。",
+        "refUrl": "ch07.html",
+        "refLabel": "回看 Ch7"
+      },
+      {
+        "id": "td_07",
+        "category": "cond",
+        "lecture": "Ch14",
+        "type": "single",
+        "badge": "条件变动推理",
+        "q": "填充柱 GC 的范第姆特方程 H = A + B/u + C·u 中，若载气流速 u 远<strong>低于</strong>最佳流速 u<sub>opt</sub>，此时主导板高升高的项是什么？若想提高分析速度（采用较高流速）并尽量少损失柱效，把载气从 N<sub>2</sub> 换成 H<sub>2</sub> 或 He 的核心优势在于（  ）",
+        "options": [
+          "A. C·u 主导；N₂ 在高流速下比 H₂ 柱效更高",
+          "B. A 项主导；H₂ 能将涡流扩散项 A 降为零",
+          "C. B/u 主导；H₂ 可使纵向扩散系数 Dm 趋近于零",
+          "D. B/u 主导；H₂/He 虽最佳流速较高，但在高流速区板高曲线上升更平缓、传质更利快速分析"
+        ],
+        "answer": "D",
+        "explanation": "【考场推导心法】看双曲线+直线叠加图：u 极小时 1/u 炸大 → B/u（纵向分子扩散）主导，适当增速反而提效；u 大时 C·u（传质阻力）主导。轻载气 H₂/He 分子扩散系数大（使高流速下气相传质平衡快、H-u 曲线右侧斜率平缓），因此在高于 uopt 的快速分析区远胜 N₂（N₂ 仅在低 uopt 谷底 Hmin 略占优）。",
+        "refUrl": "ch14.html",
+        "refLabel": "回看 Ch14"
+      },
+      {
+        "id": "td_08",
+        "category": "cond",
+        "lecture": "Ch5",
+        "type": "single",
+        "badge": "条件变动推理",
+        "q": "某有色溶液在 1 cm 比色皿测得吸光度 A<sub>1</sub> = 0.222（对应透光率 T<sub>1</sub> = 60%）。假设完全符合朗伯-比尔定律，现<strong>同时</strong>将溶液浓度加倍且改用 2 cm 比色皿，新测得的吸光度 A<sub>2</sub> 和透光率 T<sub>2</sub> 约为（  ）",
+        "options": [
+          "A. A₂ ≈ 0.888，T₂ ≈ 13.0%",
+          "B. A₂ ≈ 0.444，T₂ ≈ 36.0%",
+          "C. A₂ ≈ 0.888，T₂ ≈ 15.0%",
+          "D. A₂ ≈ 0.222，T₂ ≈ 60.0%"
+        ],
+        "answer": "A",
+        "explanation": "【考场推导心法】绝不能把透光率直接除以 4！永远先算线性的 A = εbc：c×2 且 b×2 → A₂ = 4A₁ = 4×0.222 = 0.888；再反推指数级 T：T₂ = T₁⁴ = 0.60⁴ = 0.36×0.36 = 0.1296 ≈ 13.0%（验算 −lg0.1296 ≈ 0.887）。",
+        "refUrl": "ch05.html",
+        "refLabel": "回看 Ch5"
+      },
+      {
+        "id": "td_09",
+        "category": "select",
+        "lecture": "Ch3/Ch15",
+        "type": "short",
+        "badge": "跨章选型·干扰排除",
+        "q": "某自来水厂送检一批饮用水，需：① 同时快速测定 20 余种重金属元素总量（低至 ppb 级）；② 进一步区分水样中超痕量 As<sup>3+</sup> 与 As<sup>5+</sup> 的不同价态形态（毒性差异极大）。请分别为①②设计最优仪器联用方案，并说明为何常规火焰 AAS 不能胜任。",
+        "answer": "① 多元素 ppb 级总量：ICP-MS（若含量在 ppm~亚 ppm 亦可用 ICP-OES）；② As³⁺/As⁵⁺ 形态分析：HPLC-ICP-MS（离子交换/反相色谱先按价态分离，再由 ICP-MS 特异检测元素）。火焰 AAS 为单元素逐个测定、检出限不足且无化学形态分辨能力。",
+        "rubric": [
+          {"point": "① 明确选 ICP-MS（可补 ICP-OES 对比：ppm vs ppt/ppb，多元素同时、动态线性宽）", "weight": "35%"},
+          {"point": "② 明确选 HPLC-ICP-MS 联用（色谱负责价态分离，ICP-MS 负责超高敏元素检测；亦可选 HG-AFS 辅证）", "weight": "40%"},
+          {"point": "排除火焰 AAS 的理由：单元素依次测通量低、灵敏度达不到 ppb/超痕量、无法区分不同价态形态", "weight": "25%"}
+        ],
+        "explanation": "【考场推导心法】见“多元素+极低浓度”→先想到 ICP-OES/ICP-MS（元素全能王）；见“形态/价态/不同物种”→单靠原子光谱会打散所有价态，必须在进样前加一道分离手段（HPLC 或 GC）组成联用技术！",
+        "refUrl": "nonstandard-qa.html",
+        "refLabel": "回看选型矩阵"
+      },
+      {
+        "id": "td_10",
+        "category": "select",
+        "lecture": "Ch14",
+        "type": "short",
+        "badge": "跨章选型·干扰排除",
+        "q": "实验室拟用气相色谱（GC）分别分析两批样品：① 蔬菜提取液中的痕量六六六/DDT（有机氯农药）；② 含水约 20% 的工业乙醇-丙酮-乙酸乙酯混合液。请分别选定最佳检测器、推荐载气与 1 条关键注意事项，并各排除 1 个最容易误选的检测器。",
+        "answer": "① 痕量有机氯农残：GC-ECD（高纯 N₂ 载气；需萃取净化防污染且线性窄注意稀释）；排除 FID（对多氯农残灵敏度远不如 ECD 且受基体烃干扰）。② 含水乙醇混合液：GC-TCD（H₂ 或 He 载气以获最大导热差；注意桥电流防过热）；排除 FID（对水无响应，用归一化法会导致分母漏水、有机物结果系统偏高）。",
+        "rubric": [
+          {"point": "① 有机氯农残选 ECD + 高纯 N₂ + 线性窄/防污染/前处理净化", "weight": "35%"},
+          {"point": "② 含水醇酯选 TCD + H₂/He 载气（与样品导热系数差大）", "weight": "35%"},
+          {"point": "准确排除误选：FID 对水无响应（归一化漏分母偏高）及对痕量电负性卤素灵敏度远低于 ECD", "weight": "30%"}
+        ],
+        "explanation": "【考场推导心法】GC 检测器三步口诀：见“水/CO/CO₂/O₂/N₂ 无机气”直接锁 TCD（配 H₂/He）；见“卤素/硝基/农残超痕量”直接锁 ECD（高纯 N₂）；见“常规碳氢有机物”再选 FID（含水归一化必爆雷）。",
+        "refUrl": "ch14.html",
+        "refLabel": "回看 Ch14"
+      },
+      {
+        "id": "td_11",
+        "category": "select",
+        "lecture": "Ch17",
+        "type": "short",
+        "badge": "跨章选型·干扰排除",
+        "q": "现有一份热不稳定、难挥发、分子量约 12 000 Da 的多肽/小蛋白质样品，需要测定其精确分子量。请推荐最佳的「离子源 + 质量分析器」组合，并分别说明为何不能选用 GC-EI-MS 与常规单四极杆（Q）分析器。",
+        "answer": "推荐 MALDI-TOF-MS（脉冲软电离+理论质量上限极高的飞行时间分析器）或 LC-ESI-Q-TOF / ESI-Orbitrap（ESI 产生多电荷离子把大分子量压进可测 m/z 区间）。排除 GC-EI-MS：大分子难挥发、加热分解，且 70 eV EI 硬电离打碎分子无分子离子峰。排除单四极杆 Q：常规 m/z 上限低（约 2000~4000）且分辨率低，难以直接测定大分子量单电荷峰及精确质量。",
+        "rubric": [
+          {"point": "推荐正确组合：MALDI-TOF-MS 或 ESI-Q-TOF / ESI-Orbitrap，并点出软电离与多电荷/无上限优势", "weight": "45%"},
+          {"point": "排除 GC-EI-MS：难气化热分解 + 70 eV 硬电离碎片过多难见分子离子峰", "weight": "30%"},
+          {"point": "排除常规单 Q：m/z 范围受限且为低分辨，无法精确测定 12 kDa 蛋白分子量", "weight": "25%"}
+        ],
+        "explanation": "【考场推导心法】质谱选型看两件事——“挥发耐热吗？分子量多大？”难挥发大分子一律绕开 GC 与 EI，直奔软电离（ESI/MALDI）；测超大单电荷选 TOF（m/z 几乎无上限），测精确质量（HRMS）选 TOF/Orbitrap/FT-ICR。",
+        "refUrl": "ch17.html",
+        "refLabel": "回看 Ch17"
+      },
+      {
+        "id": "td_12",
+        "category": "select",
+        "lecture": "Ch10",
+        "type": "short",
+        "badge": "跨章选型·干扰排除",
+        "q": "某工厂排出深色、浑浊、强碱性（pH ≈ 11.5）且高盐的废水，需同时测定其 pH 与痕量 F<sup>−</sup> 含量。请说明：① 为何不宜直接采用常规 UV-Vis/比色法？② 直接电位法测 pH 会出现什么误差及对策？③ 测 F<sup>−</sup> 应选什么电极、并说明必加试剂 <strong>TISAB</strong> 的三大作用。",
+        "answer": "① 深色浑浊废水本身有强烈背景吸收与散射干扰，直接比色严重失真，而电位法不受色度与浊度影响。② 强碱高盐下普通 pH 玻璃电极会产生碱差（钠差），导致测得 pH 偏低；对策为换用低钠差锂玻璃电极并在高 pH 校准。③ 选用 LaF₃ 单晶膜氟离子选择性电极，加 TISAB（总离子强度调节缓冲液）三大作用：(a) 高浓度惰性盐固定总离子强度（稳定活度系数）；(b) 缓冲控 pH 约 5~6（防 OH⁻ 干扰及低 pH 生成 HF/HF₂⁻）；(c) 加入柠檬酸钠/CDTA 等络合掩蔽剂掩蔽 Fe³⁺/Al³⁺ 释放游离 F⁻。",
+        "rubric": [
+          {"point": "排除直接比色理由（深色吸收+浑浊散射）及电位法不受色度浊度影响", "weight": "20%"},
+          {"point": "高碱下 pH 电极碱差（钠差）使测值偏低，及换锂玻璃电极对策", "weight": "25%"},
+          {"point": "明确 LaF₃ 氟电极并完整答出 TISAB 三大作用（稳离子强度、控 pH 5~6 避 OH⁻/HF、掩蔽 Fe³⁺/Al³⁺）", "weight": "55%"}
+        ],
+        "explanation": "【考场推导心法】看到“深色、浑浊”就联想到光学法怕散射吸光、电化学法不怕！氟电极考题 99% 必问 TISAB 三件事：稳 I、控 pH、掩金属，一条都别漏。",
+        "refUrl": "ch10.html",
+        "refLabel": "回看 Ch10"
+      },
+      {
+        "id": "td_13",
+        "category": "select",
+        "lecture": "Ch4",
+        "type": "short",
+        "badge": "跨章选型·干扰排除",
+        "q": "用原子吸收光谱法（AAS）测定某生物灰化样品中的 Ca（主共振线 422.7 nm）。样品中含有大量 PO<sub>4</sub><sup>3−</sup>，在火焰中形成难解离化合物导致负干扰，同时样品分子背景吸收很强；若改用高温 N<sub>2</sub>O-C<sub>2</sub>H<sub>2</sub> 火焰还会伴随明显电离干扰。请设计完整抗干扰对策，说明「释放剂、保护剂、消电离剂」的区别，并解释为何背景校正必须排除氘灯法。",
+        "answer": "抗 PO₄³⁻ 化学干扰：加入 LaCl₃ 作释放剂（优先结合干扰物 PO₄³⁻ 释放 Ca），或加入 EDTA 作保护剂（优先络合待测物 Ca 保护其不被 PO₄³⁻ 夺走），亦可配合高温富燃火焰。抗电离干扰（高温火焰中）：加入过量更易电离的 KCl 或 CsCl 作消电离剂（提供电子抑制 Ca 电离平衡右移）。背景校正：Ca 共振线 422.7 nm 位于可见光区，氘灯连续光源仅在 <360 nm 紫外区有效，必须排除氘灯法，选用塞曼效应法（或自吸收效应法）扣背景。",
+        "rubric": [
+          {"point": "准确区分释放剂 LaCl₃（抓干扰物）与保护剂 EDTA（护待测物）的作用对象", "weight": "35%"},
+          {"point": "高温火焰电离干扰对策：加 KCl/CsCl 消电离剂及抑电离机理", "weight": "30%"},
+          {"point": "背景校正排除氘灯（仅 <360 nm 紫外区有效），422.7 nm 可见区必选塞曼效应法/自吸收法", "weight": "35%"}
+        ],
+        "explanation": "【考场推导心法】记住口诀“释放抓坏蛋，保护牵自己，消电离找更易离子的 K/Cs，氘灯只管 <360 nm”。考场看波长一秒就能排除氘灯陷阱！",
+        "refUrl": "ch04.html",
+        "refLabel": "回看 Ch4"
+      },
+      {
+        "id": "td_14",
+        "category": "select",
+        "lecture": "Ch15",
+        "type": "short",
+        "badge": "跨章选型·干扰排除",
+        "q": "某中药提取液含多种<strong>无紫外发色团</strong>、极性跨度很大的皂苷和磷脂组分，现拟在反相 C<sub>18</sub> 柱上采用<strong>梯度洗脱</strong> HPLC 同时分离定量。请选出最合适的常规 HPLC 检测器及流动相要求，并逐一说明为何排除 UV-Vis、FLD 和 RID 检测器。",
+        "answer": "最佳选择：蒸发光散射检测器（ELSD，属通用型质量检测器，对所有挥发性低于流动相的组分均有响应，且兼容梯度洗脱；须选用纯水/甲醇/乙腈及甲酸铵等挥发性流动相，严禁用磷酸盐等不挥发缓冲盐）。排除 UV-Vis：待测物无共轭发色团几乎无紫外吸收。排除 FLD：无刚性共轭荧光团且不作衍生化时无荧光响应。排除 RID（示差折光检测器）：虽为通用型，但流动相折光率随梯度剧变会导致基线严重漂移，不能用于梯度洗脱，且灵敏度低、对温度波动敏感。",
+        "rubric": [
+          {"point": "明确选 ELSD（可补 CAD/LC-MS 拓展）及“必须用挥发性流动相、禁不挥发盐”的关键限制", "weight": "40%"},
+          {"point": "排除 UV-Vis 与 FLD（无发色团、无荧光团，除非化学衍生化）", "weight": "25%"},
+          {"point": "重点排除 RID（折光率随梯度洗脱剧变，严禁用于梯度洗脱）", "weight": "35%"}
+        ],
+        "explanation": "【考场推导心法】看到“无发色团 + 梯度洗脱”就是考场经典黄金组合题：RID 虽然“通用”但天生怕梯度，所以必须上 ELSD（同时记住 ELSD 的软肋——只吃挥发性流动相！）。",
+        "refUrl": "ch15.html",
+        "refLabel": "回看 Ch15"
+      },
+      {
+        "id": "td_15",
+        "category": "spec",
+        "lecture": "Ch17/Ch7",
+        "type": "short",
+        "badge": "陌生分子谱图",
+        "q": "【原创变形 1】某含 C、H、O、Br 芳香化合物的 EI-MS 主峰如下表所示，其 IR 在 1685 cm<sup>−1</sup> 处有强吸收峰（无 2820/2720 cm<sup>−1</sup> 峰）。请：① 判断含几个 Br 及分子式与不饱和度 U；② 解释 m/z 183/185、155/157、76 与 43 的形成路径；③ 给出可能结构式（并说明仅靠 MS+IR 能否区分邻/间/对位置）。",
+        "table": [
+          ["198 (M)", "38"],
+          ["200 (M+2)", "37"],
+          ["183", "100"],
+          ["185", "98"],
+          ["155", "42"],
+          ["157", "40"],
+          ["76", "25"],
+          ["43", "35"]
+        ],
+        "answer": "含 1 个 Br；分子式 C₈H₇BrO，U = 5；结构为溴代苯乙酮：Br—C₆H₄—CO—CH₃（仅凭 MS+IR 不能唯一确定邻/间/对位，需 ¹H NMR 判断如对位对称 AA′BB′）。",
+        "rubric": [
+          {"point": "M:M+2 = 198:200 ≈ 1:1 → 含 1 个 Br（⁷⁹Br:⁸¹Br ≈ 1:1）", "weight": "20%"},
+          {"point": "扣除 ⁷⁹Br(79) 与 O(16) 得 C₈H₇BrO（198），U = 1+8−(7+1)/2 = 5（苯环+羰基）", "weight": "25%"},
+          {"point": "裂解：198/200−15→183/185(失 CH₃·，仍含 Br 保持 1:1)；183/185−28→155/157(失 CO)；155−79(或 157−81)→76(C₆H₄⁺·，Br 丢失故无双峰)；43 为 CH₃CO⁺", "weight": "35%"},
+          {"point": "给出结构 Br—C₆H₄—CO—CH₃，并指出 MS+IR 难以确定具体取代位置", "weight": "20%"}
+        ],
+        "explanation": "【考场推导心法】看 M 与 M+2 几乎等高（38:37）一秒定 1 个 Br！紧盯哪些碎片仍保留 1:1 双峰（183/185、155/157 都含 Br），一旦丢掉 Br（155−79=76）双峰立刻合并成单峰，这就是质谱数杂原子的绝活！IR 1685 排除脂肪酯锁定芳酮。",
+        "refUrl": "ch17.html",
+        "refLabel": "回看 Ch17"
+      },
+      {
+        "id": "td_16",
+        "category": "spec",
+        "lecture": "Ch7/Ch8/Ch17",
+        "type": "short",
+        "badge": "陌生分子谱图",
+        "q": "【原创变形 2】某未知芳香化合物分子式为 C<sub>9</sub>H<sub>10</sub>O，IR 在 2820/2720 cm<sup>−1</sup> 有双峰、1700 cm<sup>−1</sup> 有强峰、1605/1510 cm<sup>−1</sup> 及 830 cm<sup>−1</sup> 有吸收；<sup>1</sup>H NMR 信号为：δ 9.96 (1H, s)、7.78 (2H, d)、7.34 (2H, d)、2.71 (2H, q)、1.27 (3H, t)；MS 主峰见下表。请计算 U 值、逐谱归属并推断唯一结构式。",
+        "table": [
+          ["134 (M)", "78"],
+          ["133 (M-1)", "60"],
+          ["105", "100"],
+          ["77", "48"],
+          ["51", "22"]
+        ],
+        "answer": "对乙基苯甲醛：CH₃CH₂—C₆H₄—CHO（对位二取代，U = 5）。",
+        "rubric": [
+          {"point": "U = 1+9−10/2 = 5（苯环 4 + 醛基 C=O 1）", "weight": "15%"},
+          {"point": "IR：2820/2720 双峰(费米共振醛 C-H)+1700(共轭芳醛 C=O)+1605/1510(苯环)+830(对位二取代)", "weight": "25%"},
+          {"point": "NMR：9.96(1H,s) —CHO；7.78/7.34(各 2H,d 对称 AA′BB′) 对二取代苯；2.71(2H,q)+1.27(3H,t) 典型乙基", "weight": "35%"},
+          {"point": "MS：134−1=133(失 H· 成酰基离子)；134−29=105(失 CHO·/C₂H₅·)；105−28=77(C₆H₅⁺)、51 验证结构", "weight": "25%"}
+        ],
+        "explanation": "【考场推导心法】看见三个黄金签名直接闭环：IR 2820/2720 + NMR δ 9.96 = 醛基；NMR 两对 2H 双峰（AA′BB′）+ IR 830 = 对二取代苯；NMR 2H 四重 + 3H 三重 = 乙基。MS 的 M−1（133）强峰再盖个章确认芳醛！",
+        "refUrl": "spectra-lab.html",
+        "refLabel": "回看谱图馆"
+      },
+      {
+        "id": "td_17",
+        "category": "spec",
+        "lecture": "Ch17/Ch7/Ch8",
+        "type": "short",
+        "badge": "陌生分子谱图",
+        "q": "【原创变形 3】某脂肪族含氧化合物分子式为 C<sub>5</sub>H<sub>10</sub>O<sub>2</sub>。IR 在 1740 cm<sup>−1</sup> 与 1200/1170 cm<sup>−1</sup> 有强峰（无 3400~2500 cm<sup>−1</sup> 宽峰）；<sup>1</sup>H NMR：δ 3.66 (3H, s)、2.30 (2H, t)、1.66 (2H, sext)、0.96 (3H, t)；EI-MS 主峰见下表。请计算 U 值，解释 m/z 74（麦氏重排）、71、59、43 的由来并推断结构式。",
+        "table": [
+          ["102 (M)", "8"],
+          ["87", "12"],
+          ["74", "100"],
+          ["71", "55"],
+          ["59", "28"],
+          ["43", "85"]
+        ],
+        "answer": "丁酸甲酯：CH₃CH₂CH₂—COOCH₃（U = 1）。",
+        "rubric": [
+          {"point": "U = 1+5−10/2 = 1，结合 IR 1740+1200/1170 且无 OH 宽峰定饱和脂肪酯", "weight": "20%"},
+          {"point": "NMR：3.66(3H,s) 甲酯 —OCH₃；2.30(2H,t)+1.66(2H,sext)+0.96(3H,t) 丙基 —CH₂CH₂CH₃（直连羰基）", "weight": "30%"},
+          {"point": "MS：麦氏重排 m/z 74（102−28 失中性乙烯 C₂H₄，偶数重排峰 [CH₂=C(OH)OCH₃]⁺·）；m/z 71=102−31（失 CH₃O·）；m/z 59=CH₃OCO⁺；m/z 43=71−28（C₃H₇⁺）", "weight": "35%"},
+          {"point": "正确写出结构式 CH₃CH₂CH₂COOCH₃", "weight": "15%"}
+        ],
+        "explanation": "【考场推导心法】记住酯类的“麦氏密码”：甲酯只要酰基链≥4个碳（有 γ-H）就必出偶数基峰 m/z 74（类似甲基酮出 58、羧酸出 60、乙酯出 88）！再配 M−31 = 71（甲氧基离去）和 NMR δ 3.66（3H, s），丁酸甲酯瞬间锁死。",
+        "refUrl": "ch17.html",
+        "refLabel": "回看 Ch17"
+      },
+      {
+        "id": "td_18",
+        "category": "spec",
+        "lecture": "Ch7/Ch8/Ch17",
+        "type": "short",
+        "badge": "陌生分子谱图",
+        "q": "【原创变形 4】某未知物分子式为 C<sub>9</sub>H<sub>10</sub>O<sub>2</sub>（与乙酸苄酯同分异构！）。IR 在 1720 cm<sup>−1</sup>（共轭酯）、1275/1110 cm<sup>−1</sup>、710 cm<sup>−1</sup> 有强峰；<sup>1</sup>H NMR：δ 8.05 (2H, d)、7.55 (1H, t)、7.43 (2H, t)、4.37 (2H, q)、1.38 (3H, t)；MS 主峰见下表（<strong>无 m/z 91 峰</strong>）。请推断结构式，并指出 3 条能将其与同分异构体乙酸苄酯彻底区分开的光谱证据。",
+        "table": [
+          ["150 (M)", "24"],
+          ["122", "32"],
+          ["105", "100"],
+          ["77", "52"],
+          ["51", "20"]
+        ],
+        "answer": "苯甲酸乙酯：C₆H₅—COOCH₂CH₃（U = 5）。",
+        "rubric": [
+          {"point": "正确结构 Ph—COOCH₂CH₃（U = 5，NMR 8.05/7.55/7.43 为单取代苯，4.37 q + 1.38 t 为乙氧基 —OCH₂CH₃）", "weight": "35%"},
+          {"point": "MS 归属：150−45→105（PhCO⁺ 基峰）；105−28→77（C₆H₅⁺）；150−28→122（失 C₂H₄ 得苯甲酸分子离子）", "weight": "30%"},
+          {"point": "给出至少 3 条区分乙酸苄酯（PhCH₂OCOCH₃）的证据：① 无 MS m/z 91 卓鎓峰与 43 峰，改为 105 基峰；② NMR 为 q+t（乙基）且 —OCH₂— 在 4.37，而非两单峰 5.00(2H)+1.96(3H)；③ IR C=O 因共轭移至 ~1720 cm⁻¹（非饱和酯 ~1750 cm⁻¹）且芳邻位 H 被羰基去屏蔽低场移至 8.05", "weight": "35%"}
+        ],
+        "explanation": "【考场推导心法】同分异构体“孪生题”最爱考酯基翻转（Ar—COO—R vs Ar—R′—O—CO—R）：看 —OCH₂— 是否裂分（q vs s）、看羰基是否共轭降频（1720 vs 1750）、看 MS 是出 PhCO⁺(105) 还是卓鎓(91)！",
+        "refUrl": "ch08.html",
+        "refLabel": "回看 Ch8"
+      },
+      {
+        "id": "td_19",
+        "category": "spec",
+        "lecture": "Ch17/Ch8",
+        "type": "short",
+        "badge": "陌生分子谱图",
+        "q": "【原创变形 5】某含 C、H、N 的芳香化合物，EI-MS 测得<strong>分子离子峰 M<sup>+·</sup> = 121（奇数）</strong>，主峰见下表；IR 在 3370/3300 cm<sup>−1</sup> 有弱双峰（1650~1750 cm<sup>−1</sup> 无强吸收）；<sup>1</sup>H NMR：δ 7.25 (5H, m)、2.95 (2H, t)、2.75 (2H, t)、1.3 (2H, br, 加 D<sub>2</sub>O 消失)。请运用氮规则推断分子式、U 值、解释基峰 m/z 30 与 m/z 91 来源，并给出结构式。",
+        "table": [
+          ["121 (M)", "12"],
+          ["91", "35"],
+          ["65", "14"],
+          ["30", "100"]
+        ],
+        "answer": "苯乙胺：C₆H₅—CH₂—CH₂—NH₂（分子式 C₈H₁₁N，U = 4）。",
+        "rubric": [
+          {"point": "氮规则：M=121 为奇数 → 含奇数个 N（1 个 N），得分子式 C₈H₁₁N；U = 1+8+(1−11)/2 = 4（仅 1 个苯环）", "weight": "30%"},
+          {"point": "IR 3370/3300 弱双峰且无羰基峰定伯胺（排除酰胺）；NMR 7.25(5H) 单取代苯、两组 2H t 定 —CH₂CH₂—、1.3(2H,br,D₂O 消失) 定活泼 —NH₂", "weight": "30%"},
+          {"point": "MS：β/α-断裂失 PhCH₂·(91) 得偶数特征基峰 m/z 30（CH₂=NH₂⁺，含 1 个 N 的偶电子碎片必为偶数！）；91 为卓鎓 C₇H₇⁺，65=91−26", "weight": "40%"}
+        ],
+        "explanation": "【考场推导心法】见奇数分子量立刻拉响“氮规则警报”！含 1 个 N 时分子离子必奇数，而断裂形成的含 1N 偶电子碎片离子（如脂肪伯胺 α-断裂 CH₂=NH₂⁺）反而是偶数 m/z 30！配合重水交换 2H 消失和两组 CH₂ 三重峰，结构唯一。",
+        "refUrl": "ch17.html",
+        "refLabel": "回看 Ch17"
+      },
+      {
+        "id": "td_20",
+        "category": "spec",
+        "lecture": "Ch17/Ch7/Ch8",
+        "type": "short",
+        "badge": "陌生分子谱图",
+        "q": "【原创变形 6】某饱和脂肪族含氧化合物分子式为 C<sub>5</sub>H<sub>10</sub>O。IR 在 1715 cm<sup>−1</sup> 有强吸收（无 2820/2720 cm<sup>−1</sup> 峰）；<sup>1</sup>H NMR：δ 2.42 (2H, t)、2.13 (3H, s)、1.60 (2H, sext)、0.92 (3H, t)；MS 主峰见下表。请推断结构式，解释 m/z 71、58、43 形成途径，并说明它与同分异构体 3-戊酮（Et<sub>2</sub>CO）在 MS 与 NMR 上如何一秒区分。",
+        "table": [
+          ["86 (M)", "25"],
+          ["71", "18"],
+          ["58", "45"],
+          ["43", "100"]
+        ],
+        "answer": "2-戊酮：CH₃—CO—CH₂CH₂CH₃（U = 1）。",
+        "rubric": [
+          {"point": "IR 1715 且无 2820/2720 定脂肪酮（排醛）；结合 NMR 2.13(3H,s) 与正丙基三组峰确定 2-戊酮", "weight": "30%"},
+          {"point": "MS：m/z 58 为甲基酮麦氏重排峰（86−28 失中性乙烯 C₂H₄，有 γ-H）；m/z 43 为 α-断裂基峰 CH₃CO⁺（失 C₃H₇·）；m/z 71=86−15（失 CH₃· 得 C₃H₇CO⁺）", "weight": "40%"},
+          {"point": "对比 3-戊酮（Et₂CO）：无 γ-H 不出麦氏峰 m/z 58，α-断裂仅出 m/z 57 基峰（无 43/71）；NMR 仅对称两组峰（q+t），无 2.13(3H,s)", "weight": "30%"}
+        ],
+        "explanation": "【考场推导心法】记住甲基酮的“双响炮”：MS 出 m/z 43（CH₃CO⁺）+ m/z 58（麦氏重排，只要另一侧链≥3 碳提供 γ-H），NMR 必出 δ ~2.1 尖锐 3H 单峰。同分异构的 3-戊酮因对称无 γ-H，MS 与 NMR 瞬间现形！",
+        "refUrl": "ch17.html",
+        "refLabel": "回看 Ch17"
+      },
+      {
+        "id": "td_21",
+        "category": "trap",
+        "lecture": "Ch2",
+        "type": "tf",
+        "badge": "易混陷阱判断",
+        "q": "棱镜分光基于光的折射，其色散率几乎是均匀线性的；光栅分光基于干涉与衍射，短波区色散大、长波区色散小。",
+        "answer": "B",
+        "explanation": "【考场推导心法】看到对比句先检查“主语有没有对调”！棱镜玻璃折射率随波长非线性变化（短波偏折大、长波挤成一团），光栅衍射 d·sinθ = kλ 在小角度下才是近乎均匀的线性色散。本题刚好说反，故错误。",
+        "refUrl": "ch02.html",
+        "refLabel": "回看 Ch2"
+      },
+      {
+        "id": "td_22",
+        "category": "trap",
+        "lecture": "Ch4",
+        "type": "tf",
+        "badge": "易混陷阱判断",
+        "q": "与紫外-可见分光光度计（单色器放在吸收池前）不同，原子吸收分光光度计（AAS）的单色器必须放在原子化器<strong>之后</strong>，以滤除火焰自身热发射及空心阴极灯的非共振线。",
+        "answer": "A",
+        "explanation": "【考场推导心法】单色器摆哪里取决于“你想挡谁”：UV-Vis 用连续光源怕复合强光把有机样品照分解，所以放样品前；AAS 主光源是窄发射锐线灯不分解原子，真正吵闹的是后面滚烫发光的火焰原子化器，所以放原子化器后把杂散背景挡在检测器门外！",
+        "refUrl": "ch04.html",
+        "refLabel": "回看 Ch4"
+      },
+      {
+        "id": "td_23",
+        "category": "trap",
+        "lecture": "Ch6",
+        "type": "tf",
+        "badge": "易混陷阱判断",
+        "q": "升高荧光溶液的测试温度时，无论是动态碰撞猝灭还是静态络合猝灭，其荧光猝灭效率都会单调增大。",
+        "answer": "B",
+        "explanation": "【考场推导心法】一升温想两个物理效果：“撞得更凶”vs“粘不牢拆伙”。动态猝灭靠分子扩散碰撞，升温加快运动 → 猝灭效率增大；静态猝灭靠基态与猝灭剂先形成不发光络合物，升温促进络合物解离 → 猝灭效率减小！两者随温度变化正好相反，这是区分动态与静态猝灭的经典实验判据。",
+        "refUrl": "ch06.html",
+        "refLabel": "回看 Ch6"
+      },
+      {
+        "id": "td_24",
+        "category": "trap",
+        "lecture": "Ch15",
+        "type": "tf",
+        "badge": "易混陷阱判断",
+        "q": "由于示差折光检测器（RID）属于通用型检测器，它非常适合在 HPLC 梯度洗脱模式下测定无紫外发色团的糖类混合物。",
+        "answer": "B",
+        "explanation": "【考场推导心法】考题出现“通用型”三个字立刻补问“怕不怕梯度？”：RID 靠测样品与参比流动相折光率差信号，梯度洗脱中流动相组成与折光率持续剧变，基线会彻底跑飞！无发色团又需梯度洗脱应选用蒸发光散射检测器（ELSD）或电喷雾气溶胶检测器（CAD）。",
+        "refUrl": "ch15.html",
+        "refLabel": "回看 Ch15"
+      },
+      {
+        "id": "td_25",
+        "category": "trap",
+        "lecture": "Ch6",
+        "type": "multi",
+        "badge": "易混陷阱多选",
+        "q": "下列分子结构因素中，通常能显著提高分子荧光量子产率 Φ<sub>f</sub>（增强荧光）的有（  ）",
+        "options": [
+          "A. 增大共轭 π 电子体系并保持共平面性",
+          "B. 形成刚性平面结构（如芴以亚甲基桥锁定双苯环）",
+          "C. 在芳环上引入重原子 Br 或 I（内重原子效应）",
+          "D. 在芳环上引入给电子基团（如 —OH、—NH₂）"
+        ],
+        "answer": ["A", "B", "D"],
+        "explanation": "【考场推导心法】荧光增强就抓两条：“别抖动浪费能量（刚性共平面）+ 增大 π→π* 跃迁概率（大共轭、给电子基）”。C 项重原子 Br/I 增强自旋-轨道耦合，加速系间穿越（S₁→T₁），把能量拐去发磷光或非辐射失活，是典型的荧光猝灭因素（磷光增强因素）！",
+        "refUrl": "ch06.html",
+        "refLabel": "回看 Ch6"
+      },
+      {
+        "id": "td_26",
+        "category": "trap",
+        "lecture": "Ch5",
+        "type": "multi",
+        "badge": "易混陷阱多选",
+        "q": "下列导致偏离朗伯-比尔定律的原因中，属于<strong>物理 / 仪器（光学）因素</strong>而非化学因素的有（  ）",
+        "options": [
+          "A. 单色器狭缝过宽导致的非单色光照射",
+          "B. 胶体或悬浮微粒引起的光散射",
+          "C. 弱酸或配合物随溶液稀释发生电离/解离平衡移动",
+          "D. 杂散光进入检测器引起高吸光度区负偏离"
+        ],
+        "answer": ["A", "B", "D"],
+        "explanation": "【考场推导心法】二分法绝不混淆：凡是“分子变身了（电离、解离、缔合、络合、互变异构、溶剂反应）”→ 化学因素；凡是“光路与折射散射不对劲（非单色光、杂散光、散射/反射、高浓度折射率变化、检测器噪声）”→ 物理/光学因素。",
+        "refUrl": "ch05.html",
+        "refLabel": "回看 Ch5"
+      },
+      {
+        "id": "td_27",
+        "category": "trap",
+        "lecture": "Ch10",
+        "type": "multi",
+        "badge": "易混陷阱多选",
+        "q": "关于电位滴定法确定化学计量点（终点）的常见方法，下列说法正确的有（  ）",
+        "options": [
+          "A. 直接 E–V 曲线法依靠肉眼找拐点，读图误差较大、准确度最低",
+          "B. 一阶微商法（ΔE/ΔV – V）中尖峰极大值对应的体积即为终点",
+          "C. 二阶微商法（Δ²E/ΔV² – V）中由正变负过零点处即为终点，较直接 E–V 法更精确",
+          "D. 化学计量点附近电位突跃最小、E–V 曲线斜率趋近于零"
+        ],
+        "answer": ["A", "B", "C"],
+        "explanation": "【考场推导心法】在心里画一条 S 形滴定曲线求导：S 曲线中间最陡（斜率极大，绝非零！故 D 错）→ 一阶导数出现尖峰极大值 → 二阶导数过零点（精度更高）。另注：教材还将 Gran 作图法列作第 4 种电位滴定终点法，而课程学习指导将其归在多次标准加入定量法下，答题留意语境。",
+        "refUrl": "ch10.html",
+        "refLabel": "回看 Ch10"
+      },
+      {
+        "id": "td_28",
+        "category": "trap",
+        "lecture": "Ch14/Ch15",
+        "type": "multi",
+        "badge": "易混陷阱多选",
+        "q": "关于气相色谱（GC）与高效液相色谱（HPLC）的本质差异，下列说法正确的有（  ）",
+        "options": [
+          "A. GC 流动相（载气）惰性仅起携带作用；HPLC 流动相主动参与分配可直接调控选择性 α",
+          "B. 因液相扩散系数 Dm 比气相小 4~5 个数量级，HPLC 速率方程中的纵向扩散项 B/u 通常可忽略",
+          "C. 毛细管开管柱 GC 因无填充颗粒，速率方程中的涡流扩散项 A = 0",
+          "D. GC 的柱外效应远比 HPLC 严重，因此填充柱 GC 对连接管路死体积比 HPLC 更敏感"
+        ],
+        "answer": ["A", "B", "C"],
+        "explanation": "【考场推导心法】抓物理状态差异推全部性质：液体分子挤、扩散慢（B/u 可忽略、必须高压泵推）；液体有溶解力（HPLC 流动相能调 α，GC 载气只当搬运工）；液相柱体积小且液峰极窄，因此 HPLC 的柱外效应（管路死体积、进样阀、检测池）比常规填充柱 GC 敏感得多，故 D 说反！",
+        "refUrl": "ch15.html",
+        "refLabel": "回看 Ch15"
+      }
+    ];
+    (function () {
+      const CAT_META = {
+        all: '全部 28 题（条件变动 8 + 选型干扰 6 + 陌生谱图 6 + 易混陷阱 8）',
+        cond: '① 条件变动推理（8 题）——抓比例式与物理直觉，防凭感觉乱猜',
+        select: '② 跨章仪器选型与干扰排除（6 题）——直击开放情景与排除理由得分点',
+        spec: '③ 陌生分子综合谱图变形（6 题）——全原创分子，专练四步联解迁移能力',
+        trap: '④ 易混陷阱判断与多选（8 题）——4 道判断 + 4 道多选，防说反与漏项',
+      };
+      let curCat = 'all';
+      let curMode = 'practice';
+      const tabs = Array.from(document.querySelectorAll('#td-tabs button'));
+      const btnP = document.getElementById('btn-mode-practice');
+      const btnE = document.getElementById('btn-mode-exam');
+      const metaEl = document.getElementById('td-meta');
+
+      function mount() {
+        tabs.forEach((b) => {
+          b.className = b.dataset.cat === curCat ? 'btn btn-primary' : 'btn';
+        });
+        btnP.className = curMode === 'practice' ? 'btn btn-teal' : 'btn';
+        btnE.className = curMode === 'exam' ? 'btn btn-warn' : 'btn';
+        const filtered = curCat === 'all' ? QUESTIONS : QUESTIONS.filter((q) => q.category === curCat);
+        metaEl.innerHTML = '<span><strong>' + CAT_META[curCat] + '</strong></span><span>｜ 当前共 <strong>' + filtered.length + '</strong> 题</span>';
+        QuizHub.mountQuiz({
+          containerId: 'quiz-root',
+          quizId: 'transfer_' + curCat,
+          questions: filtered,
+          mode: curMode,
+          durationMinutes: 45,
+        });
+      }
+
+      tabs.forEach((b) => {
+        b.addEventListener('click', () => {
+          curCat = b.dataset.cat;
+          mount();
+        });
+      });
+      btnP.addEventListener('click', () => { curMode = 'practice'; mount(); });
+      btnE.addEventListener('click', () => { curMode = 'exam'; mount(); });
+      mount();
+    })();
+  </script>
+</body>
+</html>

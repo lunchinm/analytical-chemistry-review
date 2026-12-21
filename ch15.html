@@ -69,8 +69,21 @@
     <ul>
       <li><span class="kp">梯度洗脱：</span><span class="exp">在一个分析周期内按程序<strong>连续改变流动相极性/组成</strong>（类似 GC 的程序升温！），解决“一般洗脱问题”，让宽极性范围混合物中早出峰不挤堆、晚出峰不拖宽且分析更省时。分<strong>高压梯度</strong>（双泵）与<strong>低压梯度</strong>（单泵+四元比例阀）。</span></li>
       <li><span class="kp">其他分离模式：</span><span class="exp">① <strong>空间排阻 SEC/GPC</strong>（大分子先出，MW 100～10<sup>5</sup>）；② <strong>离子交换 IEC</strong>（磺酸基换阳离子、季铵盐换阴离子）；③ <strong>离子色谱 IC</strong>（分离柱后加<strong>抑制柱</strong>降低流动相高背景电导，将 M<sup>+</sup> 转 OH<sup>−</sup> 提升灵敏度！）；④ <strong>亲和色谱</strong>（抗原-抗体/酶-底物特异性识别）。</span></li>
-      <li><span class="kp">HPLC 检测器：</span><span class="exp"><strong>通用型</strong>——<strong>示差折光检测器 (RID)</strong>（不能做梯度洗脱！灵敏度较低）、<strong>蒸发光散射检测器 (ELSD)</strong>（可梯度）；<strong>专属型</strong>——<strong>紫外-可见 (UV-Vis/DAD)</strong>（最常用）、<strong>荧光 (FLD)</strong>（极灵敏）、<strong>安培电化学检测器</strong>。</span></li>
+      <li><span class="kp">HPLC 检测器全景对比（通用 vs 专属 / 能否梯度）：</span></li>
     </ul>
+    <table>
+      <thead>
+        <tr><th>检测器</th><th>类型</th><th>原理 / 灵敏度</th><th>梯度洗脱</th><th>典型适用与主要局限</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="kp">UV-Vis</span></td><td>专属型（最常用）</td><td>朗伯-比尔吸收（氘灯），适中灵敏度、线性宽</td><td><strong>支持</strong></td><td>含生色团有机物（对温度/流速不敏感）；无紫外吸收者盲区</td></tr>
+        <tr><td><span class="kp">DAD / PDA</span></td><td>专属多通道</td><td>1024 二极管阵列同时采全谱，得三维色谱-光谱图</td><td><strong>支持</strong></td><td>峰纯度检查、快速动力学跟踪与定性辅助；造价高于单波长 UV</td></tr>
+        <tr><td><span class="kp">FLD（荧光）</span></td><td>专属型</td><td>光致荧光发射，比 UV <strong>高 2～3 个数量级</strong></td><td><strong>支持</strong></td><td>芳烃/药物/生物分子（可荧光衍生化）；非发光物无响应</td></tr>
+        <tr><td><span class="kp">RID（示差折光）</span></td><td><strong>通用型</strong></td><td>溶质与流动相折光率之差；灵敏度较低</td><td><strong>不支持</strong></td><td>糖类/无紫外吸收样；对<strong>温度和流速极敏感</strong>，梯度基线漂移</td></tr>
+        <tr><td><span class="kp">ELSD（蒸发光散射）</span></td><td><strong>通用型</strong></td><td>雾化蒸干流动相后测微粒光散射</td><td><strong>支持</strong></td><td>脂质、糖类、中药皂苷等不挥发无发色样；破坏性、定量非线性</td></tr>
+        <tr><td><span class="kp">安培电化学</span></td><td>专属型</td><td>测工作电极表面氧化还原电流；极高敏</td><td>受限</td><td>酚类、儿茶酚胺等电活性物质；易电极钝化/受流动相影响</td></tr>
+      </tbody>
+    </table>
 
     <h2>15.4 第 16 章毛细管电泳（CE）快速概览 <span class="tag-info">了解</span></h2>
     <p><span class="exp">以熔融石英毛细管为通道、<strong>高压直流电场</strong>为驱动力的新型液相分离技术，使分析步入<strong>纳升（nL）</strong>尺度甚至单细胞/单分子分离。原理是不同带电粒子因<strong>大小与电荷比（荷质比/迁移率）不同</strong>在电解液中以不同速率向相反电极迁移。基本组成：毛细管 + 两端缓冲液池与电极 + 高压电源 + 检测器 + 数据系统。</span></p>

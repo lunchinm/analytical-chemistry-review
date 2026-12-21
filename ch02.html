@@ -83,7 +83,19 @@
     <blockquote>易错提醒：连续光谱来自黑体辐射（如卤钨灯、硅碳棒），既能作光源，也是光谱分析里的背景干扰来源；荧光/磷光本质上属于<strong>光致发光</strong>的发射光谱。</blockquote>
 
     <h2>2.4 光谱分析仪器的五大基本单元 <span class="tag-freq">高频</span></h2>
-    <p><span class="kp">通用流程：光源 → 样品系统 → 分光系统 → 检测器 → 数据处理与显示系统。</span><span class="exp">吸收与发射光谱仪中光源与检测器通常在平行光轴上；荧光（包括分子荧光与 AFS）采用 90° 直角光路以避免强激发光直射干扰。</span></p>
+    <p><span class="kp">通用流程：光源 → 样品系统 → 分光系统 → 检测器 → 数据处理与显示系统。</span><span class="exp"><strong>注意各仪器的关键排布差异：</strong>UV-Vis 单色器在<strong>样品池前</strong>（防复合光分解样品）；AAS 与色散型 IR 单色器在<strong>原子化器/样品池后</strong>（挡火焰直流/热辐射）；分子荧光与 AFS 为<strong>90° 直角光路 + 双单色器</strong>（避强激发光直射）；FTIR 用 Michelson 干涉仪取代传统狭缝与光栅。</span></p>
+    <table>
+      <thead>
+        <tr><th>单元（顺序）</th><th>核心作用</th><th>关键注意点</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="kp">1. 光源</span></td><td>提供稳定、足够强度的特征光或连续光</td><td>AES 激发源兼光源；CL 化学发光<strong>无光源</strong></td></tr>
+        <tr><td><span class="kp">2. 样品系统</span></td><td>承载试样并使光与待测物发生相互作用</td><td>UV-Vis 紫外用石英；IR 用 NaCl/KBr 禁水；荧光须四壁透明</td></tr>
+        <tr><td><span class="kp">3. 分光系统</span></td><td>把复合光色散为单色光（狭缝→准直镜→色散元件→聚焦镜→出射狭缝）</td><td>光栅均匀线性色散、分辨率优于棱镜；FTIR 为干涉仪</td></tr>
+        <tr><td><span class="kp">4. 检测器</span></td><td>将光信号转换为可测量的电信号</td><td>高能 UV-Vis 用光电/PMT/CCD；低能 IR 用热检测器/MCT</td></tr>
+        <tr><td><span class="kp">5. 数据处理与显示</span></td><td>放大、模数转换、扣背景、积分与谱图输出</td><td>AAS 用交流调制放大屏蔽直流热发射</td></tr>
+      </tbody>
+    </table>
     <h3>1）光源：连续光源 vs 线光源</h3>
     <table>
       <thead>

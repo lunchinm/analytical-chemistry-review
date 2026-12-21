@@ -60,11 +60,12 @@
         <tr><th>操作参数</th><th>选择原则与原因（结合速率理论 H = A + B/u + C·u）</th></tr>
       </thead>
       <tbody>
-        <tr><td><span class="kp">担体颗粒 / 液膜厚度</span></td><td>颗粒细而匀 → <strong>A ↓、C<sub>m</sub> ↓</strong>（但柱压 ↑）；液膜薄 → <strong>C<sub>s</sub> ↓</strong>、分析快（但柱容量 ↓）</td></tr>
-        <tr><td><span class="kp">载气种类与流速</span></td><td>低速时 <strong>B/u 主导</strong>，选大分子量载气（N<sub>2</sub>）；高速时 <strong>C<sub>m</sub>·u 主导</strong>，选高扩散 H<sub>2</sub>/He；取最佳流速 u<sub>opt</sub> 附近（略高于 u<sub>opt</sub> 兼顾速度）</td></tr>
-        <tr><td><span class="kp">柱温</span></td><td>降温 α ↑ 但峰展宽、时间长；<strong>宽沸程样品必用“程序升温”</strong>（防低沸峰挤堆、高沸峰拖宽不出）</td></tr>
-        <tr><td><span class="kp">柱长与内径</span></td><td>柱长增加 R<sub>s</sub> ∝ √L（翻倍时间换 1.41 倍分离度，不划算）；内径细 → 传质快柱效高</td></tr>
-        <tr><td><span class="kp">进样与分流/尾吹</span></td><td>毛细管柱容量小 → <strong>分流进样（20:1～200:1）</strong>；缺点是不适 &lt;50 ppm 痕量且有<strong>分流歧视</strong>（宽沸程失真）；FID 等质量型宜加<strong>尾吹气</strong></td></tr>
+        <tr><td><span class="kp">1. 液膜厚度 d<sub>f</sub></span></td><td>液膜薄 → 液相传质阻力 <strong>C<sub>s</sub> ↓</strong>、分析加快、高沸样易出峰；但<strong>柱容量 ↓</strong>（太薄易超载拖尾）</td></tr>
+        <tr><td><span class="kp">2. 填料/担体颗粒 d<sub>p</sub></span></td><td>颗粒细而均匀 → 涡流扩散 <strong>A ↓</strong>、流动相传质 <strong>C<sub>m</sub> ↓</strong>、柱效升高；但柱压降 ↑</td></tr>
+        <tr><td><span class="kp">3. 载气种类与流速 u</span></td><td>低速时 <strong>B/u 主导</strong>，选大分子量低扩散载气（N<sub>2</sub>）；高速时 <strong>C<sub>m</sub>·u 主导</strong>，选高扩散 H<sub>2</sub>/He（曲线平缓，可高速兼顾效率）；通常取略高于 u<sub>opt</sub> 的流速</td></tr>
+        <tr><td><span class="kp">4. 柱温</span></td><td>降温 → K、α ↑ 分离改善，但分析变慢、峰展宽；升温 → 加快出峰但 α 下降；<strong>宽沸程必用程序升温</strong>（防低沸挤堆、高沸拖宽不出）</td></tr>
+        <tr><td><span class="kp">5. 柱长 L 与内径 d<sub>c</sub></span></td><td>柱长增加 R<sub>s</sub> ∝ √L（翻倍时间仅换 1.41 倍分离度，不划算）；内径细 → 径向扩散短、传质快、柱效高但柱容量小</td></tr>
+        <tr><td><span class="kp">6. 进样方式/进样量与尾吹气</span></td><td>气化室须瞬间气化不分解、进样小防超载；毛细管常用<strong>分流进样（20:1～200:1）</strong>，缺点不适 &lt;50 ppm 痕量且有<strong>分流歧视</strong>（宽沸程失真）；质量型（FID）加<strong>尾吹气</strong>减峰宽，浓度型（TCD/ECD）过大会稀释信号</td></tr>
       </tbody>
     </table>
     <p><span class="kp">毛细管柱对比填充柱：</span><span class="exp">开管型无填料 → <strong>A = 0（Golay 方程）</strong>，阻力小可长至 10～100 m，总塔板数达 <strong>10<sup>4</sup>～10<sup>6</sup></strong>！常见类型：<strong>WCOT</strong>（涂壁开管柱，最常用，1000～4000 塔板/m）、<strong>SCOT</strong>（载体涂渍）、<strong>PLOT</strong>（多孔层吸附开管柱）。</span></p>
