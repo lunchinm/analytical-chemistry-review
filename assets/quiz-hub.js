@@ -145,10 +145,12 @@
   function computeWeaknessByLecture(questions, resultsById) {
     const stats = {};
     for (const q of questions) {
+      const r = resultsById ? resultsById[q.id] : undefined;
+      // 跳过尚未人工自评的 fill/short 主观题，避免未客观判分时永久算错虚高薄弱率
+      if ((q.type === 'short' || q.type === 'fill') && (!r || typeof r.correct !== 'boolean')) continue;
       const lec = q.lecture || q.chapter || '综合';
       if (!stats[lec]) stats[lec] = { total: 0, wrong: 0 };
       stats[lec].total += 1;
-      const r = resultsById[q.id];
       if (!r || !r.correct) stats[lec].wrong += 1;
     }
     return Object.entries(stats)
@@ -356,6 +358,23 @@
       });
     }
 
+    let lastResultsById = null;
+    let lastObjSummary = null;
+
+    function refreshSummary() {
+      if (!lastObjSummary || !lastResultsById) return;
+      const { okCount, objTotal, pct } = lastObjSummary;
+      const weak = computeWeaknessByLecture(questions, lastResultsById);
+      const weakHtml = mode === 'exam' && weak.length
+        ? `<div class="weak-table"><strong>按章节薄弱率：</strong>${weak.map((w) => `${w.lecture}(${w.wrong}/${w.total}, ${w.wrongRate}%)`).join(' ｜ ')}</div>`
+        : '';
+      summaryEl.style.display = 'block';
+      summaryEl.innerHTML = objTotal
+        ? `<strong>客观题得分：${okCount} / ${objTotal}（${pct}%）</strong>（填空与主观题请对照下方参考答案点击自评）${weakHtml}`
+        : `<strong>已展开全部参考答案，请逐题自评并同步错题本。</strong>${weakHtml}`;
+      return weak;
+    }
+
     function bindSelfRateBar(card, resBox, q) {
       const bar = document.createElement('div');
       bar.className = 'self-rate-bar no-print';
@@ -374,10 +393,13 @@
           if (b.k === 'mastered') {
             card.classList.add('correct');
             removeWrongById(q.id);
+            if (lastResultsById) lastResultsById[q.id] = { correct: true, rated: true };
           } else {
             card.classList.add(b.k === 'partial' ? 'partial' : 'wrong');
             addWrongSnapshot(q, answers[q.id] || '', b.k);
+            if (lastResultsById) lastResultsById[q.id] = { correct: false, rated: true };
           }
+          refreshSummary();
         });
         bar.appendChild(btn);
       });
@@ -401,7 +423,7 @@
 
         if (q.type === 'short' || q.type === 'fill') {
           card.classList.add('partial');
-          resultsById[q.id] = { correct: false };
+          resultsById[q.id] = { correct: null, rated: false };
           const ansStr = Array.isArray(q.answer) ? q.answer.join('；') : (q.answer || '');
           const rubricHtml = renderRubricHtml(q.rubric);
           const expHtml = q.explanation ? `<div style="margin-top:4px;"><strong>解析：</strong>${escapeHtml(q.explanation)}</div>` : '';
@@ -424,14 +446,9 @@
 
       const objTotal = questions.filter((q) => q.type !== 'short' && q.type !== 'fill').length;
       const pct = objTotal ? Math.round((okCount / objTotal) * 100) : 0;
-      const weak = computeWeaknessByLecture(questions, resultsById);
-      const weakHtml = mode === 'exam' && weak.length
-        ? `<div class="weak-table"><strong>按章节薄弱率：</strong>${weak.map((w) => `${w.lecture}(${w.wrong}/${w.total}, ${w.wrongRate}%)`).join(' ｜ ')}</div>`
-        : '';
-      summaryEl.style.display = 'block';
-      summaryEl.innerHTML = objTotal
-        ? `<strong>客观题得分：${okCount} / ${objTotal}（${pct}%）</strong>（填空与主观题请对照下方参考答案点击自评）${weakHtml}`
-        : `<strong>已展开全部参考答案，请逐题自评并同步错题本。</strong>`;
+      lastResultsById = resultsById;
+      lastObjSummary = { okCount, objTotal, pct };
+      const weak = refreshSummary() || [];
 
       saveQuizResult(quizId, { ok: okCount, total: objTotal, pct }, undefined);
       if (typeof onComplete === 'function') onComplete({ okCount, objTotal, pct, weak });
@@ -441,6 +458,8 @@
     resetBtn.addEventListener('click', () => {
       if (timerId) clearInterval(timerId);
       submitted = false;
+      lastResultsById = null;
+      lastObjSummary = null;
       remainSec = Math.max(1, Number(durationMinutes) || 30) * 60;
       Object.keys(answers).forEach((k) => delete answers[k]);
       Object.keys(manualRatings).forEach((k) => delete manualRatings[k]);
@@ -470,6 +489,7 @@
     markChapterRead,
     getReadChapters,
     gradeObjective,
+    normTf,
     getWrongBook,
     addWrongSnapshot,
     removeWrongById,
