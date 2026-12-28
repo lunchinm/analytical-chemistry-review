@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ch2 动态精讲：电磁波谱、线带谱、光栅色散与五单元光路 · 分析化学 I-2</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fdf6e3' stroke='%237c4d35' stroke-width='4'/%3E%3Cpolygon points='25,18 47,32 25,46' fill='%230f766e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/lessons/player.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar chrome-only">
+      <div class="topbar-left">
+        <a href="ch02.html">← 返回 Ch2 讲义</a>
+        <span>/</span>
+        <strong>Ch2 · 光谱分析法导论动态精讲</strong>
+        <span class="topbar-badge">SVG 矢量 · 波谱尺 &amp; 闪耀光栅 &amp; 光路图</span>
+      </div>
+      <div class="topbar-left">
+        <a class="btn" href="formulas.html">📐 速查表</a>
+        <a class="btn btn-rust" href="exams.html#ch2">📝 刷 Ch2 原卷 →</a>
+      </div>
+    </header>
+
+    <div class="stage-viewport" id="stage-viewport">
+      <div class="stage-canvas" id="stage-canvas" role="region" aria-label="Ch2 光谱导论动态讲解画面">
+        <div class="stage-head">
+          <div>
+            <span class="chapter-pill" id="stage-chapter">01 · 电磁波谱能量锁钥尺</span>
+            <span class="stage-title" id="stage-title">一把能量锁钥尺：光越短能量越猛，开哪把能级锁？</span>
+          </div>
+          <div class="stage-page" id="stage-page">1 / 5</div>
+        </div>
+
+        <div class="stage-body">
+          <!-- o1: Electromagnetic spectrum energy ruler -->
+          <section class="scene active" data-scene="o1_spectrum">
+            <div style="display:flex;flex-direction:column;gap:12px;height:100%;justify-content:center;">
+              <div class="panel reveal on" data-step-min="0" data-focus-id="ruler" style="padding:12px 18px;">
+                <svg viewBox="0 0 1120 265" width="1120" height="265" style="max-width:100%;display:block;margin:0 auto;">
+                  <defs>
+                    <linearGradient id="em-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#7e22ce"/>
+                      <stop offset="22%" stop-color="#4f46e5"/>
+                      <stop offset="36%" stop-color="#0284c7"/>
+                      <stop offset="48%" stop-color="#16a34a"/>
+                      <stop offset="56%" stop-color="#eab308"/>
+                      <stop offset="68%" stop-color="#dc2626"/>
+                      <stop offset="84%" stop-color="#b45309"/>
+                      <stop offset="100%" stop-color="#78716c"/>
+                    </linearGradient>
+                    <marker id="em-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7c4d35"/></marker>
+                    <marker id="em-arr-l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker>
+                  </defs>
+                  <!-- 顶部能量与波长方向标尺 -->
+                  <line x1="530" y1="22" x2="36" y2="22" stroke="#b91c1c" stroke-width="2.5" marker-end="url(#em-arr-l)"/>
+                  <text x="290" y="16" font-size="14.5" font-weight="800" fill="#b91c1c" text-anchor="middle">能量 E ↑ · 频率 ν ↑ · 波数 σ ↑</text>
+                  <line x1="590" y1="22" x2="1084" y2="22" stroke="#7c4d35" stroke-width="2.5" marker-end="url(#em-arr)"/>
+                  <text x="835" y="16" font-size="14.5" font-weight="800" fill="#7c4d35" text-anchor="middle">波长 λ ↑（变长 · 变温和）</text>
+
+                  <!-- 渐变波谱带 -->
+                  <rect x="28" y="38" width="1064" height="32" rx="8" fill="url(#em-grad)" stroke="#27221f" stroke-width="1.5"/>
+                  <!-- 分区分割线 -->
+                  <line x1="210" y1="38" x2="210" y2="70" stroke="#fffaf0" stroke-width="2.5"/>
+                  <line x1="455" y1="38" x2="455" y2="70" stroke="#fffaf0" stroke-width="2.5"/>
+                  <line x1="690" y1="38" x2="690" y2="70" stroke="#fffaf0" stroke-width="2.5"/>
+                  <line x1="895" y1="38" x2="895" y2="70" stroke="#fffaf0" stroke-width="2.5"/>
+
+                  <text x="119" y="59" font-size="15" font-weight="800" fill="#fff" text-anchor="middle">γ / X 射线</text>
+                  <text x="332" y="59" font-size="15" font-weight="800" fill="#fff" text-anchor="middle">紫外 – 可见 (UV-Vis)</text>
+                  <text x="572" y="59" font-size="15" font-weight="800" fill="#fff" text-anchor="middle">近 / 中红外 (IR)</text>
+                  <text x="792" y="59" font-size="15" font-weight="800" fill="#fff" text-anchor="middle">远红外 / 微波</text>
+                  <text x="992" y="59" font-size="15" font-weight="800" fill="#fff" text-anchor="middle">无线电波</text>
+
+                  <!-- 下方五张能级锁卡片 -->
+                  <g class="reveal" data-step-min="1" data-focus-id="zones">
+                    <g transform="translate(28,84)">
+                      <rect x="0" y="0" width="176" height="168" rx="10" fill="#f5f3ff" stroke="#7e22ce" stroke-width="2"/>
+                      <text x="88" y="24" font-size="14" font-weight="800" fill="#6b21a8" text-anchor="middle">&lt; 10 nm</text>
+                      <text x="88" y="46" font-size="13.5" fill="#5c534a" text-anchor="middle">&gt; 120 eV</text>
+                      <line x1="16" y1="58" x2="160" y2="58" stroke="#d8b4fe" stroke-width="1.5"/>
+                      <text x="88" y="84" font-size="15.5" font-weight="800" fill="#27221f" text-anchor="middle">原子核 / 内层电子</text>
+                      <text x="88" y="108" font-size="13.5" fill="#5c534a" text-anchor="middle">能量最猛</text>
+                      <rect x="24" y="124" width="128" height="30" rx="6" fill="#7e22ce"/>
+                      <text x="88" y="144" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">XRF · XRD</text>
+                    </g>
+
+                    <g transform="translate(216,84)">
+                      <rect x="0" y="0" width="232" height="168" rx="10" fill="#e6f6f3" stroke="#0f766e" stroke-width="2.5"/>
+                      <text x="116" y="24" font-size="14.5" font-weight="800" fill="#0f766e" text-anchor="middle">200–400–750 nm</text>
+                      <text x="116" y="46" font-size="13.5" fill="#5c534a" text-anchor="middle">外层价电子 1–20 eV</text>
+                      <line x1="16" y1="58" x2="216" y2="58" stroke="#99f6e4" stroke-width="1.5"/>
+                      <text x="116" y="84" font-size="16" font-weight="800" fill="#134e4a" text-anchor="middle">外层电子能级跃迁</text>
+                      <text x="116" y="108" font-size="13.5" fill="#0f766e" text-anchor="middle">真空紫外 10–200 nm</text>
+                      <rect x="16" y="124" width="200" height="30" rx="6" fill="#0f766e"/>
+                      <text x="116" y="144" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">AES · AAS · UV-Vis · 荧光</text>
+                    </g>
+
+                    <g transform="translate(460,84)">
+                      <rect x="0" y="0" width="222" height="168" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="2.5"/>
+                      <text x="111" y="24" font-size="14.5" font-weight="800" fill="#b91c1c" text-anchor="middle">0.75–50 μm</text>
+                      <text x="111" y="46" font-size="13.5" fill="#5c534a" text-anchor="middle">中红外 4000–400 cm⁻¹</text>
+                      <line x1="16" y1="58" x2="206" y2="58" stroke="#fca5a5" stroke-width="1.5"/>
+                      <text x="111" y="84" font-size="16" font-weight="800" fill="#991b1b" text-anchor="middle">分子振动能级</text>
+                      <text x="111" y="108" font-size="13.5" fill="#991b1b" text-anchor="middle">0.05–1 eV（官能团）</text>
+                      <rect x="26" y="124" width="170" height="30" rx="6" fill="#b91c1c"/>
+                      <text x="111" y="144" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">FTIR · 拉曼光谱</text>
+                    </g>
+
+                    <g transform="translate(694,84)">
+                      <rect x="0" y="0" width="194" height="168" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+                      <text x="97" y="24" font-size="14" font-weight="800" fill="#b45309" text-anchor="middle">50 μm – 100 cm</text>
+                      <text x="97" y="46" font-size="13.5" fill="#5c534a" text-anchor="middle">&lt; 0.05 eV</text>
+                      <line x1="16" y1="58" x2="178" y2="58" stroke="#fcd34d" stroke-width="1.5"/>
+                      <text x="97" y="84" font-size="15.5" font-weight="800" fill="#92400e" text-anchor="middle">分子转动能级</text>
+                      <text x="97" y="108" font-size="13.5" fill="#92400e" text-anchor="middle">电子自旋 ESR 9500 MHz</text>
+                      <rect x="20" y="124" width="154" height="30" rx="6" fill="#b45309"/>
+                      <text x="97" y="144" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">微波谱 · ESR</text>
+                    </g>
+
+                    <g transform="translate(900,84)">
+                      <rect x="0" y="0" width="192" height="168" rx="10" fill="#e8efff" stroke="#1d4ed8" stroke-width="2"/>
+                      <text x="96" y="24" font-size="14" font-weight="800" fill="#1d4ed8" text-anchor="middle">&gt; 100 cm (MHz)</text>
+                      <text x="96" y="46" font-size="13.5" fill="#5c534a" text-anchor="middle">&lt; 4×10⁻⁶ eV</text>
+                      <line x1="16" y1="58" x2="176" y2="58" stroke="#93c5fd" stroke-width="1.5"/>
+                      <text x="96" y="84" font-size="15.5" font-weight="800" fill="#1e40af" text-anchor="middle">外磁场核自旋</text>
+                      <text x="96" y="108" font-size="13.5" fill="#1e40af" text-anchor="middle">30–500 MHz 射频</text>
+                      <rect x="26" y="124" width="140" height="30" rx="6" fill="#1d4ed8"/>
+                      <text x="96" y="144" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">核磁共振 NMR</text>
+                    </g>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="panel reveal" data-step-min="2" data-focus-id="formulas" style="display:grid;grid-template-columns:1.15fr 0.85fr;gap:16px;padding:14px 20px;align-items:center;">
+                <div style="background:var(--teal-soft);border:2px solid var(--teal);border-radius:10px;padding:10px 16px;">
+                  <div class="mono" style="font-size:26px;font-weight:800;color:#134e4a;text-align:center;">
+                    E = hν = hc / λ = hcσ　｜　p = h / λ
+                  </div>
+                  <div style="font-size:14.5px;color:#0f766e;text-align:center;margin-top:4px;">
+                    c = 2.998×10<sup>8</sup> m/s · h = 6.626×10<sup>−34</sup> J·s · 1 eV = 1.602×10<sup>−19</sup> J
+                  </div>
+                </div>
+                <div style="background:#fff7ed;border:2px solid #fdba74;border-radius:10px;padding:10px 15px;font-size:15.5px;color:#9a3412;">
+                  <strong>换算排坑（λ 先变 cm！）：</strong><br>
+                  400 nm → 1/(400×10<sup>−7</sup> cm) = <strong>25 000 cm<sup>−1</sup></strong><br>
+                  1720 cm<sup>−1</sup> → <strong>5814 nm</strong> ｜ Hg 254 nm → <strong>4.88 eV</strong>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- o2: Atomic line spectrum vs Molecular band spectrum -->
+          <section class="scene" data-scene="o2_line_vs_band">
+            <div style="display:flex;flex-direction:column;gap:12px;height:100%;justify-content:center;">
+              <div class="grid-2" style="flex:1;min-height:0;">
+                <!-- 左：原子线光谱 -->
+                <div class="panel reveal on" data-step-min="0" data-focus-id="atom" style="display:flex;flex-direction:column;justify-content:center;padding:12px 16px;">
+                  <div style="font-size:18px;font-weight:800;color:var(--teal);margin-bottom:4px;">气态孤立原子 → 锐利「线状光谱」</div>
+                  <svg viewBox="0 0 510 285" width="510" height="285" style="max-width:100%;">
+                    <defs>
+                      <marker id="at-up" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker>
+                      <marker id="at-dn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker>
+                    </defs>
+                    <!-- 能级横杠 -->
+                    <line x1="34" y1="42" x2="214" y2="42" stroke="#27221f" stroke-width="3.5"/>
+                    <text x="224" y="47" font-size="14" font-weight="800" fill="#27221f">E₂（第二激发态）</text>
+                    <line x1="34" y1="106" x2="214" y2="106" stroke="#27221f" stroke-width="3.5"/>
+                    <text x="224" y="111" font-size="14" font-weight="800" fill="#27221f">E₁（第一激发态）</text>
+                    <line x1="34" y1="196" x2="214" y2="196" stroke="#0f766e" stroke-width="4.5"/>
+                    <text x="224" y="201" font-size="14.5" font-weight="800" fill="#0f766e">E₀（基态）</text>
+                    <!-- 跃迁箭头 -->
+                    <line x1="78" y1="192" x2="78" y2="112" stroke="#0f766e" stroke-width="3" marker-end="url(#at-up)"/>
+                    <text x="64" y="156" font-size="13.5" font-weight="800" fill="#0f766e" text-anchor="end">λ₁</text>
+                    <line x1="128" y1="192" x2="128" y2="48" stroke="#1d4ed8" stroke-width="3" marker-end="url(#at-dn)"/>
+                    <text x="142" y="156" font-size="13.5" font-weight="800" fill="#1d4ed8">λ₂</text>
+                    <line x1="178" y1="46" x2="178" y2="100" stroke="#b45309" stroke-width="2.5" stroke-dasharray="5 3" marker-end="url(#at-dn)"/>
+                    <!-- 下方条形码光谱 -->
+                    <rect x="26" y="218" width="460" height="58" rx="8" fill="#1c1917"/>
+                    <line x1="125" y1="224" x2="125" y2="270" stroke="#38bdf8" stroke-width="3.5"/>
+                    <line x1="255" y1="224" x2="255" y2="270" stroke="#facc15" stroke-width="4"/>
+                    <line x1="368" y1="224" x2="368" y2="270" stroke="#fb923c" stroke-width="3"/>
+                    <text x="476" y="252" font-size="13" font-weight="700" fill="#e7e5e4" text-anchor="end">仅有电子能级 · 谱线尖锐分立</text>
+                  </svg>
+                </div>
+
+                <!-- 右：分子带光谱 -->
+                <div class="panel reveal" data-step-min="1" data-focus-id="molecule" style="display:flex;flex-direction:column;justify-content:center;padding:12px 16px;">
+                  <div style="font-size:18px;font-weight:800;color:var(--crimson);margin-bottom:4px;">多原子分子 → 宽阔「带状光谱」</div>
+                  <svg viewBox="0 0 510 285" width="510" height="285" style="max-width:100%;">
+                    <defs>
+                      <marker id="mol-up" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker>
+                    </defs>
+                    <!-- 激发态电子层 + 密集振转阶梯 -->
+                    <rect x="24" y="18" width="236" height="80" rx="6" fill="#fee2e2" stroke="#fca5a5" stroke-width="1.5"/>
+                    <line x1="34" y1="30" x2="250" y2="30" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="4 3"/>
+                    <line x1="34" y1="42" x2="250" y2="42" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="4 3"/>
+                    <line x1="34" y1="54" x2="250" y2="54" stroke="#b91c1c" stroke-width="2"/>
+                    <line x1="34" y1="70" x2="250" y2="70" stroke="#b91c1c" stroke-width="2"/>
+                    <line x1="34" y1="88" x2="250" y2="88" stroke="#991b1b" stroke-width="3.5"/>
+                    <text x="270" y="42" font-size="14" font-weight="800" fill="#991b1b">电子激发态 E₁</text>
+                    <text x="270" y="62" font-size="13" fill="#b91c1c">+ 振动台阶 (0.05–1 eV)</text>
+                    <text x="270" y="80" font-size="13" fill="#b45309">+ 转动小梯步 (&lt;0.05 eV)</text>
+
+                    <!-- 基态电子层 + 振转阶梯 -->
+                    <rect x="24" y="142" width="236" height="62" rx="6" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.5"/>
+                    <line x1="34" y1="154" x2="250" y2="154" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4 3"/>
+                    <line x1="34" y1="170" x2="250" y2="170" stroke="#b45309" stroke-width="2"/>
+                    <line x1="34" y1="194" x2="250" y2="194" stroke="#7c4d35" stroke-width="3.5"/>
+                    <text x="270" y="170" font-size="14" font-weight="800" fill="#7c4d35">电子基态 E₀</text>
+                    <text x="270" y="190" font-size="13.5" font-weight="700" fill="#27221f">ΔEₑ ≫ ΔEᵥ ≫ ΔEᵣ</text>
+
+                    <!-- 一束密集跃迁箭头 -->
+                    <line x1="65" y1="192" x2="65" y2="92" stroke="#b91c1c" stroke-width="2" marker-end="url(#mol-up)"/>
+                    <line x1="95" y1="192" x2="95" y2="74" stroke="#b91c1c" stroke-width="2" marker-end="url(#mol-up)"/>
+                    <line x1="125" y1="192" x2="125" y2="58" stroke="#b91c1c" stroke-width="2" marker-end="url(#mol-up)"/>
+                    <line x1="155" y1="170" x2="155" y2="46" stroke="#b91c1c" stroke-width="2" marker-end="url(#mol-up)"/>
+                    <line x1="185" y1="170" x2="185" y2="34" stroke="#b91c1c" stroke-width="2" marker-end="url(#mol-up)"/>
+
+                    <!-- 下方重叠带状谱 -->
+                    <rect x="24" y="210" width="462" height="68" rx="8" fill="#fffaf0" stroke="#d6c8a8" stroke-width="1.5"/>
+                    <path d="M 48 252 C 95 252, 125 216, 170 216 C 215 216, 240 249, 285 250 C 325 251, 355 225, 392 225 C 425 225, 445 252, 472 252" fill="rgba(185,28,28,0.16)" stroke="#b91c1c" stroke-width="3"/>
+                    <text x="255" y="271" font-size="13" font-weight="800" fill="#991b1b" text-anchor="middle">密集振-转子峰受分辨率限制重叠 → 连续宽带</text>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="panel reveal" data-step-min="2" data-focus-id="extra" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:11px 16px;font-size:15px;">
+                <div style="background:var(--blue-soft);border:1.5px solid #93c5fd;border-radius:8px;padding:8px 11px;"><strong style="color:#1e40af;">光谱法 vs 非光谱法：</strong>涉及能级跃迁才叫光谱法；折射/旋光/比浊/衍射为<strong>非光谱法</strong>。</div>
+                <div style="background:var(--amber-soft);border:1.5px solid #fcd34d;border-radius:8px;padding:8px 11px;"><strong style="color:#92400e;">连续光谱（黑体辐射）：</strong>钨灯/硅碳棒作光源，在原子谱中则是<strong>连续背景干扰</strong>。</div>
+                <div style="background:var(--teal-soft);border:1.5px solid #5eead4;border-radius:8px;padding:8px 11px;"><strong style="color:#0f766e;">脉冲光源 + 时间分辨：</strong>延长寿命，还能按荧光衰减半衰期分离物质并扣除短命背景。</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- o3: Grating equation, uniform dispersion & Blazed grating -->
+          <section class="scene" data-scene="o3_grating_blaze">
+            <div class="grid-asym">
+              <div class="panel" style="display:flex;flex-direction:column;justify-content:center;gap:12px;padding:16px 20px;">
+                <div class="reveal on" data-step-min="0" data-focus-id="eq" style="background:var(--teal-soft);border:2.5px solid var(--teal);border-radius:12px;padding:14px 16px;">
+                  <div style="font-size:14.5px;font-weight:800;color:var(--teal);">光栅分光方程（多缝干涉 + 单缝衍射）</div>
+                  <div class="mono" style="font-size:32px;font-weight:800;color:#134e4a;margin:4px 0;">d (sin α ± sin β) = nλ</div>
+                  <div style="font-size:15px;color:#134e4a;">
+                    <strong>同侧取 +，异侧取 −</strong>（相对法线）<br>
+                    n = 0 为零级（不分光）；n = ±1, ±2… 才色散！
+                  </div>
+                </div>
+                <div class="reveal" data-step-min="1" data-focus-id="disp" style="background:var(--blue-soft);border:2px solid var(--blue);border-radius:12px;padding:14px 16px;">
+                  <div style="font-size:14.5px;font-weight:800;color:#1e40af;">为什么光栅是「均匀色散」？（原课件 p.43）</div>
+                  <div class="mono" style="font-size:26px;font-weight:800;color:#1e3a8a;margin:4px 0;">
+                    D<sup>−1</sup> = d·cos β / (nf) ≈ d / (nf)
+                  </div>
+                  <div style="font-size:15px;color:#1e40af;">
+                    当 β &lt; 20° 时 cos β ≈ 1 → 倒线色散率<strong>不含 λ</strong>！<br>
+                    对比棱镜：折射率非线性，短波色散大、长波全挤在一起。
+                  </div>
+                </div>
+                <div class="tiny-note" style="font-size:14.5px;">💡 线色散率 dl/dλ = nf/(d cosβ) 越大、倒线色散率 D⁻¹ 越小，相邻两线在焦面上分得越开！</div>
+              </div>
+
+              <!-- 右：闪耀光栅零级搬家动画 -->
+              <div class="panel" style="display:flex;flex-direction:column;justify-content:center;align-items:center;padding:12px 16px;">
+                <div style="font-size:18px;font-weight:800;color:var(--rust);margin-bottom:4px;">闪耀光栅：「零级能量大搬家」原理</div>
+                <svg viewBox="0 0 510 340" width="510" height="340" style="max-width:100%;">
+                  <defs>
+                    <marker id="gr-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b45309"/></marker>
+                  </defs>
+                  <!-- 上半：普通光栅 -->
+                  <g transform="translate(10,6)">
+                    <rect x="0" y="0" width="490" height="148" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+                    <text x="14" y="22" font-size="14.5" font-weight="800" fill="#9a3412">普通平面光栅：大包络死压在零级 n=0（浪费！）</text>
+                    <line x1="30" y1="120" x2="460" y2="120" stroke="#5c534a" stroke-width="2"/>
+                    <!-- 单缝衍射包络（压在中间 n=0） -->
+                    <path d="M 55 120 C 125 120, 175 34, 245 34 C 315 34, 365 120, 435 120" fill="rgba(180,83,9,0.14)" stroke="#b45309" stroke-width="2.5" stroke-dasharray="6 4"/>
+                    <!-- 各级干涉峰 -->
+                    <line x1="245" y1="120" x2="245" y2="38" stroke="#b91c1c" stroke-width="6"/>
+                    <line x1="165" y1="120" x2="165" y2="86" stroke="#0f766e" stroke-width="4"/>
+                    <line x1="325" y1="120" x2="325" y2="86" stroke="#0f766e" stroke-width="4"/>
+                    <line x1="95" y1="120" x2="95" y2="108" stroke="#64748b" stroke-width="3"/>
+                    <line x1="395" y1="120" x2="395" y2="108" stroke="#64748b" stroke-width="3"/>
+                    <text x="245" y="138" font-size="13" font-weight="800" fill="#b91c1c" text-anchor="middle">n=0 (不分光!)</text>
+                    <text x="165" y="138" font-size="13" font-weight="700" fill="#0f766e" text-anchor="middle">n=-1</text>
+                    <text x="325" y="138" font-size="13" font-weight="700" fill="#0f766e" text-anchor="middle">n=+1 (弱)</text>
+                  </g>
+
+                  <!-- 下半：闪耀光栅（step 2 点亮） -->
+                  <g transform="translate(10,168)">
+                    <g class="reveal" data-step-min="2" data-focus-id="blaze">
+                      <rect x="0" y="0" width="490" height="164" rx="10" fill="#e6f6f3" stroke="#0f766e" stroke-width="2.5"/>
+                      <text x="14" y="22" font-size="14.5" font-weight="800" fill="#0f766e">闪耀光栅（锯齿槽倾角 i）：能量大山包搬到 n=+1！</text>
+                      <line x1="30" y1="118" x2="466" y2="118" stroke="#5c534a" stroke-width="2"/>
+                      <!-- 搬家箭头 -->
+                      <line x1="238" y1="45" x2="356" y2="45" stroke="#b45309" stroke-width="3" marker-end="url(#gr-arr)"/>
+                      <text x="294" y="39" font-size="12.5" font-weight="800" fill="#b45309" text-anchor="middle">定向搬家</text>
+                      <!-- 搬家后的衍射包络（压在 n=+1） -->
+                      <path d="M 218 118 C 272 118, 314 54, 368 54 C 422 54, 448 118, 470 118" fill="rgba(15,118,110,0.18)" stroke="#0f766e" stroke-width="2.5" stroke-dasharray="6 4"/>
+                      <line x1="238" y1="118" x2="238" y2="96" stroke="#94a3b8" stroke-width="4"/>
+                      <line x1="368" y1="118" x2="368" y2="57" stroke="#0f766e" stroke-width="7"/>
+                      <line x1="428" y1="118" x2="428" y2="92" stroke="#1d4ed8" stroke-width="3.5"/>
+                      <text x="238" y="135" font-size="12.5" fill="#64748b" text-anchor="middle">n=0 (压暗)</text>
+                      <text x="368" y="135" font-size="13.5" font-weight="800" fill="#0f766e" text-anchor="middle">n=+1 (~80% 能量!)</text>
+                      <!-- 底部锯齿小示意 -->
+                      <path d="M 45 154 L 75 142 L 75 154 L 105 142 L 105 154 L 135 142 L 135 154 L 165 142 L 165 154" fill="none" stroke="#7c4d35" stroke-width="2.5"/>
+                      <text x="176" y="153" font-size="12.5" font-weight="700" fill="#7c4d35">三角形锯齿槽面（闪耀角 i）</text>
+                    </g>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </section>
+
+          <!-- o4: Rayleigh criterion, Resolution & Slit width tradeoff -->
+          <section class="scene" data-scene="o4_resolution_slit">
+            <div style="display:flex;flex-direction:column;gap:12px;height:100%;justify-content:center;">
+              <div class="grid-2" style="flex:1;min-height:0;">
+                <!-- 左：瑞利准则曲线 -->
+                <div class="panel reveal on" data-step-min="0" data-focus-id="rayleigh" style="display:flex;flex-direction:column;justify-content:center;padding:12px 16px;">
+                  <div style="font-size:18px;font-weight:800;color:var(--blue);margin-bottom:4px;">瑞利准则：峰顶落进邻峰谷底 = 刚好可分辨</div>
+                  <svg viewBox="0 0 510 230" width="510" height="230" style="max-width:100%;">
+                    <!-- 左图：可分辨 -->
+                    <g transform="translate(8,8)">
+                      <rect x="0" y="0" width="242" height="214" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+                      <line x1="18" y1="168" x2="224" y2="168" stroke="#5c534a" stroke-width="2"/>
+                      <!-- 两个单峰虚线 -->
+                      <path d="M 28 168 C 58 168, 72 62, 92 62 C 112 62, 126 168, 156 168" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="5 4"/>
+                      <path d="M 88 168 C 118 168, 132 62, 152 62 C 172 62, 186 168, 216 168" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="5 4"/>
+                      <!-- 合成马鞍双峰 -->
+                      <path d="M 28 168 C 56 168, 72 52, 92 52 C 108 52, 114 88, 122 88 C 130 88, 136 52, 152 52 C 172 52, 188 168, 216 168" fill="none" stroke="#15803d" stroke-width="4"/>
+                      <line x1="92" y1="42" x2="152" y2="42" stroke="#15803d" stroke-width="2"/>
+                      <text x="122" y="34" font-size="13.5" font-weight="800" fill="#166534" text-anchor="middle">Δλ 可分辨马鞍</text>
+                      <text x="121" y="196" font-size="14" font-weight="800" fill="#166534" text-anchor="middle">R实 ≥ λ/Δλ · 清晰双峰</text>
+                    </g>
+                    <!-- 右图：不可分辨 -->
+                    <g transform="translate(262,8)">
+                      <rect x="0" y="0" width="240" height="214" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+                      <line x1="18" y1="168" x2="222" y2="168" stroke="#5c534a" stroke-width="2"/>
+                      <path d="M 48 168 C 76 168, 90 66, 108 66 C 126 66, 140 168, 168 168" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="5 4"/>
+                      <path d="M 72 168 C 100 168, 114 66, 132 66 C 150 66, 164 168, 192 168" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="5 4"/>
+                      <!-- 合成糊成一坨 -->
+                      <path d="M 44 168 C 72 168, 90 36, 120 36 C 150 36, 168 168, 196 168" fill="none" stroke="#b91c1c" stroke-width="4"/>
+                      <text x="120" y="26" font-size="13.5" font-weight="800" fill="#991b1b" text-anchor="middle">糊成一个宽胖单峰</text>
+                      <text x="120" y="196" font-size="14" font-weight="800" fill="#991b1b" text-anchor="middle">R实 &lt; λ/Δλ · 分不开</text>
+                    </g>
+                  </svg>
+                </div>
+
+                <!-- 右：必考算例卡片 -->
+                <div class="panel reveal" data-step-min="1" data-focus-id="calc" style="display:flex;flex-direction:column;justify-content:center;gap:10px;padding:14px 18px;">
+                  <div style="background:var(--teal-soft);border:2px solid var(--teal);border-radius:10px;padding:8px 14px;text-align:center;">
+                    <span class="mono" style="font-size:27px;font-weight:800;color:#134e4a;">R = λ / Δλ = nN = nlb</span>
+                  </div>
+                  <div class="eq-line" style="font-size:16.5px;margin:0;"><span class="eq-tag" style="background:var(--blue);">例1 · p.45</span><span>l = 50.0 mm，b = 1200 条/mm，n = 1：<br><strong>R = 6×10<sup>4</sup></strong>；600 nm 处 <strong>Δλ = 600 / 60000 = 0.01 nm</strong></span></div>
+                  <div class="eq-line" style="font-size:16.5px;margin:0;background:var(--amber-soft);border-color:#fcd34d;"><span class="eq-tag" style="background:var(--amber);">铁三线考官</span><span>Fe <strong>310.0671 / 310.0369 / 309.9971 nm</strong><br>最窄间距 Δλ = 0.0302 nm → 需 <strong>R &gt; 10 000</strong>！</span></div>
+                </div>
+              </div>
+
+              <!-- 底部：狭缝带宽 W=DS 博弈 -->
+              <div class="panel reveal" data-step-min="2" data-focus-id="slit" style="padding:12px 18px;display:grid;grid-template-columns:0.8fr 1.2fr;gap:16px;align-items:center;">
+                <div style="background:#f8f1e0;border:2px solid var(--rust);border-radius:10px;padding:10px 14px;text-align:center;">
+                  <div class="mono" style="font-size:24px;font-weight:800;color:var(--rust);">W = D · S × 10<sup>−3</sup></div>
+                  <div style="font-size:13.5px;color:var(--ink-soft);">W(Å) · D(Å/mm 倒线色散) · S(μm 缝宽)</div>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:14.5px;">
+                  <div style="background:var(--blue-soft);border:1.5px solid #93c5fd;border-radius:8px;padding:7px 10px;"><strong>定性 → 窄缝</strong><br>分辨率高、减少邻线干扰</div>
+                  <div style="background:var(--green-soft);border:1.5px solid #86efac;border-radius:8px;padding:7px 10px;"><strong>定量 → 宽缝</strong><br>进光强、信噪比灵敏度高</div>
+                  <div style="background:var(--amber-soft);border:1.5px solid #fcd34d;border-radius:8px;padding:7px 10px;"><strong>AAS → 可偏宽</strong><br>谱线少；但背景大时收窄</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- o5: 5-unit optical layouts & detector selection -->
+          <section class="scene" data-scene="o5_instruments_optics">
+            <div style="display:flex;flex-direction:column;gap:11px;height:100%;justify-content:center;">
+              <div class="panel" style="padding:10px 16px;">
+                <svg viewBox="0 0 1120 272" width="1120" height="272" style="max-width:100%;display:block;margin:0 auto;">
+                  <defs>
+                    <marker id="op-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5c534a"/></marker>
+                    <marker id="op-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker>
+                  </defs>
+
+                  <!-- Row 1: UV-Vis (单色器在样品前) -->
+                  <g class="reveal on" data-step-min="0" data-focus-id="uv_aas">
+                    <text x="10" y="34" font-size="16" font-weight="800" fill="#1d4ed8">① UV-Vis（单色器前置）</text>
+                    <rect x="210" y="10" width="132" height="38" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+                    <text x="276" y="34" font-size="14" font-weight="800" fill="#92400e" text-anchor="middle">氘灯 / 卤钨灯</text>
+                    <line x1="342" y1="29" x2="378" y2="29" stroke="#5c534a" stroke-width="2.5" marker-end="url(#op-arr)"/>
+
+                    <rect x="382" y="10" width="136" height="38" rx="8" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2"/>
+                    <text x="450" y="34" font-size="14.5" font-weight="800" fill="#fff" text-anchor="middle">单色器（先分光）</text>
+                    <line x1="518" y1="29" x2="554" y2="29" stroke="#5c534a" stroke-width="2.5" marker-end="url(#op-arr)"/>
+
+                    <rect x="558" y="10" width="126" height="38" rx="8" fill="#e6f6f3" stroke="#0f766e" stroke-width="2"/>
+                    <text x="621" y="34" font-size="14" font-weight="800" fill="#134e4a" text-anchor="middle">样品池（石英）</text>
+                    <line x1="684" y1="29" x2="720" y2="29" stroke="#5c534a" stroke-width="2.5" marker-end="url(#op-arr)"/>
+
+                    <rect x="724" y="10" width="108" height="38" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+                    <text x="778" y="34" font-size="14" font-weight="800" fill="#334155" text-anchor="middle">PMT / 检测</text>
+                    <text x="846" y="34" font-size="14" font-weight="700" fill="#1d4ed8">防强复合紫外光分解样品！</text>
+
+                    <!-- Row 2: AAS & IR (单色器在样品后) -->
+                    <text x="10" y="96" font-size="16" font-weight="800" fill="#b91c1c">② AAS / 色散 IR（后置）</text>
+                    <rect x="210" y="72" width="132" height="38" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+                    <text x="276" y="96" font-size="14" font-weight="800" fill="#92400e" text-anchor="middle">HCL / 硅碳棒</text>
+                    <line x1="342" y1="91" x2="378" y2="91" stroke="#5c534a" stroke-width="2.5" marker-end="url(#op-arr)"/>
+
+                    <rect x="382" y="72" width="136" height="38" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+                    <text x="450" y="96" font-size="14" font-weight="800" fill="#991b1b" text-anchor="middle">原子化器 / 样品</text>
+                    <line x1="518" y1="91" x2="554" y2="91" stroke="#5c534a" stroke-width="2.5" marker-end="url(#op-arr)"/>
+
+                    <rect x="558" y="72" width="126" height="38" rx="8" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2"/>
+                    <text x="621" y="96" font-size="14.5" font-weight="800" fill="#fff" text-anchor="middle">单色器（后挡光）</text>
+                    <line x1="684" y1="91" x2="720" y2="91" stroke="#5c534a" stroke-width="2.5" marker-end="url(#op-arr)"/>
+
+                    <rect x="724" y="72" width="108" height="38" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+                    <text x="778" y="96" font-size="14" font-weight="800" fill="#334155" text-anchor="middle">PMT / 热电</text>
+                    <text x="846" y="96" font-size="14" font-weight="700" fill="#b91c1c">挡掉火焰直流与环境热发射！</text>
+                  </g>
+
+                  <!-- Row 3: Fluorescence 90° & AES -->
+                  <g class="reveal" data-step-min="1" data-focus-id="fl_aes">
+                    <line x1="10" y1="126" x2="1105" y2="126" stroke="#d6c8a8" stroke-width="1.5" stroke-dasharray="6 4"/>
+                    <text x="10" y="162" font-size="16" font-weight="800" fill="#0f766e">③ 分子荧光 / AFS</text>
+                    <text x="10" y="184" font-size="14" font-weight="700" fill="#0f766e">（90° 直角 + 双单色器）</text>
+
+                    <rect x="210" y="142" width="100" height="36" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+                    <text x="260" y="165" font-size="14" font-weight="800" fill="#92400e" text-anchor="middle">氙灯 / HCL</text>
+                    <line x1="310" y1="160" x2="342" y2="160" stroke="#5c534a" stroke-width="2.5" marker-end="url(#op-arr)"/>
+
+                    <rect x="346" y="142" width="112" height="36" rx="8" fill="#0f766e" stroke="#115e59" stroke-width="2"/>
+                    <text x="402" y="165" font-size="13.5" font-weight="800" fill="#fff" text-anchor="middle">激发单色器</text>
+                    <line x1="458" y1="160" x2="492" y2="160" stroke="#5c534a" stroke-width="2.5" marker-end="url(#op-arr)"/>
+
+                    <rect x="496" y="142" width="96" height="36" rx="8" fill="#e6f6f3" stroke="#0f766e" stroke-width="2.5"/>
+                    <text x="544" y="165" font-size="14" font-weight="800" fill="#134e4a" text-anchor="middle">四透样品池</text>
+                    <!-- 透射激发光废止 -->
+                    <line x1="592" y1="160" x2="646" y2="160" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>
+                    <text x="652" y="164" font-size="12.5" fill="#64748b">强激发光弃去</text>
+
+                    <!-- 90度向下拐弯 -->
+                    <line x1="544" y1="178" x2="544" y2="216" stroke="#0f766e" stroke-width="3" marker-end="url(#op-fl)"/>
+                    <text x="528" y="203" font-size="14" font-weight="800" fill="#0f766e" text-anchor="end">90°</text>
+
+                    <rect x="488" y="220" width="112" height="36" rx="8" fill="#0f766e" stroke="#115e59" stroke-width="2"/>
+                    <text x="544" y="243" font-size="13.5" font-weight="800" fill="#fff" text-anchor="middle">发射单色器</text>
+                    <line x1="600" y1="238" x2="636" y2="238" stroke="#0f766e" stroke-width="2.5" marker-end="url(#op-fl)"/>
+                    <rect x="640" y="220" width="94" height="36" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+                    <text x="687" y="243" font-size="14" font-weight="800" fill="#334155" text-anchor="middle">PMT 检测</text>
+
+                    <!-- 右下角：AES & CL -->
+                    <rect x="765" y="142" width="335" height="114" rx="10" fill="#fffaf0" stroke="#7c4d35" stroke-width="2"/>
+                    <text x="782" y="168" font-size="15.5" font-weight="800" fill="#7c4d35">④ 发射系特殊布局</text>
+                    <text x="782" y="196" font-size="14" fill="#27221f">• AES：激发源(ICP/电弧) 兼光源与样品</text>
+                    <text x="782" y="220" font-size="14" fill="#27221f">• CL（化学发光）：完全无外加光源！</text>
+                    <text x="782" y="244" font-size="13.5" font-weight="700" fill="#0f766e">• FTIR：Michelson 干涉仪取代狭缝光栅</text>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- 底部检测器速查条 -->
+              <div class="panel reveal" data-step-min="2" data-focus-id="detectors" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:10px 16px;font-size:14.5px;">
+                <div style="background:var(--amber-soft);border:1.5px solid #fcd34d;border-radius:8px;padding:8px 12px;"><strong style="color:#92400e;">单道光子：PMT（光电倍增管）</strong><br>~1000 V 放大 10<sup>5</sup>–10<sup>8</sup> 倍；极灵敏但需逐点扫描。</div>
+                <div style="background:var(--teal-soft);border:1.5px solid #5eead4;border-radius:8px;padding:8px 12px;"><strong style="color:#0f766e;">多道光子：CCD / PDA / CID</strong><br>二维/一维阵列一次拍全谱、具空间分辨，CCD 成主流。</div>
+                <div style="background:var(--crimson-soft);border:1.5px solid #fca5a5;border-radius:8px;padding:8px 12px;"><strong style="color:#991b1b;">热检测器（真空热电偶 / TGS）</strong><br>专攻<strong>红外低能区</strong>（红外光子能量不足以引发光电效应）。</div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="subtitle-bar" id="subtitle-bar">
+          <div class="subtitle-box" id="subtitle-text">点击下方「播放」开始动态精讲</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapters chrome-only" id="chapters" aria-label="分镜章节导航"></div>
+
+    <div class="controls chrome-only">
+      <div class="scrubber-row">
+        <label for="scrubber" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);">播放进度</label>
+        <span class="time-label" id="time-now">00:00</span>
+        <input type="range" class="scrubber" id="scrubber" min="0" max="100" step="0.1" value="0" aria-valuetext="00:00 / 00:00">
+        <span class="time-label" id="time-total">00:00</span>
+      </div>
+      <div class="ctrl-btns">
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" id="btn-play">▶ 播放</button>
+          <button type="button" class="btn" id="btn-prev">⏮ 上一节</button>
+          <button type="button" class="btn" id="btn-next">⏭ 下一节</button>
+          <button type="button" class="btn" id="btn-restart">↺ 重播</button>
+        </div>
+        <div class="btn-group">
+          <label for="speed-sel" style="font-size:0.84rem;color:var(--ink-soft);font-weight:700;">倍速</label>
+          <select id="speed-sel" class="btn"><option value="0.75">0.75×</option><option value="1" selected>1.0×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>
+          <button type="button" class="btn" id="btn-sub">字幕：开</button>
+          <button type="button" class="btn" id="btn-mute">🔊 声音：开</button>
+          <a class="btn btn-rust" href="exams.html#ch2">去刷 Ch2 原卷 →</a>
+        </div>
+      </div>
+    </div>
+
+        <nav class="episode-nav chrome-only" aria-label="微课剧集导航" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 6px;">
+      <span></span>
+      <a class="btn" href="index.html#micro-lessons">☰ 全部微课目录</a>
+      <a class="btn" href="lesson-spectral-term.html">下一集：Ch3A 光谱项与直觉 →</a>
+    </nav>
+    <div class="source-note chrome-only" id="source-note"></div>
+  </div>
+
+  <audio id="lesson-audio" preload="auto"></audio>
+  <script src="assets/lessons/ch02-optics/timeline-data.js"></script>
+  <script src="assets/lessons/player.js"></script>
+</body>
+</html>

@@ -30,6 +30,10 @@
     <div class="tldr">
       <strong>一句话主线：</strong>零电流条件下测电池电动势，分为<span class="kp">直接电位法（测游离离子活度，微量 10<sup>−5</sup>~10<sup>−8</sup> mol/L）</span>和<span class="kp">电位滴定法（容量分析，常量）</span>。必考四大点：<span class="kp">pH 玻璃电极与氟电极构造/机理</span>、<span class="kp">选择性系数 K<sub>ij</sub> 与误差计算</span>、<span class="kp">标准加入法</span>、<span class="kp">电位滴定三种终点法</span>。
     </div>
+    <div class="tldr no-print" style="background:#eff6ff;border-left-color:#1d4ed8;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+      <div><strong>Ch9–Ch10 合集动态微课（SVG 矢量 + edge-tts）：</strong>动画拆解玻璃膜水化层、LaF₃ 导电机理、标准加入法与 ±3.9·n·ΔE(mV)% 误差源！</div>
+      <a class="btn btn-teal" href="lesson-ch09-10-echem.html">🎬 打开 Ch9–10 电化学精讲</a>
+    </div>
 
     <h2>10.1 离子选择性电极 (ISE) 分类与膜电位 <span class="tag-must">必考</span></h2>
     <p><span class="kp">ISE 与金属电极的本质区别：</span><span class="exp">金属电极靠<strong>电子交换</strong>（自身参与氧化还原）；ISE（膜电极）靠<strong>离子交换或选择性渗透产生膜电位</strong>，无电子转移反应，选择性极高。</span></p>
@@ -39,7 +43,7 @@
     </ul>
     <div class="formula-box">
       <div class="f-eq">E<sub>电池</sub> = K′ ± (RT / nF) ln a<sub>i</sub>　　<u>25℃：</u> E = K′ ± (0.0592 / n) lg a<sub>i</sub></div>
-      <div class="f-note">指示电极作正极接右侧时：<strong>阳离子取“+”号、阴离子取“−”号</strong>（若参比电极作正极，则全部反号！算题前先看正负极接线！）。理想能斯特响应斜率 S = <strong>59.2 / n mV/pX</strong>（25℃）。<br>电池液接电位与<strong>盐桥作用详见 <a href="ch09.html">Ch9 §9.1</a></strong>（饱和 KCl 盐桥将 φ<sub>液接</sub> 压至 ~1–2 mV，测 Cl<sup>−</sup>/Ag<sup>+</sup> 换双液接 NaNO<sub>3</sub> 盐桥）。</div>
+      <div class="f-note">指示电极作正极接右侧时：<strong>阳离子取“+”号、阴离子取“−”号</strong>（若参比电极作正极，则全部反号！算题前先看正负极接线！）。理想能斯特响应斜率 S = <strong>59.2 / n mV/pX</strong>（25℃）。</div>
     </div>
 
     <h2>10.2 pH 玻璃电极与氟离子选择性电极 (LaF<sub>3</sub>) <span class="tag-must">必考</span></h2>
@@ -51,7 +55,7 @@
         <tr><td><span class="kp">核心敏感膜</span></td><td>Na<sub>2</sub>O–CaO–SiO<sub>2</sub> 球形薄玻璃膜（~0.1 mm）</td><td>掺杂 EuF<sub>2</sub>（提高电导）的 <strong>LaF<sub>3</sub> 单晶膜</strong></td></tr>
         <tr><td><span class="kp">内部构成</span></td><td>内参比液 0.1 mol/L HCl + Ag/AgCl 内参比电极</td><td>内参比液（NaF + NaCl）+ Ag/AgCl 内参比电极</td></tr>
         <tr><td><span class="kp">响应机理</span></td><td>浸泡 24 h 形成<strong>水化硅胶层</strong>(10<sup>−4</sup>~10<sup>−5</sup> mm) → H<sup>+</sup> 与膜中 Na<sup>+</sup> <strong>离子交换</strong>形成双电层：<strong>φ<sub>膜</sub> = K′ − 0.0592 pH</strong></td><td>F<sup>−</sup> 嵌入晶格空穴迁移选择性交换响应：<strong>φ<sub>膜</sub> = K′ − 0.0592 lg a<sub>F<sup>−</sup></sub></strong>（25℃）</td></tr>
-        <tr><td><span class="kp">误差 / 干扰与限制</span></td><td>① <strong>不对称电位</strong>（标液定位消除）；② <strong>碱差/钠差</strong>（pH &gt; 10 响应 Na<sup>+</sup> 使测值<strong>偏低</strong>，换锂玻璃电极）；③ <strong>酸差</strong>（pH &lt; 1 水活度下降使测值<strong>偏高</strong>）</td><td><strong>OH<sup>−</sup> 干扰</strong>（与 F<sup>−</sup> 半径/电荷相近，须控制 pH 5～6）；低 pH 下生成 HF 降低游离 F<sup>−</sup>，须加 <strong>TISAB</strong>（含柠檬酸钠掩蔽 Fe<sup>3+</sup>/Al<sup>3+</sup>、缓冲 pH、控离子强度）</td></tr>
+        <tr><td><span class="kp">误差 / 干扰与限制</span></td><td>① <strong>不对称电位</strong>（标液定位消除）；② <strong>碱差/钠差</strong>（pH &gt; 9~10 响应 Na<sup>+</sup> 使测值<strong>偏低</strong>，换锂玻璃电极）；③ <strong>酸差</strong>（pH &lt; 1 水活度下降使测值<strong>偏高</strong>）；④ <strong>严禁在酸性氟化物溶液中使用</strong>（HF 腐蚀 SiO<sub>2</sub> 玻璃膜！）</td><td><strong>适宜 pH = 5～7.0：</strong>① 酸度过高（pH &lt; 5）生成 <strong>HF / HF<sub>2</sub><sup>−</sup></strong> 降低游离 F<sup>−</sup>（偏低）；② 碱度过高（pH &gt; 7）发生 <strong>LaF<sub>3</sub> + 3OH<sup>−</sup> ⇌ La(OH)<sub>3</sub> + 3F<sup>−</sup></strong> 释放 F<sup>−</sup>（偏高）；③ Be<sup>2+</sup>/Al<sup>3+</sup>/Fe<sup>3+</sup>/Th<sup>4+</sup>/Zr<sup>4+</sup> 络合干扰，须加 <strong>TISAB</strong>（含柠檬酸钠/EDTA 掩蔽、缓冲 pH、控离子强度）</td></tr>
       </tbody>
     </table>
     <div class="formula-box">
@@ -59,10 +63,12 @@
       <div class="f-note">必须用已知 pH<sub>s</sub> 标准缓冲溶液定位（消除不对称电位与液接电位），且测液与标液温度尽量一致。</div>
     </div>
 
-    <h2>10.3 选择性系数 K<sub>ij</sub> 与误差计算 <span class="tag-must">必考计算</span></h2>
+    <h2>10.3 选择性系数 K<sub>ij</sub> 与电位法两大必考误差公式 <span class="tag-must">必考计算</span></h2>
     <div class="formula-box">
-      <div class="f-eq">Nicolsky-Eisenman 方程：φ<sub>ISE</sub> = K ± (RT / n<sub>i</sub>F) ln [ a<sub>i</sub> + K<sub>ij</sub> · a<sub>j</sub><sup>(n<sub>i</sub>/n<sub>j</sub>)</sup> ]</div>
-      <div class="f-note"><strong>K<sub>ij</sub> 越小，电极对主离子 i 的选择性越好！</strong>（并非严格常数，随活度范围变化）。测定法：分别溶液法、混合溶液法（等电位点求值）。<br><strong>干扰相对误差估算（同价 n<sub>i</sub>=n<sub>j</sub> 时）：</strong><code>E<sub>r</sub> ≈ K<sub>ij</sub> · (a<sub>j</sub> / a<sub>i</sub>) × 100%</code>。例：要求干扰误差 &lt;1% 且 K<sub>ij</sub>=10<sup>−3</sup>，则允许 a<sub>j</sub>/a<sub>i</sub> ≤ 10。</div>
+      <div class="f-eq">Nicolsky-Eisenman：φ<sub>ISE</sub> = K ± (RT / n<sub>i</sub>F) ln [ a<sub>i</sub> + K<sub>ij</sub> · a<sub>j</sub><sup>(n<sub>i</sub>/n<sub>j</sub>)</sup> ]</div>
+      <div class="f-eq" style="margin-top:6px;">① 选择性误差（异价通式）：ΔC/C × 100% = [ K<sub>ij</sub> · a<sub>j</sub><sup>(n<sub>i</sub>/n<sub>j</sub>)</sup> / a<sub>i</sub> ] × 100%</div>
+      <div class="f-eq" style="margin-top:6px;">② 电动势测量误差（25℃, p.42）：ΔC/C × 100% = ± (nF / RT) ΔE × 100% ≈ ± 3.9 · n · ΔE(mV) %</div>
+      <div class="f-note"><strong>K<sub>ij</sub> 越小，选择性越好！</strong>（测定法：分别溶液法、混合溶液法）。<br><strong>电动势误差的致命含义：</strong>25℃ 下仅 <strong>1 mV</strong> 电位读数误差，对一价离子（n=1）即造成 <strong>±3.9%（~4%）</strong> 浓度相对误差，对二价离子（n=2）高达 <strong>±7.8%（~8%）</strong>！因此直接电位法只适微量分析，电位计精度须达 0.1 mV。<br><strong>p.42 速算例：</strong>氟电极 K<sub>F<sup>−</sup>,OH<sup>−</sup></sub>=0.10，c<sub>F<sup>−</sup></sub>=10<sup>−2</sup> mol/L，允许误差 ≤5% → 0.10 × c<sub>OH<sup>−</sup></sub> / 10<sup>−2</sup> ≤ 0.05 → 允许 <strong>c<sub>OH<sup>−</sup></sub> ≤ 5×10<sup>−3</sup> mol/L</strong>。</div>
     </div>
 
     <h2>10.4 四大定量方法与标准加入法计算模板 <span class="tag-must">必考计算</span></h2>
@@ -71,26 +77,37 @@
       <li><span class="kp">一次标准加入法（适用复杂基体）：</span><span class="exp">先测原液 V<sub>x</sub> 的 E<sub>1</sub>，再加入小体积 V<sub>s</sub>（浓度 c<sub>s</sub>）标液后测 E<sub>2</sub>（ΔE = E<sub>2</sub> − E<sub>1</sub>，注意极性正负号！）。</span></li>
     </ul>
     <div class="formula-box">
-      <div class="f-eq">忽略稀释时：c<sub>x</sub> = Δc / (10<sup>|ΔE|/S</sup> − 1)　（其中 Δc = c<sub>s</sub> · V<sub>s</sub> / V<sub>x</sub>）　｜　严格考虑稀释：c′ = (V<sub>x</sub>c<sub>x</sub> + V<sub>s</sub>c<sub>s</sub>) / (V<sub>x</sub> + V<sub>s</sub>)，|ΔE| = |E<sub>2</sub>−E<sub>1</sub>| = S lg(c′/c<sub>x</sub>)</div>
-      <div class="f-note">使用 <strong>|ΔE|</strong> 前须先确认加标后浓度增大时电位按正确极性方向变化（若参比作正极测阳离子则 E<sub>2</sub> &lt; E<sub>1</sub>，取 E<sub>1</sub> − E<sub>2</sub> = |ΔE|）。<strong>Gran 作图法：</strong>多次标准加入法的线性图解处理，提高准确度与精度。</div>
+      <div class="f-eq">忽略稀释时：c<sub>x</sub> = Δc / (10<sup>ΔE/S</sup> − 1)　　｜　　严格考虑稀释：c′ = (V<sub>x</sub>c<sub>x</sub> + V<sub>s</sub>c<sub>s</sub>) / (V<sub>x</sub> + V<sub>s</sub>)，|E<sub>2</sub>−E<sub>1</sub>| = S lg(c′/c<sub>x</sub>)</div>
+      <div class="f-note"><strong>Gran 作图法：</strong>多次标准加入法的线性图解处理，提高准确度与精度。</div>
     </div>
     <blockquote>易错提醒（源自学习指导习题 9 真实踩坑！）：遇到“<strong>以参比电极为正极</strong>”组成电池测阳离子时，E = φ<sub>参比</sub> − φ<sub>ISE</sub> = K′ <strong>− S·lg a<sub>M<sup>n+</sup></sub></strong>！加入标准阳离子浓度变大时 E 反而<strong>减小</strong>！若代公式算出负浓度，立刻回头核查正负极号！</blockquote>
 
-    <h2>10.5 电位滴定法及四种终点确定方法 <span class="tag-freq">高频</span></h2>
+    <h2>10.5 电位滴定法及三种终点确定方法 <span class="tag-freq">高频</span></h2>
     <p><span class="exp">电位滴定不受溶液浑浊、有色影响，适于酸碱（pH 玻璃电极）、氧化还原（Pt 惰性电极）、沉淀（Ag/ISE）、配位（pM 电极，如 Cu-ISE 指示 EDTA 滴定 Ca<sup>2+</sup>）四大滴定。</span></p>
     <table>
       <thead>
         <tr><th>终点确定法</th><th>作图坐标</th><th>终点判据与优缺点</th></tr>
       </thead>
       <tbody>
-        <tr><td><span class="kp">1. E–V 曲线法</span></td><td>E 对 V</td><td>S 形曲线的<strong>拐点</strong>；直观但拐点难精确读取</td></tr>
-        <tr><td><span class="kp">2. 一阶微商法</span></td><td>ΔE/ΔV 对 V̄</td><td>尖峰<strong>最高点</strong>；灵敏度优于 E–V 法</td></tr>
-        <tr><td><span class="kp">3. 二阶微商法</span></td><td>Δ<sup>2</sup>E/ΔV<sup>2</sup> 对 V</td><td><strong>Δ<sup>2</sup>E/ΔV<sup>2</sup> = 0（穿越零线处）</strong>；<strong>最准确</strong>，可线性内插精算终点体积</td></tr>
-        <tr><td><span class="kp">4. Gran 作图法</span></td><td>(V<sub>0</sub>+V)·10<sup>±E/S</sup> 对 V</td><td>线性外推至纵轴 <strong>0 点</strong>交于终点体积；适于弱酸碱等<strong>突跃不明显</strong>的体系（注：本课指导书亦将其归入多次标准加入定量法）</td></tr>
+        <tr><td><span class="kp">E–V 曲线法</span></td><td>E 对 V</td><td>S 形曲线的<strong>拐点</strong>；直观但拐点难精确读取</td></tr>
+        <tr><td><span class="kp">一阶微商法</span></td><td>ΔE/ΔV 对 V̄</td><td>尖峰<strong>最高点</strong>；灵敏度优于 E–V 法</td></tr>
+        <tr><td><span class="kp">二阶微商法</span></td><td>Δ<sup>2</sup>E/ΔV<sup>2</sup> 对 V</td><td><strong>Δ<sup>2</sup>E/ΔV<sup>2</sup> = 0（穿越零线处）</strong>；<strong>最准确</strong>，可线性内插精算终点体积</td></tr>
       </tbody>
     </table>
 
-    <h2>10.6 学习指导精选 Checkpoint</h2>
+    <p><span class="kp">原课件 p.46 电位滴定选电极速查（必考搭配）：</span><span class="exp">① 盐酸滴定吡啶（酸碱）→ <strong>pH 玻璃电极</strong>；② Ce<sup>4+</sup> 滴定 Fe<sup>2+</sup>（氧化还原）→ <strong>铂（Pt）电极</strong>；③ <strong>EDTA 滴定 Fe<sup>3+</sup>（配位）→ 铂电极 + 少量 Fe<sup>2+</sup> 溶液</strong>（利用 Fe<sup>3+</sup>/Fe<sup>2+</sup> 氧化还原电对灵敏响应终点 Fe<sup>3+</sup> 突跃！）；④ AgNO<sub>3</sub> 滴定 Cl<sup>−</sup>/Br<sup>−</sup>/I<sup>−</sup> 混合液（沉淀）→ <strong>晶体膜碘电极</strong>（或 Ag 电极 + 双液接 KNO<sub>3</sub> 盐桥 SCE）。</span></p>
+
+    <h2>10.6 学习指导精选与原课件 Checkpoint</h2>
+    <details class="checkpoint"><summary>原课件膜电位分步算例（p.20）· 氟电极与 SCE 组成电池求电动势 E</summary>
+      <div class="cp-answer">
+        <strong>题干：</strong>F<sup>−</sup> 电极内参比电极 Ag/AgCl（φ<sup>θ</sup>=0.222 V），内参比液含 0.1 mol/L NaCl + 1×10<sup>−3</sup> mol/L NaF；浸入 1×10<sup>−1</sup> mol/L NaF 外测液，与 SCE（φ<sub>SCE</sub>=0.245 V）组成电池 <code>ISE | 0.1 M NaF ‖ SCE</code>，求电动势。<br>
+        <strong>分步求解：</strong><br>
+        ① 内参比电极电位：φ<sub>内参</sub> = φ<sup>θ</sup>(AgCl/Ag) − 0.0592 lg[Cl<sup>−</sup>]<sub>内</sub> = 0.222 − 0.0592 lg(0.1) = <strong>+0.2812 V</strong>；<br>
+        ② 阴离子膜电位：φ<sub>膜</sub> = −0.0592 lg(a<sub>外</sub> / a<sub>内</sub>) = −0.0592 lg(10<sup>−1</sup> / 10<sup>−3</sup>) = −0.0592 × 2 = <strong>−0.1184 V</strong>；<br>
+        ③ 氟电极总电位：φ<sub>ISE</sub> = φ<sub>内参</sub> + φ<sub>膜</sub> = 0.2812 − 0.1184 = <strong>+0.1628 V</strong>；<br>
+        ④ 电池电动势：E<sub>电池</sub> = φ<sub>SCE</sub> − φ<sub>ISE</sub> = 0.245 − 0.1628 = <strong>+0.0822 V</strong>（若以 ISE 为正极则反号为 −0.0822 V）。
+      </div>
+    </details>
     <details class="checkpoint"><summary>Checkpoint 1 · 氟电极标准加入法真题（学习指导习题 8，含稀释效应）</summary>
       <div class="cp-answer">
         取水样 25.00 mL 加 TISAB 定容至 50 mL，测得 E<sub>1</sub>=137 mV；再加 1.00 mL 1.00×10<sup>−3</sup> mol/L F<sup>−</sup> 标液后 E<sub>2</sub>=117 mV（斜率 S=58.0 mV/pF）。<br>
@@ -106,11 +123,13 @@
         代入 (25c<sub>x</sub> + 0.0545)/26 = 89.8 c<sub>x</sub> → c<sub>x</sub> = <strong>2.36×10<sup>−5</sup> mol/L</strong>。
       </div>
     </details>
-    <details class="checkpoint"><summary>Checkpoint 3 · K<sup>+</sup> 电极在 0.01 mol/L (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub> 中的电位（学习指导习题 10）</summary>
+    <details class="checkpoint"><summary>Checkpoint 3 · K<sup>+</sup> 电极在 0.01 mol/L (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub> 中的电位（p.30 原题 · 已勘误修正为 0.258 V！）</summary>
       <div class="cp-answer">
-        已知 K<sub>K<sup>+</sup>,NH<sub>4</sub><sup>+</sup></sub>=0.02，Ag/AgCl 内参比 0.222 V，内参比液 0.01 mol/L KCl。<br>
-        ① 内外均为 0.01 mol/L KCl 时膜电位为 0 → K + 0.0592 lg(0.01) = 0.222 → K = 0.3404 V。<br>
-        ② [NH<sub>4</sub><sup>+</sup>] = 0.02 mol/L，[K<sup>+</sup>] = 0 → φ<sub>ISE</sub> = 0.3404 + 0.0592 lg(0.02×0.02) = 0.3404 − 0.2012 = <strong>0.139 V</strong>。
+        已知 K<sub>K<sup>+</sup>,NH<sub>4</sub><sup>+</sup></sub> = 0.02，Ag/AgCl 内参比 φ<sup>θ</sup> = 0.222 V，内参比液 0.01 mol/L KCl。<br>
+        ① <strong>先算内参比电极实际电位（切忌直接代 0.222 V！）：</strong>φ<sub>内参</sub> = 0.222 − 0.0592 lg[Cl<sup>−</sup>]<sub>内</sub> = 0.222 − 0.0592 lg(0.01) = 0.222 + 0.1184 = <strong>0.3404 V</strong>。<br>
+        ② <strong>再算膜电位：</strong>外液 [K<sup>+</sup>]=0、[NH<sub>4</sub><sup>+</sup>]=0.02 mol/L，等效活度 a<sub>外</sub> = 0 + 0.02 × 0.02 = 4.0×10<sup>−4</sup> mol/L；内液 a<sub>内</sub> = 0.01 mol/L。<br>
+        φ<sub>膜</sub> = +0.0592 lg(4.0×10<sup>−4</sup> / 0.01) = 0.0592 × lg(0.04) = <strong>−0.0828 V</strong>。<br>
+        ③ <strong>总电极电位：</strong>φ<sub>ISE</sub> = φ<sub>内参</sub> + φ<sub>膜</sub> = 0.3404 − 0.0828 = <strong>0.258 V</strong>（注：旧版学习指导漏算内参比 −0.0592 lg0.01 项曾误写 0.139 V，务必以 <strong>0.258 V</strong> 为准！）。
       </div>
     </details>
     <details class="checkpoint"><summary>Checkpoint 4 · 为何测 pH &gt; 10 的强碱液时普通玻璃电极读数偏低？</summary>

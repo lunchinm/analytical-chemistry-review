@@ -30,8 +30,13 @@
     <div class="tldr">
       <strong>一句话主线：</strong>UV-Vis 是分子电子跃迁带状光谱（<span class="kp">E<sub>分子</sub> = E<sub>电子</sub> + E<sub>振动</sub> + E<sub>转动</sub></span>）。必拿满分点：<span class="kp">四类有机跃迁与 R/K/B/E 谱带</span>、<span class="kp">溶剂极性对 π→π*（红移）与 n→π*（蓝移）的相反效应</span>、<span class="kp">朗伯-比尔定律 A = εcl、偏离因素与最适误差范围 A = 0.2～0.7</span>。
     </div>
+    <div class="tldr no-print" style="background:#eff6ff;border-left-color:#1d4ed8;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+      <div><strong>Ch5 动态微课（首轮初学 · SVG 矢量 + edge-tts）：</strong>用能级动画彻底搞懂 π→π* 红移 vs n→π* 蓝移的相反机制、R/K/B/E 谱带与 A = 0.434 最优吸光度！</div>
+      <a class="btn btn-teal" href="lesson-ch05-uvvis.html">🎬 打开 Ch5 动态精讲</a>
+    </div>
 
     <h2>5.1 电子跃迁类型（有机 4+1 类 / 无机 2 类） <span class="tag-must">必考</span></h2>
+    <p><span class="kp">带谱成因与能级量级：</span><span class="exp">分子总能量 E = E<sub>电子</sub> + E<sub>振动</sub> + E<sub>转动</sub>（量级比约 <strong>1～20 eV : 0.05～1 eV : 0.005～0.05 eV</strong>）；发生电子跃迁时必然伴随大量间距极小的振-转子能级跃迁，彼此密集重叠形成宽大的<strong>带状吸收光谱</strong>。</span></p>
     <p><span class="kp">价电子能级顺序：σ &lt; π &lt; n &lt; π* &lt; σ*</span>；<span class="kp">跃迁能量顺序：σ→σ* &gt; n→σ* &gt; π→π* &gt; n→π*。</span></p>
     <table>
       <thead>
@@ -86,19 +91,15 @@
     </div>
     <div class="formula-box">
       <div class="f-eq">浓度测量相对误差：Δc / c = 0.434 ΔT / (T lg T)</div>
-      <div class="f-note">暗噪声占主导时，<strong>T = 0.368（A = 0.434）相对误差最小</strong>；实用最适吸光度范围为 <strong>A = 0.2～0.7</strong>（透光率 20%～63%）。</div>
+      <div class="f-note"><strong>A = 0.434 极值推导：</strong>令 d(T lg T)/dT = 0 → lg T + lg e = 0 → ln T = −1 → <strong>T = 1/e ≈ 0.368（36.8%）</strong>，对应 <strong>A = −lg(1/e) = lg e ≈ 0.434</strong> 时相对误差最小；工程实用最适范围 <strong>A = 0.2～0.7</strong>（T = 20%～63%）。<br><strong>非单色光负偏离机理：</strong>若入射光含 λ<sub>1</sub>、λ<sub>2</sub> 两波长（吸光系数 ε<sub>1</sub> ≠ ε<sub>2</sub>），测得总吸光度 A<sub>测</sub> = lg[(I<sub>01</sub>+I<sub>02</sub>) / (I<sub>01</sub>·10<sup>−ε<sub>1</sub>bc</sup> + I<sub>02</sub>·10<sup>−ε<sub>2</sub>bc</sup>)]，不再与 c 成线性，必然向浓度轴<strong>负偏离</strong>（弯曲）；选 λ<sub>max</sub> 平坦峰顶可令 ε<sub>1</sub>≈ε<sub>2</sub> 减小偏离。</div>
     </div>
-    <p><span class="kp">偏离朗伯-比尔定律全要素对照（化学 + 物理/光学 + 噪声）：</span></p>
-    <table>
-      <thead>
-        <tr><th>类别</th><th>具体偏离因素</th><th>现象 / 方向</th><th>消除或减轻措施</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><span class="kp">化学因素</span></td><td>① <strong>离解平衡</strong>（如 Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> 水解、弱酸碱电离）；② <strong>缔合平衡</strong>（高浓度亚甲基蓝二聚体）；③ <strong>配位/络合形态变化</strong>；④ 与溶剂反应或光化学分解</td><td>工作曲线发生<strong>正偏离或负偏离</strong></td><td>控制溶液酸度/pH（缓冲）、降低浓度、保持充足过量显色剂、先分光后照光避光解</td></tr>
-        <tr><td><span class="kp">物理/光学</span></td><td>① <strong>非单色光</strong>（最常见，狭缝过宽致 E<sub>1</sub>≠E<sub>2</sub>）；② <strong>杂散光</strong>；③ <strong>微粒散射</strong>（胶体/浑浊，强度 ∝ 1/λ<sup>4</sup>）；④ 界面反射损失；⑤ 非平行光路</td><td>非单色光与杂散光通常引起<strong>负偏离</strong>（高 A 处下弯）</td><td>选 <strong>λ<sub>max</sub> 平坦峰顶</strong> + 适度窄狭缝；定期校验杂散光；过滤/离心除浑浊；同材质配对比色皿扣参比</td></tr>
-        <tr><td><span class="kp">检测噪声</span></td><td>① <strong>暗噪声 ΔT</strong>（低/高 A 两端主导）；② <strong>散粒噪声 ΔT ∝ √I</strong></td><td>低/高浓度端相对误差急剧放大</td><td>控制 <strong>A = 0.2～0.7</strong>（理论极小点 T=0.368, A=0.434）</td></tr>
-      </tbody>
-    </table>
+    <details class="checkpoint"><summary>高频算例（p.41）· 透光率平方坑：吸收 40% 的 KMnO<sub>4</sub> 溶液浓度加倍（或光程由 1 cm 换 2 cm），新透光率是多少？</summary>
+      <div class="cp-answer">
+        <strong>答案：36%（原透光率的平方 T<sup>2</sup>）！</strong><br>
+        原溶液吸收 40% → 原透光率 T<sub>1</sub> = 1 − 40% = <strong>60% = 0.60</strong>。由 A = −lg T = εbc，浓度 c 或光程 b 翻倍时 A<sub>2</sub> = 2A<sub>1</sub> → −lg T<sub>2</sub> = −2 lg T<sub>1</sub> = −lg(T<sub>1</sub><sup>2</sup>) → <strong>T<sub>2</sub> = T<sub>1</sub><sup>2</sup> = 0.60<sup>2</sup> = 0.36（36%）</strong>！切忌线性直觉错算成 20% 或 2T！
+      </div>
+    </details>
+    <p><span class="kp">偏离朗伯-比尔定律的三大来源：</span><span class="exp">① <strong>化学因素</strong>（高浓度缔合如亚甲基蓝二聚体、Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> 水解，需控酸度/稀浓度）；② <strong>光学因素</strong>（<strong>非单色光</strong>最常见——需选 λ<sub>max</sub> 平坦处和窄带宽；杂散光、微粒散射 ∝ 1/λ<sup>4</sup>、界面反射、非平行光）；③ <strong>检测噪声</strong>（暗噪声 ΔT 限制高低端 A；散粒噪声 ΔT ∝ √I）。</span></p>
 
     <h2>5.5 分光光度计部件、类型与校准 <span class="tag-freq">高频</span></h2>
     <ul>
@@ -117,7 +118,31 @@
         <tr><td><span class="kp">光纤探头式</span></td><td>光纤传输代替传统吸收池光路</td><td>原位在线检测、微型便携</td></tr>
       </tbody>
     </table>
-    <p><span class="kp">定量应用拓展：</span><span class="exp">标准曲线法、对照法、多组分联立方程/等吸收双波长法、导数光谱法（d<sup>n</sup>A/dλ<sup>n</sup> 消除宽背景、提升分辨率）、测酸碱解离常数 K<sub>a</sub>、GB 7467-1987 二苯碳酰二肼法测水中 Cr<sup>6+</sup>（λ<sub>max</sub> = 540 nm，ε ≈ 4×10<sup>4</sup>）。</span></p>
+    <p><span class="kp">定量应用拓展与双波长公式：</span><span class="exp">标准曲线法、对照法、多组分联立方程、<strong>双波长分光光度法</strong>（<code>ΔA = A<sub>λ1</sub> − A<sub>λ2</sub> = (ε<sub>λ1</sub> − ε<sub>λ2</sub>) b c</code>；若取干扰组分等吸收点 ε<sub>干,λ1</sub> = ε<sub>干,λ2</sub>，即可彻底扣除混浊背景与共存干扰）、导数光谱法（d<sup>n</sup>A/dλ<sup>n</sup> 消除宽背景、提升分辨率）、测弱酸解离常数 pK<sub>a</sub>、GB 7467-1987 二苯碳酰二肼法测水中 Cr<sup>6+</sup>（λ<sub>max</sub> = 540 nm，ε ≈ 4×10<sup>4</sup>）。</span></p>
+    <details class="checkpoint"><summary>思考题（p.49）· 为什么常规 UV-Vis 先分光再过样品，而 PDA 多道光度计却“先过样品再分光”？</summary>
+      <div class="cp-answer">
+        <strong>PDA 必须先过样再分光：</strong>PDA 由数百至 1024 个光电二极管排成阵列同时记录全谱，必须让包含全部波长的复合光先穿过样品池，再经固定光栅一次性色散展开投射到二极管阵列上，才能在 0.1 s 内瞬时获得 190～900 nm 全谱。<br>
+        <strong>常规扫描型为何先分光？</strong>避免高能全波段紫外-可见强光长时间照射造成光敏样品分解，同时防止短波光激发分子（π→π*）产生荧光进入单道检测器干扰吸收测定（先分光后发射荧光波长长于激发光，不干扰）。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>原课件大例题 1（p.68）· 测弱酸指示剂甲基橙的 pK<sub>a</sub></summary>
+      <div class="cp-answer">
+        <strong>原理：</strong><code>pK<sub>a</sub> = pH + lg[(A − A<sub>A<sup>−</sup></sub>) / (A<sub>HA</sub> − A)]</code>（酸式 HA 吸光度大于碱式 A<sup>−</sup> 时；反之分子分母对调并取绝对值比）。<br>
+        <strong>实算：</strong>甲基橙 2.0×10<sup>−4</sup> mol/L（1.0 cm, 520 nm），强酸平台（pH 0.88/1.17）全为酸式 <strong>A<sub>HA</sub> = 0.890</strong>；强碱平台（pH 4.89/5.50）全为碱式 <strong>A<sub>A<sup>−</sup></sub> = 0.260</strong>；过渡区取 pH = 3.41 时 A = 0.552：<br>
+        pK<sub>a</sub> = 3.41 + lg[(0.552 − 0.260) / (0.890 − 0.552)] = 3.41 + lg(0.292 / 0.338) = 3.41 − 0.06 = <strong>3.35</strong>（用 pH 2.99 和 3.95 校验亦得 3.33～3.34）。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>原课件大例题 2（p.71–72）· 合金钢中 Mn 与 Cr 双组分联立测定（注意 Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> 的 ×2 坑！）</summary>
+      <div class="cp-answer">
+        <strong>题干：</strong>1.000 g 钢样溶定容至 50.00 mL，氧化成 Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> 与 MnO<sub>4</sub><sup>−</sup>，1.0 cm 池测得 A<sub>440</sub> = 0.204、A<sub>545</sub> = 0.860。已知 ε<sub>440</sub>(Mn)=95.0、ε<sub>440</sub>(Cr)=369.0；ε<sub>545</sub>(Mn)=2.35×10<sup>3</sup>、ε<sub>545</sub>(Cr)=11.0。<br>
+        <strong>① 联立加和方程：</strong><br>
+        0.204 = 95.0 c<sub>Mn</sub> + 369.0 c<sub>Cr</sub>；　0.860 = 2350 c<sub>Mn</sub> + 11.0 c<sub>Cr</sub><br>
+        解得 c<sub>Mn</sub> = <strong>3.64×10<sup>−4</sup> mol/L</strong>，c<sub>Cr</sub> = c(Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup>) = <strong>4.59×10<sup>−4</sup> mol/L</strong>。<br>
+        <strong>② 换算质量分数（易错点：1 mol Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> 含 2 mol Cr！）：</strong><br>
+        ω(Mn) = (3.64×10<sup>−4</sup> × 50.0×10<sup>−3</sup> × 54.94) / 1.000 × 100% = <strong>0.10%</strong>；<br>
+        ω(Cr) = (4.59×10<sup>−4</sup> × 50.0×10<sup>−3</sup> × 52.00 × <strong>2</strong>) / 1.000 × 100% = <strong>0.24%</strong>。
+      </div>
+    </details>
 
     <h2>5.6 高频自测 Checkpoint</h2>
     <details class="checkpoint"><summary>Checkpoint 1 · 丙酮（CH<sub>3</sub>COCH<sub>3</sub>）在己烷与水中测得的 R 带 λ<sub>max</sub> 哪个更短？</summary>
@@ -149,7 +174,7 @@
 
     <div class="next-cta no-print">
 
-      <div><strong>本章通关练习：</strong>刷完 25 道问卷星新增原卷（已通过双席独立化学二审，标注「双席已复核」）！</div>
+      <div><strong>本章通关练习：</strong>刷完 25 道问卷星新增原卷（注意标待复核项）！</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <a class="btn btn-primary" href="exams.html#ch5">📝 站内刷 Ch5 原卷（25 题）</a>
         <a class="btn" href="https://ks.wjx.top/vm/eqVB4yT.aspx" target="_blank" rel="noopener">↗ 问卷星老师原卷（Ch5）</a>

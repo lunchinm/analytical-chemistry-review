@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ch7 动态精讲：红外与拉曼（30 分谱图核心）· 分析化学 I-2</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fdf6e3' stroke='%237c4d35' stroke-width='4'/%3E%3Cpolygon points='25,18 47,32 25,46' fill='%230f766e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/lessons/player.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar chrome-only">
+      <div class="topbar-left">
+        <a href="ch07.html">← 返回 Ch7 讲义</a>
+        <span>/</span>
+        <strong>Ch7 · 红外吸收与激光拉曼光谱动态精讲</strong>
+        <span class="topbar-badge">SVG 矢量 · 30 分谱图破案地图</span>
+      </div>
+      <div class="topbar-left">
+        <a class="btn" href="spectra-lab.html">📊 三大谱图解析馆</a>
+        <a class="btn" href="formulas.html">📐 公式速查</a>
+        <a class="btn btn-rust" href="ch08.html">下一章 Ch8 NMR →</a>
+      </div>
+    </header>
+
+    <div class="stage-viewport" id="stage-viewport">
+      <div class="stage-canvas" id="stage-canvas" role="region" aria-label="Ch7 红外与拉曼动态讲解画面">
+        <div class="stage-head">
+          <div>
+            <span class="chapter-pill" id="stage-chapter">01 · 弹簧振型与 Hooke 定律</span>
+            <span class="stage-title" id="stage-title">CO₂ 有 4 种振动为何只出 2 个红外峰？弹簧模型一键贯通</span>
+          </div>
+          <div class="stage-page" id="stage-page">1 / 5</div>
+        </div>
+
+        <div class="stage-body">
+          <!-- Scene 1: Spring modes, CO2 & Hooke law -->
+          <section class="scene active" data-scene="c7_s1_vibrations">
+            <div class="grid-asym">
+              <div class="panel" style="display:flex;flex-direction:column;justify-content:center;align-items:center;padding:12px 14px;">
+                <div style="font-size:17.5px;font-weight:800;margin-bottom:4px;">CO₂（线型 3×3−5 = 4 种振型）为何中红外仅出 2 峰？</div>
+                <svg viewBox="0 0 560 362" width="560" height="362" style="max-width:100%;">
+                  <defs>
+                    <marker id="ir-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker>
+                    <marker id="ir-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker>
+                    <marker id="ir-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker>
+                  </defs>
+
+                  <g class="reveal" data-step-min="1" data-focus-id="co2">
+                    <!-- Mode 1: Symmetric stretch -->
+                    <rect x="8" y="8" width="544" height="94" rx="10" fill="#fee2e2" fill-opacity="0.55" stroke="#fca5a5" stroke-width="1.8"/>
+                    <text x="22" y="30" font-size="14.5" font-weight="800" fill="#991b1b">① 对称伸缩振动（μ 始终 = 0）</text>
+                    <line x1="94" y1="66" x2="266" y2="66" stroke="#7c4d35" stroke-width="5"/>
+                    <line x1="94" y1="60" x2="266" y2="60" stroke="#7c4d35" stroke-width="2"/>
+                    <circle cx="94" cy="63" r="18" fill="#dc2626"/><text x="94" y="69" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">O</text>
+                    <circle cx="180" cy="63" r="19" fill="#334155"/><text x="180" y="69" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">C</text>
+                    <circle cx="266" cy="63" r="18" fill="#dc2626"/><text x="266" y="69" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">O</text>
+                    <line x1="72" y1="63" x2="36" y2="63" stroke="#b91c1c" stroke-width="3.5" marker-end="url(#ir-red)"/>
+                    <line x1="288" y1="63" x2="324" y2="63" stroke="#b91c1c" stroke-width="3.5" marker-end="url(#ir-red)"/>
+                    <rect x="346" y="32" width="194" height="52" rx="8" fill="#fff" stroke="#b91c1c" stroke-width="1.8"/>
+                    <text x="443" y="54" font-size="14" font-weight="800" fill="#b91c1c" text-anchor="middle">❌ Δμ = 0 非红外活性</text>
+                    <text x="443" y="74" font-size="12.5" font-weight="700" fill="#7f1d1d" text-anchor="middle">IR 无峰（仅拉曼活性!）</text>
+
+                    <!-- Mode 2: Asymmetric stretch -->
+                    <rect x="8" y="112" width="544" height="94" rx="10" fill="#dcfce7" fill-opacity="0.6" stroke="#86efac" stroke-width="1.8"/>
+                    <text x="22" y="134" font-size="14.5" font-weight="800" fill="#166534">② 反对称伸缩振动（一推一拉，Δμ 剧变）</text>
+                    <line x1="94" y1="170" x2="266" y2="170" stroke="#7c4d35" stroke-width="5"/>
+                    <circle cx="94" cy="167" r="18" fill="#dc2626"/><text x="94" y="173" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">O</text>
+                    <circle cx="180" cy="167" r="19" fill="#334155"/><text x="180" y="173" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">C</text>
+                    <circle cx="266" cy="167" r="18" fill="#dc2626"/><text x="266" y="173" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">O</text>
+                    <line x1="38" y1="167" x2="72" y2="167" stroke="#0f766e" stroke-width="3.5" marker-end="url(#ir-teal)"/>
+                    <line x1="180" y1="143" x2="144" y2="143" stroke="#0f766e" stroke-width="3" marker-end="url(#ir-teal)"/>
+                    <line x1="288" y1="167" x2="324" y2="167" stroke="#0f766e" stroke-width="3.5" marker-end="url(#ir-teal)"/>
+                    <rect x="346" y="136" width="194" height="52" rx="8" fill="#fff" stroke="#0f766e" stroke-width="1.8"/>
+                    <text x="443" y="158" font-size="14" font-weight="800" fill="#0f766e" text-anchor="middle">✅ Δμ ≠ 0 强红外吸收</text>
+                    <text x="443" y="178" font-size="14" font-weight="800" fill="#134e4a" text-anchor="middle">2349 cm⁻¹（峰 1）</text>
+
+                    <!-- Modes 3 & 4: Degenerate bends -->
+                    <rect x="8" y="216" width="544" height="104" rx="10" fill="#e8efff" fill-opacity="0.7" stroke="#93c5fd" stroke-width="1.8"/>
+                    <text x="22" y="238" font-size="14.5" font-weight="800" fill="#1e40af">③④ 面内弯曲 + 面外弯曲（垂直纸面 ⊕ / ⊙）</text>
+                    <line x1="70" y1="282" x2="188" y2="282" stroke="#7c4d35" stroke-width="4"/>
+                    <circle cx="70" cy="282" r="14" fill="#dc2626"/><text x="70" y="287" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">O</text>
+                    <circle cx="129" cy="282" r="15" fill="#334155"/><text x="129" y="287" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">C</text>
+                    <circle cx="188" cy="282" r="14" fill="#dc2626"/><text x="188" y="287" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">O</text>
+                    <line x1="70" y1="264" x2="70" y2="244" stroke="#1d4ed8" stroke-width="2.8" marker-end="url(#ir-blue)"/>
+                    <line x1="188" y1="264" x2="188" y2="244" stroke="#1d4ed8" stroke-width="2.8" marker-end="url(#ir-blue)"/>
+                    <line x1="129" y1="298" x2="129" y2="315" stroke="#1d4ed8" stroke-width="2.8" marker-end="url(#ir-blue)"/>
+                    <!-- Out-of-plane mini -->
+                    <text x="220" y="287" font-size="16" font-weight="800" fill="#1e40af">+</text>
+                    <line x1="246" y1="282" x2="322" y2="282" stroke="#7c4d35" stroke-width="3.5"/>
+                    <circle cx="246" cy="282" r="12" fill="#dc2626"/><text x="246" y="286" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">⊕</text>
+                    <circle cx="284" cy="282" r="13" fill="#334155"/><text x="284" y="286" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">⊙</text>
+                    <circle cx="322" cy="282" r="12" fill="#dc2626"/><text x="322" y="286" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">⊕</text>
+
+                    <rect x="346" y="248" width="194" height="54" rx="8" fill="#fff" stroke="#1d4ed8" stroke-width="1.8"/>
+                    <text x="443" y="270" font-size="14" font-weight="800" fill="#1e40af" text-anchor="middle">✅ 同频简并合二为一</text>
+                    <text x="443" y="291" font-size="14" font-weight="800" fill="#1e3a8a" text-anchor="middle">667 cm⁻¹（峰 2）</text>
+
+                    <rect x="8" y="328" width="544" height="28" rx="7" fill="#7c4d35"/>
+                    <text x="280" y="347" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">结论：4 − 1(无活性) − 1(简并) = 仅 2 峰！（H₂O 非线型 3n−6=3 出 3 峰）</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="panel" style="display:flex;flex-direction:column;justify-content:center;gap:12px;padding:16px 18px;">
+                <div class="panel reveal on" data-step-min="0" data-focus-id="cond" style="background:#f8f1e0;border-color:var(--line);padding:12px 15px;font-size:15.5px;line-height:1.5;">
+                  <div style="font-size:17.5px;font-weight:800;color:var(--rust);margin-bottom:4px;">产生红外吸收 2 大必要条件</div>
+                  <div>① 频率匹配：<strong>ν<sub>L</sub> = Δn · ν</strong>（中红外 4000–400 cm<sup>−1</sup> 基频区）</div>
+                  <div>② 红外活性：振动伴随 <strong>偶极矩变化 Δμ ≠ 0</strong>！</div>
+                  <div class="tiny-note" style="margin-top:4px;">自由度：非线型 <strong>3n − 6</strong>｜线型 <strong>3n − 5</strong>（实测峰更少 4 因：非活性、简并、过弱、区外）</div>
+                </div>
+
+                <div class="panel reveal" data-step-min="2" data-focus-id="hooke" style="background:var(--teal-soft);border:2.2px solid var(--teal);padding:14px 16px;">
+                  <div style="font-size:16px;font-weight:800;color:#0f766e;">Hooke 弹簧振动波数公式</div>
+                  <div class="mono" style="font-size:30px;font-weight:800;color:#134e4a;text-align:center;margin:6px 0;background:#fff;border-radius:10px;padding:6px;border:1.5px solid var(--teal);">
+                    ν̃ = 1302 √(k / μ′)
+                  </div>
+                  <div style="font-size:15px;color:#134e4a;line-height:1.5;">
+                    • <strong>k 越大（弹簧越硬）</strong>：叁键 15 &gt; 双键 10 &gt; 单键 5 N/cm → 波数 ↑<br>
+                    • <strong>μ′ 越小（球越轻）</strong>：含 H 键统统飙到 &gt;2700 cm<sup>−1</sup>！<br>
+                    • <strong>原课件 p.9 算例：</strong>芳环 C–H 3030 cm<sup>−1</sup>，μ′ = 0.930 → <strong>k = 5.03 N/cm</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Scene 2: Frequency shifts & intensity factors -->
+          <section class="scene" data-scene="c7_s2_shift_intensity">
+            <div class="grid-2">
+              <div class="panel" style="display:flex;flex-direction:column;justify-content:space-between;gap:9px;padding:14px 16px;">
+                <div class="reveal on" data-step-min="0" data-focus-id="freq">
+                  <div style="font-size:18px;font-weight:800;color:var(--blue);margin-bottom:4px;">影响频率四大内因（C=O 拔河天平）</div>
+                  <svg viewBox="0 0 540 105" width="540" height="105" style="max-width:100%;">
+                    <line x1="24" y1="54" x2="516" y2="54" stroke="#5c534a" stroke-width="3"/>
+                    <text x="24" y="20" font-size="13" font-weight="800" fill="#b91c1c">← 高波数 (k ↑ 诱导/环张力)</text>
+                    <text x="516" y="20" font-size="13" font-weight="800" fill="#0f766e" text-anchor="end">(共轭/氢键 k ↓) 低波数 →</text>
+                    <!-- ticks -->
+                    <circle cx="58" cy="54" r="6" fill="#b91c1c"/><text x="58" y="42" font-size="12.5" font-weight="800" fill="#b91c1c" text-anchor="middle">1820/1760</text><text x="58" y="76" font-size="12.5" font-weight="700" fill="#27221f" text-anchor="middle">酸酐</text>
+                    <circle cx="138" cy="54" r="6" fill="#b91c1c"/><text x="138" y="42" font-size="12.5" font-weight="800" fill="#b91c1c" text-anchor="middle">1800</text><text x="138" y="76" font-size="12.5" font-weight="700" fill="#27221f" text-anchor="middle">酰氯</text>
+                    <circle cx="216" cy="54" r="6" fill="#b45309"/><text x="216" y="42" font-size="12.5" font-weight="800" fill="#b45309" text-anchor="middle">1735</text><text x="216" y="76" font-size="12.5" font-weight="700" fill="#27221f" text-anchor="middle">酯</text>
+                    <circle cx="288" cy="54" r="6" fill="#b45309"/><text x="288" y="42" font-size="12.5" font-weight="800" fill="#b45309" text-anchor="middle">1725</text><text x="288" y="76" font-size="12.5" font-weight="700" fill="#27221f" text-anchor="middle">醛</text>
+                    <circle cx="356" cy="54" r="6" fill="#1d4ed8"/><text x="356" y="42" font-size="12.5" font-weight="800" fill="#1d4ed8" text-anchor="middle">1715</text><text x="356" y="76" font-size="12.5" font-weight="700" fill="#27221f" text-anchor="middle">饱和酮</text>
+                    <circle cx="426" cy="54" r="6" fill="#0f766e"/><text x="426" y="42" font-size="12.5" font-weight="800" fill="#0f766e" text-anchor="middle">1685</text><text x="426" y="76" font-size="12.5" font-weight="700" fill="#27221f" text-anchor="middle">共轭酮</text>
+                    <circle cx="496" cy="54" r="6" fill="#0f766e"/><text x="496" y="42" font-size="12.5" font-weight="800" fill="#0f766e" text-anchor="middle">1660</text><text x="496" y="76" font-size="12.5" font-weight="700" fill="#27221f" text-anchor="middle">酰胺</text>
+                    <text x="270" y="99" font-size="12" font-weight="700" fill="#7c4d35" text-anchor="middle">小环张力：环丁酮 (1780) &gt; 环戊酮 (1745) &gt; 环己酮 (1715 cm⁻¹)</text>
+                  </svg>
+                  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px;font-size:13.5px;">
+                    <div style="background:var(--crimson-soft);border:1.2px solid #fca5a5;border-radius:8px;padding:6px 8px;"><strong style="color:#991b1b;">① 吸电子诱导 ↑</strong><br>拉紧双键 k↑ → ν̃↑</div>
+                    <div style="background:var(--teal-soft);border:1.2px solid #99f6e4;border-radius:8px;padding:6px 8px;"><strong style="color:#0f766e;">② π–π 共轭 ↓</strong><br>摊平离域 k↓ → ν̃↓</div>
+                    <div style="background:var(--blue-soft);border:1.2px solid #93c5fd;border-radius:8px;padding:6px 8px;"><strong style="color:#1e40af;">③ 小环张力 ↑</strong><br>环外双键 s 成分 ↑</div>
+                  </div>
+                </div>
+
+                <div class="panel reveal" data-step-min="1" data-focus-id="hbond" style="background:var(--amber-soft);border-color:var(--amber);padding:12px 14px;font-size:15.5px;line-height:1.52;">
+                  <div style="font-weight:800;color:#92400e;font-size:17px;">氢键效应 + 振动耦合 / 费米共振</div>
+                  <div>• <strong>氢键</strong>拉松 X–H → <strong>ν̃ ↓、峰显著变宽变强</strong>（乙醇游离 3640 → 缔合 3350）</div>
+                  <div style="background:#fff;border:1.5px solid #f59e0b;border-radius:8px;padding:6px 10px;margin:5px 0;">
+                    <strong>必考实验鉴别（稀释法）：</strong><br>
+                    分子间氢键随稀释<strong>蓝移变尖</strong>；<strong>分子内氢键与浓度无关</strong>！
+                  </div>
+                  <div>• <strong>振动耦合</strong>：酸酐 1820 / 1760 双峰；<strong>费米共振</strong>：醛 2820 / 2720 双峰</div>
+                </div>
+              </div>
+
+              <div class="panel reveal" data-step-min="2" data-focus-id="intensity" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:16px 18px;">
+                <div style="font-size:19px;font-weight:800;color:var(--teal);">原课件 p.14 必背：影响峰强的 2 大因素</div>
+                <svg viewBox="0 0 530 165" width="530" height="165" style="max-width:100%;">
+                  <rect x="6" y="6" width="252" height="152" rx="10" fill="#e6f6f3" stroke="#0f766e" stroke-width="1.8"/>
+                  <text x="132" y="28" font-size="14.5" font-weight="800" fill="#0f766e" text-anchor="middle">① 偶极矩变化 Δμ（极性越强越尖）</text>
+                  <line x1="28" y1="134" x2="236" y2="134" stroke="#5c534a" stroke-width="2"/>
+                  <rect x="44" y="54" width="42" height="80" rx="4" fill="#0f766e"/><text x="65" y="150" font-size="13" font-weight="800" fill="#0f766e" text-anchor="middle">C=O</text><text x="65" y="49" font-size="11.5" font-weight="800" fill="#0f766e" text-anchor="middle">极强</text>
+                  <rect x="112" y="80" width="42" height="54" rx="4" fill="#1d4ed8"/><text x="133" y="150" font-size="13" font-weight="800" fill="#1d4ed8" text-anchor="middle">C=N</text><text x="133" y="75" font-size="11.5" font-weight="800" fill="#1d4ed8" text-anchor="middle">中强</text>
+                  <rect x="180" y="108" width="42" height="26" rx="4" fill="#b45309"/><text x="201" y="150" font-size="13" font-weight="800" fill="#b45309" text-anchor="middle">C=C</text><text x="201" y="103" font-size="11.5" font-weight="800" fill="#b45309" text-anchor="middle">弱</text>
+
+                  <rect x="272" y="6" width="252" height="152" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+                  <text x="398" y="28" font-size="14.5" font-weight="800" fill="#1e40af" text-anchor="middle">② 跃迁概率（基频 &gt;&gt; 倍频）</text>
+                  <line x1="296" y1="132" x2="502" y2="132" stroke="#5c534a" stroke-width="2"/>
+                  <rect x="322" y="44" width="56" height="88" rx="4" fill="#1d4ed8"/><text x="350" y="148" font-size="13" font-weight="800" fill="#1e40af" text-anchor="middle">基频 Δn=1</text>
+                  <rect x="424" y="114" width="56" height="18" rx="4" fill="#94a3b8"/><text x="452" y="148" font-size="13" font-weight="800" fill="#475569" text-anchor="middle">倍频 Δn=2</text>
+                  <text x="452" y="108" font-size="11.5" font-weight="700" fill="#64748b" text-anchor="middle">弱得多</text>
+                </svg>
+                <div class="eq-line" style="margin-bottom:0;font-size:15.5px;"><span class="eq-tag" style="background:var(--teal);">强度序</span><span><strong>ν(C=O) &gt; ν(C=N) &gt; ν(C=C)</strong>；反对称 <strong>ν<sub>as</sub> &gt; ν<sub>s</sub></strong>；<strong>伸缩 &gt; 弯曲</strong></span></div>
+                <div class="eq-line" style="margin-bottom:0;font-size:15.5px;"><span class="eq-tag" style="background:var(--rust);">外部因</span><span>气→液→固分子作用增强，波数 ↓ 且变宽；溶剂优先选非极性 <strong>CCl<sub>4</sub> / CS<sub>2</sub></strong>！</span></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Scene 3: 5 zones IR detective map -->
+          <section class="scene" data-scene="c7_s3_zones_map">
+            <div style="display:flex;flex-direction:column;gap:12px;height:100%;justify-content:center;">
+              <div class="panel" style="padding:12px 14px;">
+                <svg viewBox="0 0 1120 262" width="1120" height="262" style="max-width:100%;">
+                  <!-- Zone bands (4000 -> 400 cm-1, standard IR left-high to right-low) -->
+                  <rect x="20" y="34" width="350" height="218" rx="8" fill="#e6f6f3" fill-opacity="0.65" stroke="#99f6e4"/>
+                  <rect x="376" y="34" width="144" height="218" rx="8" fill="#fef3c7" fill-opacity="0.65" stroke="#fde68a"/>
+                  <rect x="526" y="34" width="236" height="218" rx="8" fill="#e8efff" fill-opacity="0.65" stroke="#bfdbfe"/>
+                  <rect x="768" y="34" width="182" height="218" rx="8" fill="#fff7ed" fill-opacity="0.7" stroke="#fed7aa"/>
+                  <rect x="956" y="34" width="146" height="218" rx="8" fill="#dcfce7" fill-opacity="0.65" stroke="#86efac"/>
+
+                  <!-- Top axis ticks -->
+                  <line x1="20" y1="34" x2="1102" y2="34" stroke="#27221f" stroke-width="2.5"/>
+                  <text x="26" y="24" font-size="14" font-weight="800" fill="#27221f">4000</text>
+                  <text x="234" y="24" font-size="14" font-weight="800" fill="#b91c1c" text-anchor="middle">3000 界线</text>
+                  <text x="373" y="24" font-size="13.5" font-weight="800" fill="#27221f" text-anchor="middle">2500</text>
+                  <text x="523" y="24" font-size="13.5" font-weight="800" fill="#27221f" text-anchor="middle">2000</text>
+                  <text x="765" y="24" font-size="13.5" font-weight="800" fill="#27221f" text-anchor="middle">1500</text>
+                  <text x="953" y="24" font-size="13.5" font-weight="800" fill="#27221f" text-anchor="middle">900</text>
+                  <text x="1098" y="24" font-size="13.5" font-weight="800" fill="#27221f" text-anchor="end">400 cm⁻¹</text>
+
+                  <!-- Zone titles -->
+                  <text x="195" y="54" font-size="14" font-weight="800" fill="#0f766e" text-anchor="middle">① X–H 伸缩区（4000–2500）</text>
+                  <text x="448" y="54" font-size="14" font-weight="800" fill="#92400e" text-anchor="middle">② 叁键区</text>
+                  <text x="644" y="54" font-size="14" font-weight="800" fill="#1e40af" text-anchor="middle">③ 双键 &amp; 芳环骨架（2000–1500）</text>
+                  <text x="859" y="54" font-size="14" font-weight="800" fill="#9a3412" text-anchor="middle">④ 指纹相关峰</text>
+                  <text x="1029" y="54" font-size="14" font-weight="800" fill="#166534" text-anchor="middle">⑤ γ=CH 取代</text>
+
+                  <!-- Step 0: Zones 1 & 2 iconic transmittance peaks -->
+                  <g class="reveal on" data-step-min="0" data-focus-id="xh_triple">
+                    <line x1="20" y1="74" x2="1102" y2="74" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3"/>
+                    <!-- Broad O-H -->
+                    <path d="M 32 74 Q 70 156 108 74" fill="none" stroke="#0f766e" stroke-width="3.2"/>
+                    <text x="70" y="136" font-size="12" font-weight="800" fill="#0f766e" text-anchor="middle">O–H 宽峰</text>
+                    <text x="70" y="151" font-size="11" fill="#134e4a" text-anchor="middle">醇3600–3200</text>
+                    <!-- N-H twin sharp -->
+                    <path d="M 118 74 L 126 122 L 134 88 L 142 120 L 150 74" fill="none" stroke="#1d4ed8" stroke-width="2.4"/>
+                    <text x="134" y="176" font-size="11.5" font-weight="800" fill="#1e40af" text-anchor="middle">N–H 伯双仲单叔无</text>
+                    <!-- 3000 boundary -->
+                    <line x1="234" y1="62" x2="234" y2="244" stroke="#b91c1c" stroke-width="2" stroke-dasharray="5 4"/>
+                    <text x="228" y="96" font-size="11.5" font-weight="800" fill="#b91c1c" text-anchor="end">&gt;3000 烯/芳</text>
+                    <text x="240" y="96" font-size="11.5" font-weight="800" fill="#334155">&lt;3000 烷烃</text>
+                    <!-- Aldehyde 2820/2720 Fermi doublet -->
+                    <path d="M 304 74 L 314 146 L 324 84 L 334 146 L 344 74" fill="none" stroke="#b91c1c" stroke-width="2.8"/>
+                    <rect x="246" y="158" width="118" height="36" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.3"/>
+                    <text x="305" y="174" font-size="12" font-weight="800" fill="#991b1b" text-anchor="middle">醛 2820 / 2720</text>
+                    <text x="305" y="189" font-size="11" font-weight="700" fill="#991b1b" text-anchor="middle">费米共振双虎牙!</text>
+                    <!-- Carboxylic super broad note -->
+                    <text x="118" y="232" font-size="11.5" font-weight="800" fill="#9a3412" text-anchor="middle">羧酸 O–H: 3400–2500 超宽钝</text>
+
+                    <!-- Zone 2: Triple & CO2 trap -->
+                    <path d="M 412 74 L 420 138 L 428 74" fill="none" stroke="#b91c1c" stroke-width="2.4" stroke-dasharray="4 2"/>
+                    <text x="448" y="156" font-size="12" font-weight="800" fill="#b91c1c" text-anchor="middle">⚠ 空气 CO₂ 2349</text>
+                    <path d="M 462 74 L 472 126 L 482 74" fill="none" stroke="#92400e" stroke-width="2.8"/>
+                    <text x="448" y="190" font-size="12" font-weight="800" fill="#92400e" text-anchor="middle">C≡C / C≡N</text>
+                    <text x="448" y="206" font-size="11.5" fill="#78350f" text-anchor="middle">2260–2100</text>
+                  </g>
+
+                  <!-- Step 1: Zones 3 & 4 -->
+                  <g class="reveal" data-step-min="1" data-focus-id="double_fp">
+                    <!-- Towering C=O -->
+                    <path d="M 578 74 L 594 214 L 610 74" fill="none" stroke="#1d4ed8" stroke-width="3.6"/>
+                    <text x="594" y="234" font-size="12.5" font-weight="800" fill="#1e40af" text-anchor="middle">C=O 拔河大尖峰</text>
+                    <!-- Benzene 1600/1580/1500 -->
+                    <path d="M 676 74 L 684 146 L 692 84 L 700 132 L 710 74 L 728 176 L 742 74" fill="none" stroke="#0f766e" stroke-width="2.8"/>
+                    <rect x="650" y="182" width="106" height="58" rx="6" fill="#fff" stroke="#0f766e" stroke-width="1.3"/>
+                    <text x="703" y="199" font-size="11.5" font-weight="800" fill="#0f766e" text-anchor="middle">苯环 1600/1500</text>
+                    <text x="703" y="215" font-size="11" font-weight="800" fill="#b91c1c" text-anchor="middle">共轭裂出 1580!</text>
+                    <text x="703" y="231" font-size="10.5" fill="#134e4a" text-anchor="middle">+ 1450 骨架</text>
+
+                    <!-- Zone 4 fingerprint C-O -->
+                    <path d="M 796 74 L 814 182 L 832 74 L 866 168 L 882 74" fill="none" stroke="#9a3412" stroke-width="2.8"/>
+                    <text x="859" y="200" font-size="12" font-weight="800" fill="#9a3412" text-anchor="middle">C–O 相关峰</text>
+                    <text x="859" y="218" font-size="11" fill="#7c2d12" text-anchor="middle">伯1050/仲1100/叔1150</text>
+                    <text x="859" y="234" font-size="11" font-weight="700" fill="#7c2d12" text-anchor="middle">酯 1250 强宽｜端烯 990/910</text>
+                  </g>
+
+                  <!-- Step 2: Zone 5 γ=CH -->
+                  <g class="reveal" data-step-min="2">
+                    <path d="M 976 74 L 988 184 L 1000 74 L 1022 192 L 1034 74" fill="none" stroke="#15803d" stroke-width="3"/>
+                    <text x="1029" y="212" font-size="12.5" font-weight="800" fill="#166534" text-anchor="middle">苯环取代指纹</text>
+                    <text x="1029" y="232" font-size="11.5" font-weight="700" fill="#166534" text-anchor="middle">长链(CH₂)n≥4: 720</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="panel reveal" data-step-min="2" data-focus-id="arom_sub" style="padding:12px 16px;background:var(--green-soft);border:2px solid var(--green);">
+                <div style="font-size:17px;font-weight:800;color:#166534;margin-bottom:8px;">苯环面外弯曲 γ<sub>=CH</sub>（900–660 cm<sup>−1</sup>）取代定位铁表（相邻芳氢越少 → 波数越高！）</div>
+                <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;">
+                  <div style="background:#fff;border:1.5px solid #86efac;border-radius:9px;padding:8px 10px;text-align:center;">
+                    <div style="font-size:15.5px;font-weight:800;color:var(--ink);">单取代（5 邻 H）</div>
+                    <div style="font-size:18px;font-weight:800;color:var(--teal);margin-top:2px;">750 + 690</div>
+                    <div class="tiny-note">2 个强吸收带</div>
+                  </div>
+                  <div style="background:#fff;border:1.5px solid #86efac;border-radius:9px;padding:8px 10px;text-align:center;">
+                    <div style="font-size:15.5px;font-weight:800;color:var(--ink);">邻二取代（4 邻 H）</div>
+                    <div style="font-size:18px;font-weight:800;color:var(--blue);margin-top:2px;">770–735</div>
+                    <div class="tiny-note">1 个强单峰</div>
+                  </div>
+                  <div style="background:#fff;border:1.5px solid #86efac;border-radius:9px;padding:8px 10px;text-align:center;">
+                    <div style="font-size:15.5px;font-weight:800;color:var(--ink);">间二取代（3+1 孤 H）</div>
+                    <div style="font-size:17px;font-weight:800;color:var(--amber);margin-top:2px;">810–750 + 710–690</div>
+                    <div class="tiny-note">2–3 个吸收带</div>
+                  </div>
+                  <div style="background:#fff;border:1.5px solid #86efac;border-radius:9px;padding:8px 10px;text-align:center;">
+                    <div style="font-size:15.5px;font-weight:800;color:var(--ink);">对二取代（2 邻 H）</div>
+                    <div style="font-size:18px;font-weight:800;color:var(--crimson);margin-top:2px;">860–800</div>
+                    <div class="tiny-note">1 个强单峰</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Scene 4: 3 classic IR practice cases (slides p.50-52) -->
+          <section class="scene" data-scene="c7_s4_spectra_practice">
+            <div style="display:flex;flex-direction:column;gap:12px;height:100%;justify-content:center;">
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;flex:1;">
+                <!-- Case 1: Cinnamyl alcohol -->
+                <div class="panel reveal on" data-step-min="0" data-focus-id="case1" style="display:flex;flex-direction:column;justify-content:space-between;padding:13px 15px;">
+                  <div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <strong style="font-size:17.5px;color:var(--teal);">实战 ① C<sub>9</sub>H<sub>10</sub>O</strong>
+                      <span class="badge-info">U = 5</span>
+                    </div>
+                    <svg viewBox="0 0 340 82" width="340" height="82" style="max-width:100%;margin:6px 0 4px;">
+                      <rect x="2" y="2" width="336" height="78" rx="8" fill="#fdf6e3" stroke="#d6c8a8"/>
+                      <line x1="12" y1="16" x2="328" y2="16" stroke="#94a3b8" stroke-width="1.2"/>
+                      <path d="M 30 16 Q 54 64 78 16" fill="none" stroke="#0f766e" stroke-width="2.8"/><text x="54" y="72" font-size="11" font-weight="800" fill="#0f766e" text-anchor="middle">3400 OH</text>
+                      <path d="M 176 16 L 182 54 L 188 22 L 194 46 L 200 16 L 208 62 L 216 16" fill="none" stroke="#1d4ed8" stroke-width="2.2"/><text x="196" y="72" font-size="10.5" font-weight="800" fill="#1e40af" text-anchor="middle">1600裂/1500</text>
+                      <path d="M 248 16 L 256 60 L 264 16" fill="none" stroke="#b45309" stroke-width="2.6"/><text x="256" y="72" font-size="11" font-weight="800" fill="#92400e" text-anchor="middle">1050</text>
+                      <path d="M 294 16 L 300 58 L 306 16 L 314 56 L 320 16" fill="none" stroke="#b91c1c" stroke-width="2.4"/><text x="307" y="72" font-size="10.5" font-weight="800" fill="#b91c1c" text-anchor="middle">750/700</text>
+                    </svg>
+                    <div style="font-size:14.5px;line-height:1.5;">
+                      • 1700 无峰 → <strong>无 C=O</strong><br>
+                      • <strong>3400 宽 + 1050 强 C–O</strong> → 伯醇<br>
+                      • <strong>1600 裂双带 &amp; 1500 &gt; 1600</strong> → 苯环共轭<br>
+                      • <strong>750 + 700</strong> → 单取代苯；无 1380 甲基
+                    </div>
+                  </div>
+                  <div style="background:var(--teal-soft);border:1.8px solid var(--teal);border-radius:9px;padding:7px 10px;text-align:center;font-weight:800;color:#134e4a;font-size:15.5px;">
+                    肉桂醇：Ph–CH=CH–CH<sub>2</sub>OH
+                  </div>
+                </div>
+
+                <!-- Case 2: Dimethyl phthalate -->
+                <div class="panel reveal" data-step-min="1" data-focus-id="case2" style="display:flex;flex-direction:column;justify-content:space-between;padding:13px 15px;">
+                  <div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <strong style="font-size:17.5px;color:var(--blue);">实战 ② C<sub>10</sub>H<sub>10</sub>O<sub>4</sub></strong>
+                      <span class="badge-info">U = 6</span>
+                    </div>
+                    <svg viewBox="0 0 340 82" width="340" height="82" style="max-width:100%;margin:6px 0 4px;">
+                      <rect x="2" y="2" width="336" height="78" rx="8" fill="#fdf6e3" stroke="#d6c8a8"/>
+                      <line x1="12" y1="16" x2="328" y2="16" stroke="#94a3b8" stroke-width="1.2"/>
+                      <path d="M 148 16 L 156 64 L 164 16" fill="none" stroke="#1d4ed8" stroke-width="3"/><text x="152" y="74" font-size="11" font-weight="800" fill="#1e40af" text-anchor="middle">1728</text>
+                      <path d="M 184 16 L 190 48 L 196 22 L 202 46 L 208 16" fill="none" stroke="#0f766e" stroke-width="2.2"/><text x="196" y="74" font-size="10.5" font-weight="800" fill="#0f766e" text-anchor="middle">1597/81</text>
+                      <path d="M 232 16 L 242 62 L 252 16 L 266 56 L 276 16" fill="none" stroke="#b45309" stroke-width="2.6"/><text x="254" y="74" font-size="10.5" font-weight="800" fill="#92400e" text-anchor="middle">1288/1126</text>
+                      <path d="M 304 16 L 311 60 L 318 16" fill="none" stroke="#b91c1c" stroke-width="2.8"/><text x="311" y="74" font-size="11" font-weight="800" fill="#b91c1c" text-anchor="middle">748单</text>
+                    </svg>
+                    <div style="font-size:14.5px;line-height:1.5;">
+                      • <strong>1728 强 C=O</strong>，3000 无宽峰 → 非酸<br>
+                      • <strong>1288 + 1126 双强峰</strong> → 酯 C–O–C（2 酯+苯恰 U=6）<br>
+                      • <strong>1597 / 1581 裂分</strong> → 苯环与羰基共轭<br>
+                      • <strong>748 单峰</strong> → <strong>邻二取代！</strong>+ 甲基峰
+                    </div>
+                  </div>
+                  <div style="background:var(--blue-soft);border:1.8px solid var(--blue);border-radius:9px;padding:7px 10px;text-align:center;font-weight:800;color:#1e3a8a;font-size:15.5px;">
+                    邻苯二甲酸二甲酯
+                  </div>
+                </div>
+
+                <!-- Case 3: o-Toluidine -->
+                <div class="panel reveal" data-step-min="2" data-focus-id="case3" style="display:flex;flex-direction:column;justify-content:space-between;padding:13px 15px;">
+                  <div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <strong style="font-size:17.5px;color:var(--amber);">实战 ③ C<sub>7</sub>H<sub>9</sub>N</strong>
+                      <span class="badge-info">U = 4</span>
+                    </div>
+                    <svg viewBox="0 0 340 82" width="340" height="82" style="max-width:100%;margin:6px 0 4px;">
+                      <rect x="2" y="2" width="336" height="78" rx="8" fill="#fdf6e3" stroke="#d6c8a8"/>
+                      <line x1="12" y1="16" x2="328" y2="16" stroke="#94a3b8" stroke-width="1.2"/>
+                      <path d="M 34 16 L 42 58 L 50 24 L 58 56 L 66 16" fill="none" stroke="#0f766e" stroke-width="2.6"/><text x="52" y="74" font-size="10.5" font-weight="800" fill="#0f766e" text-anchor="middle">3430/3300</text>
+                      <path d="M 164 16 L 172 58 L 180 16 L 194 54 L 204 16" fill="none" stroke="#1d4ed8" stroke-width="2.4"/><text x="184" y="74" font-size="10.5" font-weight="800" fill="#1e40af" text-anchor="middle">1622/1494</text>
+                      <path d="M 234 16 L 242 54 L 250 16" fill="none" stroke="#b45309" stroke-width="2.4"/><text x="242" y="74" font-size="10.5" font-weight="800" fill="#92400e" text-anchor="middle">1303 CN</text>
+                      <path d="M 302 16 L 310 60 L 318 16" fill="none" stroke="#b91c1c" stroke-width="2.8"/><text x="310" y="74" font-size="11" font-weight="800" fill="#b91c1c" text-anchor="middle">748单</text>
+                    </svg>
+                    <div style="font-size:14.5px;line-height:1.5;">
+                      • <strong>3430 + 3300 尖双峰</strong> + 1622 δ<sub>NH</sub> → 伯胺 —NH<sub>2</sub><br>
+                      • <strong>1303 / 1268</strong> → 芳环 C–N 相关峰<br>
+                      • 3030 + 1588 / 1494 / 1442 → 苯环<br>
+                      • <strong>748 单峰（邻二取代）</strong>+ 1380 甲基
+                    </div>
+                  </div>
+                  <div style="background:var(--amber-soft);border:1.8px solid var(--amber);border-radius:9px;padding:7px 10px;text-align:center;font-weight:800;color:#92400e;font-size:15.5px;">
+                    邻甲基苯胺（o-CH<sub>3</sub>C<sub>6</sub>H<sub>4</sub>NH<sub>2</sub>）
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel" style="background:#f8f1e0;border-color:var(--rust);padding:9px 18px;text-align:center;font-size:16px;font-weight:800;color:var(--rust);">
+                读谱铁律：① 算不饱和度 U → ② 找最强特征峰 → ③ 用「一组相关峰」实锤基团 → ④ 查 γ<sub>=CH</sub> 定取代位置！
+              </div>
+            </div>
+          </section>
+
+          <!-- Scene 5: FTIR Michelson & IR vs Raman -->
+          <section class="scene" data-scene="c7_s5_ftir_raman">
+            <div style="display:flex;flex-direction:column;gap:11px;height:100%;justify-content:center;">
+              <div class="panel reveal on" data-step-min="0" data-focus-id="ftir" style="padding:10px 14px;">
+                <svg viewBox="0 0 1120 182" width="1120" height="182" style="max-width:100%;">
+                  <defs>
+                    <marker id="ft-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker>
+                    <marker id="ft-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker>
+                    <marker id="ft-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker>
+                  </defs>
+                  <text x="14" y="18" font-size="15.5" font-weight="800" fill="#1e40af">FTIR 核心：迈克尔逊干涉仪光路（无狭缝、无光栅）</text>
+                  <!-- IR source -->
+                  <rect x="14" y="76" width="96" height="44" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+                  <text x="62" y="103" font-size="14" font-weight="800" fill="#92400e" text-anchor="middle">红外光源</text>
+                  <line x1="110" y1="98" x2="188" y2="98" stroke="#b91c1c" stroke-width="3" marker-end="url(#ft-r)"/>
+
+                  <!-- Beamsplitter 45 deg -->
+                  <line x1="176" y1="124" x2="232" y2="70" stroke="#0f766e" stroke-width="5"/>
+                  <text x="122" y="142" font-size="12.5" font-weight="800" fill="#0f766e">分束器 BS</text>
+
+                  <!-- Fixed mirror M1 (top) -->
+                  <line x1="176" y1="36" x2="234" y2="36" stroke="#334155" stroke-width="5"/>
+                  <text x="244" y="41" font-size="12.5" font-weight="800" fill="#334155">定镜 M₁</text>
+                  <line x1="204" y1="92" x2="204" y2="42" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#ft-b)"/>
+
+                  <!-- Moving mirror M2 (right) -->
+                  <line x1="302" y1="72" x2="302" y2="124" stroke="#b45309" stroke-width="5"/>
+                  <text x="312" y="103" font-size="12.5" font-weight="800" fill="#b45309">动镜 M₂ ⇄</text>
+                  <line x1="210" y1="98" x2="294" y2="98" stroke="#b45309" stroke-width="2.5" marker-end="url(#ft-r)"/>
+
+                  <!-- Combined beam down then right to sample -> detector -> FT -->
+                  <line x1="204" y1="104" x2="204" y2="162" stroke="#0f766e" stroke-width="3"/>
+                  <line x1="204" y1="162" x2="364" y2="162" stroke="#0f766e" stroke-width="3" marker-end="url(#ft-t)"/>
+                  <text x="284" y="155" font-size="12.5" font-weight="800" fill="#0f766e" text-anchor="middle">干涉光束</text>
+
+                  <!-- Sample cell -->
+                  <rect x="368" y="132" width="128" height="44" rx="8" fill="#e6f6f3" stroke="#0f766e" stroke-width="2"/>
+                  <text x="432" y="152" font-size="13.5" font-weight="800" fill="#134e4a" text-anchor="middle">样品池</text>
+                  <text x="432" y="169" font-size="11.5" font-weight="700" fill="#b91c1c" text-anchor="middle">KBr 盐窗·严禁水</text>
+
+                  <line x1="496" y1="154" x2="532" y2="154" stroke="#0f766e" stroke-width="3" marker-end="url(#ft-t)"/>
+
+                  <!-- Detector -->
+                  <rect x="536" y="132" width="114" height="44" rx="8" fill="#e8efff" stroke="#1d4ed8" stroke-width="2"/>
+                  <text x="593" y="152" font-size="13.5" font-weight="800" fill="#1e40af" text-anchor="middle">TGS / MCT</text>
+                  <text x="593" y="169" font-size="11.5" fill="#1e3a8a" text-anchor="middle">时域干涉图</text>
+
+                  <line x1="650" y1="154" x2="684" y2="154" stroke="#1d4ed8" stroke-width="3" marker-end="url(#ft-b)"/>
+
+                  <!-- FT box -->
+                  <rect x="688" y="132" width="96" height="44" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+                  <text x="736" y="152" font-size="13.5" font-weight="800" fill="#166534" text-anchor="middle">FT 变换</text>
+                  <text x="736" y="169" font-size="11.5" fill="#166534" text-anchor="middle">→ 红外谱图</text>
+
+                  <!-- Right advantage box -->
+                  <rect x="802" y="12" width="310" height="162" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8"/>
+                  <text x="816" y="36" font-size="14.5" font-weight="800" fill="#92400e">FTIR 三大优势 + 仪设思考题</text>
+                  <text x="816" y="60" font-size="13" font-weight="700" fill="#27221f">① 快：全谱扫描 &lt; 1 s（可联 GC-IR）</text>
+                  <text x="816" y="83" font-size="13" font-weight="700" fill="#27221f">② 灵：无狭缝光通量大，信噪比高</text>
+                  <text x="816" y="106" font-size="13" font-weight="700" fill="#27221f">③ 准：激光校准程差，波数极准</text>
+                  <text x="816" y="132" font-size="12.5" font-weight="800" fill="#b91c1c">• 色散 IR 单色器放样品后防热分解</text>
+                  <text x="816" y="154" font-size="12.5" font-weight="700" fill="#7c4d35">• 压片 KBr:样≈100:1，粒度 &lt;2 μm</text>
+                </svg>
+              </div>
+
+              <div class="panel reveal" data-step-min="1" data-focus-id="compare" style="padding:12px 16px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <strong style="font-size:18px;color:var(--rust);">期末必考简答：红外吸收（IR）vs 激光拉曼（Raman）互斥对照</strong>
+                  <span class="badge-ok" style="font-size:14px;">拉曼：非弹性散射（斯托克斯线 ν₀−ν₁）</span>
+                </div>
+                <table class="stage-table" style="font-size:15px;">
+                  <thead>
+                    <tr><th style="width:17%;">对比维度</th><th style="width:41%;">红外吸收光谱（IR）</th><th style="width:42%;">激光拉曼光谱（Raman）</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>活性条件</strong></td><td>振动伴随 <strong style="color:var(--blue);">偶极矩变化（Δμ ≠ 0）</strong></td><td>振动伴随 <strong style="color:var(--teal);">极化率变化（dα/dr ≠ 0）</strong></td></tr>
+                    <tr><td><strong>擅长基团</strong></td><td>极性基团、不对称振动（O–H, C=O, C–X）</td><td>非极性基团、对称骨架（C=C, C≡C, S–S, C–C）</td></tr>
+                    <tr style="background:var(--amber-soft);"><td><strong>对称中心</strong></td><td colspan="2" style="text-align:center;"><strong>互斥原理：</strong>IR 活性 ↔ 拉曼静默（如 CO<sub>2</sub> 对称伸缩仅拉曼强峰！）— 二者互为补充</td></tr>
+                    <tr class="reveal" data-step-min="2" style="background:var(--green-soft);"><td><strong>水与生物样</strong></td><td style="color:var(--crimson);font-weight:700;">水强吸收且腐蚀 KBr 盐窗（禁水）</td><td style="color:var(--green);font-weight:800;">水的拉曼散射极弱 → 极适水溶液与生物大分子！</td></tr>
+                    <tr class="reveal" data-step-min="2"><td><strong>定量关系</strong></td><td>A = εbc（<strong>对数关系</strong>，不适微量）</td><td><strong>I = Kc（线性正比）</strong>；SERS 增强 10<sup>3</sup>–10<sup>6</sup></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="subtitle-bar" id="subtitle-bar">
+          <div class="subtitle-box" id="subtitle-text">点击下方「播放」开始动态精讲</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapters chrome-only" id="chapters" aria-label="分镜章节导航"></div>
+
+    <div class="controls chrome-only">
+      <div class="scrubber-row">
+        <label for="scrubber" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);">播放进度</label>
+        <span class="time-label" id="time-now">00:00</span>
+        <input type="range" class="scrubber" id="scrubber" min="0" max="100" step="0.1" value="0" aria-valuetext="00:00 / 00:00">
+        <span class="time-label" id="time-total">00:00</span>
+      </div>
+      <div class="ctrl-btns">
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" id="btn-play">▶ 播放</button>
+          <button type="button" class="btn" id="btn-prev">⏮ 上一节</button>
+          <button type="button" class="btn" id="btn-next">⏭ 下一节</button>
+          <button type="button" class="btn" id="btn-restart">↺ 重播</button>
+        </div>
+        <div class="btn-group">
+          <label for="speed-sel" style="font-size:0.84rem;color:var(--ink-soft);font-weight:700;">倍速</label>
+          <select id="speed-sel" class="btn"><option value="0.75">0.75×</option><option value="1" selected>1.0×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>
+          <button type="button" class="btn" id="btn-sub">字幕：开</button>
+          <button type="button" class="btn" id="btn-mute">🔊 声音：开</button>
+          <a class="btn btn-rust" href="spectra-lab.html">三大谱图解析馆 →</a>
+        </div>
+      </div>
+    </div>
+
+        <nav class="episode-nav chrome-only" aria-label="微课剧集导航" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 6px;">
+      <a class="btn" href="lesson-ch06-luminescence.html">← 上一集：Ch6 分子发光</a>
+      <a class="btn" href="index.html#micro-lessons">☰ 全部微课目录</a>
+      <a class="btn" href="lesson-ch08-nmr.html">下一集：Ch8 核磁共振 NMR →</a>
+    </nav>
+    <div class="source-note chrome-only" id="source-note"></div>
+  </div>
+
+  <audio id="lesson-audio" preload="auto"></audio>
+  <script src="assets/lessons/ch07-ir/timeline-data.js"></script>
+  <script src="assets/lessons/player.js"></script>
+</body>
+</html>

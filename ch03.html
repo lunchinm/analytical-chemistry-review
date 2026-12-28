@@ -31,7 +31,15 @@
       <strong>一句话主线：</strong>原子发射光谱（AES）是“热/电激发气态原子 → 外层电子跳回低能级发光”的元素多组分分析法。考纲死磕四大件：<span class="kp">光谱项 n<sup>2S+1</sup>L<sub>J</sub> 与选择定则</span>、<span class="kp">赛伯-罗马金 I = ac<sup>b</sup>（自吸 b&lt;1）</span>、<span class="kp">ICP 光源三区特性</span>、<span class="kp">内标法 lgR = blgc + lga</span>。
     </div>
     <div class="tldr" style="background:#f0fdfa;border-left-color:#0f766e;">
-      <strong>资料来源说明：</strong>本章讲义以清晰核验的《3AES-学习指导.pdf》及课程提纲为主骨架编撰，已彻底排除原课件 PDF 中的 CMap 乱码页，保证符号与公式零乱码准确可读。
+      <strong>资料来源说明：</strong>本章已按原课件 PDF（共 41 页）画面与《3AES-学习指导.pdf》交叉核验，补回 Na/Mg 四道推导例题、矢量能级图、自蚀 vs 双线判别、CN 氰带波段、背景扣除公式与标准加入法外推等原课件干货。
+    </div>
+    <div class="tldr no-print" style="background:#eff6ff;border-left-color:#1d4ed8;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+      <div><strong>Ch3 全章微课（首轮初学 · SVG 矢量 + edge-tts）：</strong>先看动画把“为什么”打通，再回本页速查复习！</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn btn-teal" href="lesson-spectral-term.html">🎬 3A 光谱项与直觉</a>
+        <a class="btn btn-teal" href="lesson-aes-instrument.html">🎬 3B 强度自吸与 ICP</a>
+        <a class="btn btn-teal" href="lesson-aes-analysis.html">🎬 3C 定性定量与内标</a>
+      </div>
     </div>
 
     <h2>3.1 基本原理、特点与共振线 <span class="tag-key">核心</span></h2>
@@ -42,8 +50,12 @@
       <div class="f-note"><strong>共振线：</strong>高能级直接跃迁回基态发射的谱线。<strong>第一共振线（主共振线）：</strong>第一激发态 → 基态，激发电位最低、发生概率最大、强度最大。</div>
     </div>
 
-    <h2>3.2 光谱项 n<sup>2S+1</sup>L<sub>J</sub>、量子数与选择定则 <span class="tag-must">必考</span></h2>
-    <p><span class="kp">原子能级符号（光谱项）：n<sup>2S+1</sup>L<sub>J</sub>。</span><span class="exp">四个量子数：主量子数 n（1,2,3…，决定能量与离核远近）、角量子数 l（0~n−1 对应 s,p,d,f）、磁量子数 m（0,±1,…,±l）、自旋量子数 m<sub>s</sub>（±1/2）。</span></p>
+    <h2 id="sec-3-2">3.2 光谱项 n<sup>2S+1</sup>L<sub>J</sub>、量子数与选择定则 <span class="tag-must">必考</span></h2>
+    <div class="tldr no-print" style="background:#eff6ff;border-left-color:#1d4ed8;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+      <div><strong>第一次学没看懂？</strong>先看动态精讲把「排布式 → 裂分 → 能级图 → 选择定则」逐帧走一遍，再回本页速查表温故知新。</div>
+      <a class="btn btn-teal" href="lesson-spectral-term.html">🎬 打开动态精讲（语音 + SVG 动画）</a>
+    </div>
+    <p><span class="kp">原子能级符号（光谱项）：n<sup>2S+1</sup>L<sub>J</sub>。</span><span class="exp">四个量子数：主量子数 n（1,2,3…，决定能量与离核远近）、角量子数 l（0~n−1 对应 s,p,d,f）、磁量子数 m（0,±1,…,±l，决定空间取向）、自旋量子数 m<sub>s</sub>（±1/2）。</span></p>
     <table>
       <thead>
         <tr><th>符号位</th><th>物理含义</th><th>取值与写法提示</th></tr>
@@ -51,23 +63,68 @@
       <tbody>
         <tr><td><span class="kp">n</span></td><td>主量子数（最大/激发电子所在壳层）</td><td>1, 2, 3…</td></tr>
         <tr><td><span class="kp">2S+1</span></td><td>光谱项多重性（S = Σm<sub>s</sub> 为总自旋量子数）</td><td>S=0 单重态(1)；S=1/2 双重态(2)；S=1 三重态(3)</td></tr>
-        <tr><td><span class="kp">L</span></td><td>总角量子数（矢量合成）</td><td>0→S, 1→P, 2→D, 3→F, 4→G</td></tr>
-        <tr><td><span class="kp">J</span></td><td>内量子数（L 与 S 耦合）</td><td>J = L+S, L+S−1, …, |L−S|（如 Na 3p 线：<sup>2</sup>P<sub>3/2</sub>、<sup>2</sup>P<sub>1/2</sub>）</td></tr>
+        <tr><td><span class="kp">L</span></td><td>总角量子数（矢量合成 L = Σl<sub>i</sub>）</td><td>0→S, 1→P, 2→D, 3→F, 4→G</td></tr>
+        <tr><td><span class="kp">J</span></td><td>内量子数（L 与 S 耦合）</td><td>J = L+S, L+S−1, …, |L−S|（L≥S 有 2S+1 个；L≤S 有 2L+1 个）</td></tr>
       </tbody>
     </table>
+    <details class="checkpoint"><summary>展开例题 1 · 钠原子 Na：基态 3<sup>2</sup>S<sub>1/2</sub> 与第一激发态黄双线（原课件 p.10–11 · 对应原卷 Q4）</summary>
+      <div class="cp-answer" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;align-items:center;">
+        <div>
+          <p style="margin:4px 0;"><strong>基态 Na（1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>1</sup>）：</strong>满壳层抵消，只看 3s<sup>1</sup> → n=3，l=0 ⇒ L=0(S)，S=1/2，M=2S+1=2，J=0+1/2=1/2 → <strong>3<sup>2</sup>S<sub>1/2</sub></strong>（简写 <sup>2</sup>S<sub>1/2</sub>）。</p>
+          <p style="margin:8px 0 4px;"><strong>第一激发态 Na*（1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>0</sup>3p<sup>1</sup>）：</strong>n=3，l=1 ⇒ L=1(P)，S=1/2，M=2，<strong>J = 3/2, 1/2</strong> → 裂为 <strong>3<sup>2</sup>P<sub>3/2</sub></strong> 与 <strong>3<sup>2</sup>P<sub>1/2</sub></strong>（原卷 Q4 选 B）。</p>
+          <p style="margin:6px 0 0;font-size:0.9em;color:#374151;">由 ΔE = hc/λ（λ 越短 ΔE 越大）：<strong>3<sup>2</sup>P<sub>3/2</sub> → 3<sup>2</sup>S<sub>1/2</sub></strong> 发射 <strong>588.99 nm (D<sub>2</sub>)</strong>；<strong>3<sup>2</sup>P<sub>1/2</sub> → 3<sup>2</sup>S<sub>1/2</sub></strong> 发射 <strong>589.59 nm (D<sub>1</sub>)</strong>。</p>
+        </div>
+        <svg viewBox="0 0 360 210" width="360" height="210" style="max-width:100%;background:#fffaf0;border:1px solid #d6c8a8;border-radius:8px;justify-self:center;" aria-label="钠原子黄双线能级跃迁图">
+          <defs><marker id="ch3-d2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="ch3-d1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d97706"/></marker></defs>
+          <line x1="34" y1="184" x2="34" y2="20" stroke="#5c534a" stroke-width="2"/><polygon points="34,14 29,24 39,24" fill="#5c534a"/><text x="16" y="28" font-size="12" font-weight="700" fill="#5c534a">E</text>
+          <line x1="72" y1="40" x2="262" y2="40" stroke="#b45309" stroke-width="3.5"/><text x="272" y="45" font-size="15" font-weight="700" fill="#92400e">3²P₃/₂</text>
+          <line x1="72" y1="78" x2="262" y2="78" stroke="#1d4ed8" stroke-width="3.5"/><text x="272" y="83" font-size="15" font-weight="700" fill="#1e40af">3²P₁/₂</text>
+          <line x1="72" y1="170" x2="262" y2="170" stroke="#27221f" stroke-width="4"/><text x="272" y="175" font-size="15" font-weight="700" fill="#27221f">3²S₁/₂</text>
+          <line x1="126" y1="42" x2="126" y2="164" stroke="#b91c1c" stroke-width="3" marker-end="url(#ch3-d2)"/><text x="126" y="132" font-size="12" font-weight="700" fill="#991b1b" text-anchor="middle">588.99 nm</text>
+          <line x1="212" y1="80" x2="212" y2="164" stroke="#d97706" stroke-width="3" marker-end="url(#ch3-d1)"/><text x="212" y="148" font-size="12" font-weight="700" fill="#92400e" text-anchor="middle">589.59 nm</text>
+          <text x="180" y="198" font-size="11" fill="#5c534a" text-anchor="middle">精细裂分间距放大示意（实际仅差 0.0021 eV）· 发射 ↓</text>
+        </svg>
+      </div>
+    </details>
+    <details class="checkpoint"><summary>展开例题 2 · 镁原子 Mg：基态 3<sup>1</sup>S<sub>0</sub> 与第一激发态单/三重态（原课件 p.11–12）</summary>
+      <div class="cp-answer" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;align-items:center;">
+        <div>
+          <p style="margin:4px 0;"><strong>基态 Mg（3s<sup>2</sup>）：</strong>同轨道泡利不相容 → s<sub>1</sub>=+1/2, s<sub>2</sub>=−1/2 ⇒ S=0, M=1, L=0, J=0 → <strong>3<sup>1</sup>S<sub>0</sub></strong>。</p>
+          <p style="margin:8px 0 4px;"><strong>第一激发态 Mg*（3s<sup>1</sup>3p<sup>1</sup>）：</strong>l<sub>1</sub>=0, l<sub>2</sub>=1 ⇒ L=1(P)，电子分占不同轨道：</p>
+          <ul style="margin:4px 0 4px 18px;padding:0;">
+            <li>反平行（S=0, M=1 单重态）：J=1 → <strong>3<sup>1</sup>P<sub>1</sub></strong>；</li>
+            <li>平行（S=1, M=3 三重态）：J=2,1,0 → <strong>3<sup>3</sup>P<sub>2</sub>、3<sup>3</sup>P<sub>1</sub>、3<sup>3</sup>P<sub>0</sub></strong>。</li>
+          </ul>
+          <p style="margin:6px 0 0;font-size:0.9em;color:#374151;">按洪特规则，三重态能量低于单重态；<strong>3<sup>1</sup>P<sub>1</sub> → 3<sup>1</sup>S<sub>0</sub></strong>（ΔS=0）允许发射，三重态→单重态按严格 LS 耦合判禁阻。</p>
+        </div>
+        <svg viewBox="0 0 360 210" width="360" height="210" style="max-width:100%;background:#fffaf0;border:1px solid #d6c8a8;border-radius:8px;justify-self:center;" aria-label="镁原子单重态与三重态能级图">
+          <defs><marker id="ch3-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker><marker id="ch3-no" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker></defs>
+          <line x1="34" y1="184" x2="34" y2="20" stroke="#5c534a" stroke-width="2"/><polygon points="34,14 29,24 39,24" fill="#5c534a"/><text x="16" y="28" font-size="12" font-weight="700" fill="#5c534a">E</text>
+          <line x1="68" y1="36" x2="162" y2="36" stroke="#1d4ed8" stroke-width="3.5"/><text x="115" y="26" font-size="14" font-weight="700" fill="#1e40af" text-anchor="middle">3¹P₁</text>
+          <line x1="196" y1="78" x2="276" y2="78" stroke="#0f766e" stroke-width="3"/><text x="286" y="83" font-size="13" font-weight="700" fill="#0f766e">3³P₂</text>
+          <line x1="196" y1="96" x2="276" y2="96" stroke="#0f766e" stroke-width="3"/><text x="286" y="101" font-size="13" font-weight="700" fill="#0f766e">3³P₁</text>
+          <line x1="196" y1="114" x2="276" y2="114" stroke="#0f766e" stroke-width="3"/><text x="286" y="119" font-size="13" font-weight="700" fill="#0f766e">3³P₀</text>
+          <line x1="68" y1="170" x2="276" y2="170" stroke="#27221f" stroke-width="4"/><text x="286" y="175" font-size="14" font-weight="700" fill="#27221f">3¹S₀</text>
+          <line x1="115" y1="39" x2="115" y2="164" stroke="#15803d" stroke-width="3" marker-end="url(#ch3-ok)"/><text x="115" y="128" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">ΔS=0 允许</text>
+          <line x1="236" y1="99" x2="236" y2="164" stroke="#b91c1c" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#ch3-no)"/><text x="236" y="150" font-size="11" font-weight="700" fill="#991b1b" text-anchor="middle">ΔS=−1 禁阻</text>
+          <text x="180" y="198" font-size="11" fill="#5c534a" text-anchor="middle">三重态低于单重态；间距放大示意</text>
+        </svg>
+      </div>
+    </details>
     <div class="formula-box">
       <div class="f-eq">光谱选择定则（允许跃迁）：Δn 任意　｜　ΔL = ±1　｜　ΔS = 0　｜　ΔJ = 0, ±1（J=0 → J=0 禁阻）</div>
       <div class="f-note">即 S↔P、P↔D、D↔F 允许；单重态只跃迁到单重态、三重态只跃迁到三重态。</div>
     </div>
     <blockquote>易错提醒（原卷 Q3 洪特规则排坑）：基态电子排布必须遵循<strong>洪特规则</strong>——简并轨道先各填一个自旋平行电子，再成对。例如 Fe 外层 3d<sup>6</sup>4s<sup>2</sup> 为 3d：(↑↓)(↑)(↑)(↑)(↑)，4s：(↑↓)，含 4 个未成对电子。</blockquote>
 
-    <h2>3.3 谱线强度、自吸与自蚀 <span class="tag-must">必考</span></h2>
+    <h2 id="sec-3-3">3.3 谱线强度、自吸与自蚀 <span class="tag-must">必考</span></h2>
     <div class="formula-box">
       <div class="f-eq">I<sub>i</sub> = N<sub>i</sub> A<sub>i</sub> hν<sub>i</sub>　　其中　N<sub>i</sub> = N<sub>0</sub> (g<sub>i</sub> / g<sub>0</sub>) exp(−E<sub>i</sub> / kT)</div>
       <div class="f-note">I<sub>i</sub> 与统计权重比 g<sub>i</sub>/g<sub>0</sub>、跃迁概率 A<sub>i</sub>、基态原子数 N<sub>0</sub>（∝浓度 c）成正比；与激发电位 E<sub>i</sub> 呈负指数关系；随温度 T 升高先增后因电离加剧使原子线减弱、离子线增强。</div>
     </div>
     <p><span class="kp">自吸（Self-absorption）：</span><span class="exp">等离子体/弧焰中心高温区发射的特征辐射穿过边缘低温区时，被边缘处同类基态原子吸收，导致谱线中心强度减弱、灵敏度与准确度下降。浓度越大、弧层越厚，自吸越严重。</span></p>
     <p><span class="kp">自蚀（Self-reversal）：</span><span class="exp">自吸极度严重时，谱线中心辐射几乎被完全吸收，只剩两侧边缘形成“凹陷双峰”的现象。</span></p>
+    <blockquote>原课件 p.15 思考题：如何分辨「自蚀」与「光谱双线」？——<strong>将样品稀释</strong>！自蚀随浓度降低凹陷填平变回单峰；光谱双线源于原子能级裂分，稀释后依然是两条线。</blockquote>
 
     <h2>3.4 四类激发光源与 ICP 三区特性 <span class="tag-must">必考</span></h2>
     <table>
@@ -75,24 +132,25 @@
         <tr><th>激发光源</th><th>温度 / 特征</th><th>优点</th><th>缺点 / 典型适用</th></tr>
       </thead>
       <tbody>
-        <tr><td><span class="kp">直流电弧</span></td><td>4000～7000 K，电极头热</td><td>灵敏度高、检出限低，蒸发原子化能力强</td><td>放电不稳、重现性差、弧层厚易自吸、有氰带干扰；适定性及难熔痕量</td></tr>
+        <tr><td><span class="kp">直流电弧</span></td><td>4000～7000 K，电极头热</td><td>灵敏度高、检出限低，蒸发原子化能力强</td><td>放电不稳、重现性差、弧层厚易自吸、石墨有 <strong>CN 氰带干扰（358.4–421.6 nm）</strong>；适定性及难熔痕量</td></tr>
         <tr><td><span class="kp">交流电弧</span></td><td>间歇放电，平均电流小</td><td>弧温较高、激发能力强、稳定性优于直流</td><td>灵敏度低于直流；常用于金属/合金中低含量定量</td></tr>
         <tr><td><span class="kp">高压电容火花</span></td><td>&gt;10 000 K 瞬时高密度</td><td>放电稳、重现性好，可激发高电位原子线/离子线</td><td>电极冷蒸发弱、灵敏度差；适难激发、高含量及低熔点易挥发物</td></tr>
         <tr><td><span class="kp">电感耦合等离子体 (ICP)</span></td><td>氩气惰性工作气；三区温度梯度</td><td>灵敏度极高(10<sup>−5</sup>~10<sup>−1</sup> μg/mL)、RSD≤1%、<span class="kp">自吸小</span>、线性宽(4~6 数量级)、多元素同时测</td><td>氩气耗量大、购置维护贵；对气体与部分非金属灵敏度偏低</td></tr>
       </tbody>
     </table>
-    <p><span class="kp">ICP 焰炬三区必背：</span><span class="exp">① <strong>焰心区</strong>（~10 000 K，白色发亮，预热蒸发，背景强）；② <strong>内焰区</strong>（6 000～8 000 K，原子化与激发，背景低，<strong>最佳测光区</strong>）；③ <strong>尾焰区</strong>（&lt;6 000 K，温度低、复合反应区）。工作气选<strong>氩气（Ar）</strong>的原因：惰性单原子气体、不形成分子带、不额外消耗离解能、背景光谱简单。</span></p>
+    <p><span class="kp">ICP 焰炬三区必背：</span><span class="exp">① <strong>焰心区</strong>（~10 000 K，白色发亮，预热蒸发，背景强）；② <strong>内焰区</strong>（6 000～8 000 K，线圈上方 10–20 mm，原子化与激发，背景低，<strong>最佳测光区</strong>）；③ <strong>尾焰区</strong>（&lt;6 000 K，温度低、复合反应区）。<strong>三层同心石英管：</strong>外管切向 Ar 冷却、中管 Ar 维持、内管（1–2 mm）载气带气溶胶；靠<strong>趋肤效应</strong>实现外热内通道进样、自吸小、碱金属电离干扰小。工作气选<strong>氩气（Ar）</strong>：惰性单原子气体、背景光谱简单。</span></p>
 
     <h2>3.5 分光、检测与仪器的四大类型 <span class="tag-freq">高频</span></h2>
     <ul>
       <li><span class="kp">中阶梯光栅（Echelle Grating）：</span><span class="exp">刻痕密度低但刻槽深，利用高级次和大衍射角获得极高分辨率与色散率，搭配棱镜交叉色散形成二维光谱图投射到 CCD/CID 上，仪器紧凑、无移动部件。</span></li>
-      <li><span class="kp">检测方式：</span><span class="exp">目视法（可见半定量）→ 摄谱法（感光板黑度 S = lg(i<sub>0</sub>/i)，用乳剂特性曲线 BC 线性段定量；繁琐线性窄）→ 光电法（PMT/CCD/CID，准确线性宽）。</span></li>
-      <li><span class="kp">四类仪器：</span><span class="exp">摄谱仪、多道直读光谱仪（固定多狭缝+多 PMT，元素受限）、单道扫描光谱仪（灵活但不能同时测）、<strong>全谱直读光谱仪</strong>（ICP + 中阶梯光栅 + CCD/CID，当前高端主流）。</span></li>
+      <li><span class="kp">检测方式：</span><span class="exp">目视法（可见半定量）→ 摄谱法（感光板黑度 S = lg(i<sub>0</sub>/i)，用乳剂特性曲线 BC 线性段定量；繁琐线性窄）→ 光电法（PMT ~1000 V 放大 10<sup>5</sup>–10<sup>8</sup> 倍；CID 28×28 mm 芯片集成 26 万像元，覆盖 165–800 nm）。</span></li>
+      <li><span class="kp">四类仪器：</span><span class="exp">摄谱仪、多道直读光谱仪（固定多狭缝+多 PMT，可达 70 道，元素受限；可改进为 <strong>n+1 型</strong>）、单道扫描光谱仪（灵活但不能同时测）、<strong>全谱直读光谱仪</strong>（ICP + 中阶梯光栅 + CCD/CID，1 mL 1 min 测 70 元素，RSD≈0.5%）。</span></li>
     </ul>
 
-    <h2>3.6 定性、半定量与定量分析（赛伯-罗马金 + 内标法） <span class="tag-must">必考</span></h2>
+    <h2 id="sec-3-6">3.6 定性、半定量与定量分析（背景扣除 + 赛伯-罗马金 + 内标法） <span class="tag-must">必考</span></h2>
     <ul>
-      <li><span class="kp">定性关键概念：</span><span class="exp"><strong>灵敏线</strong>（激发电位低、强度大，多为共振线）；<strong>最后线</strong>（浓度降至最低时最后消失的谱线，即最灵敏线）；确认一种元素须同时检出 <strong>2 条以上</strong>灵敏线。<strong>铁光谱比较法：</strong>因铁谱线多、间距小、波长精确且易得，常作为定性波长标尺。</span></li>
+      <li><span class="kp">定性关键概念：</span><span class="exp"><strong>灵敏线</strong>（激发电位低、强度大，多为共振线）；<strong>最后线</strong>（浓度降至最低时最后消失的谱线，即最灵敏线）；确认一种元素须同时检出 <strong>2 条以上</strong>灵敏线。<strong>铁光谱比较法：</strong>纯铁易得、铁谱线多而匀、波长精确，是天然标尺；摄谱时用<strong>哈特曼光阑</strong>将空白/铁谱/试样并排露于同板，复杂样可用<strong>分段曝光法</strong>（5 A → 10 A）。</span></li>
+      <li><span class="kp">背景扣除（p.32–33）：</span><span class="exp">在谱线两侧测背景 I<sub>b</sub> 取平均，以背景为内标：<code>lgR = lg(I<sub>l</sub>/I<sub>b</sub>) = lg(I<sub>l+b</sub>/I<sub>b</sub> − 1)</code>。非光谱干扰（基体效应）可用<strong>光谱缓冲剂</strong>（统一蒸发激发条件）与<strong>光谱载体</strong>（分馏促进待测蒸发）抑制。</span></li>
       <li><span class="kp">半定量：</span><span class="exp">谱线黑度比较法、谱线呈现法。</span></li>
     </ul>
     <div class="formula-box">
@@ -100,8 +158,8 @@
       <div class="f-note">a 与试样组成、蒸发及激发过程有关；<strong>b 为自吸系数</strong>（低浓度无自吸时 b = 1；随浓度增大自吸出现时 b &lt; 1，工作曲线向横轴弯曲）。</div>
     </div>
     <div class="formula-box">
-      <div class="f-eq">内标法基本公式：R = I / I<sub>0</sub>　→　lg R = b lg c + lg a（综合常数）</div>
-      <div class="f-note">通过测待测分析线 I 与内标线 I<sub>0</sub> 的<strong>相对强度比 R</strong>，抵消光源波动、蒸发不稳及感光板波动。定量常用标准曲线法与标准加入法。</div>
+      <div class="f-eq">内标法基本公式：R = I / I<sub>0</sub>　→　lg R = b lg c + lg A（综合常数）</div>
+      <div class="f-note">通过测待测分析线 I 与内标线 I<sub>0</sub> 的<strong>相对强度比 R</strong>，抵消光源波动、蒸发不稳及感光板波动。<strong>标准曲线法：</strong>ICP 用 lgR–lgc（摄谱法用 ΔS = γlgR = γblgc + γlgA，≥3 个标样点）；<strong>标准加入法（无合适内标）：</strong>b=1 时 R = A(c<sub>x</sub> + c<sub>i</sub>)，外推至 R=0 得 |截距| = c<sub>x</sub>。</div>
     </div>
     <p><span class="kp">内标元素与“分析线对”选择五原则：</span><span class="exp">① 内标元素含量固定已知（基体主元素或外加固定量）；② 蒸发性质与待测元素相近；③ 两线波长邻近、无干扰且自吸小；④ <strong>同为原子线对或同为离子线对</strong>；⑤ 激发电位（若为离子线还需电离电位）相近。</span></p>
 

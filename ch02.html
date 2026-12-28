@@ -30,6 +30,10 @@
     <div class="tldr">
       <strong>一句话主线：</strong>整本仪器分析的“光学总地基”——用 <span class="kp">E = hν = hc/λ = hcσ</span> 把电磁波谱和能级跃迁串起来，搞懂<span class="kp">原子线光谱 vs 分子带光谱</span>，认清光谱仪五单元（光源→样品→分光→检测→数据处理），尤其会算<span class="kp">光栅分辨率 R = KN = Klb</span> 和单位换算。
     </div>
+    <div class="tldr no-print" style="background:#eff6ff;border-left-color:#1d4ed8;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+      <div><strong>Ch2 动态微课（首轮初学 · SVG 矢量 + edge-tts）：</strong>先看 5 分钟动画把电磁波谱、线/带/连续光谱、光栅色散分辨率与噪声信噪比一次打通！</div>
+      <a class="btn btn-teal" href="lesson-ch02-optics.html">🎬 打开 Ch2 动态精讲</a>
+    </div>
 
     <h2>2.1 绪论速览：化学分析 vs 仪器分析 <span class="tag-info">基础</span></h2>
     <p><span class="kp">分析化学分为化学分析与仪器分析两大部分。</span><span class="exp">化学分析靠化学反应与计量关系，相对误差通常 &lt;0.3%，适合常量和主成分；仪器分析靠物质的物理与物理化学参数，分为电化学、光学、色谱、其他（质谱/热分析等）四大类。</span></p>
@@ -49,7 +53,7 @@
     <h2>2.2 电磁辐射、波谱分区与相互作用 <span class="tag-must">必考</span></h2>
     <p><span class="kp">电磁辐射具有波粒二象性：</span><span class="exp">波动性体现在干涉、衍射、反射、折射、偏振；粒子性体现在光电效应、发射与吸收。</span></p>
     <div class="formula-box">
-      <div class="f-eq">ν = c / λ　　σ = 1 / λ = ν / c　　E = hν = hc / λ = hcσ</div>
+      <div class="f-eq">ν = c / λ　　σ = 1 / λ = ν / c　　E = hν = hc / λ = hcσ　　光子动量：p = h / λ</div>
       <div class="f-note">光速 c = 2.998×10<sup>8</sup> m/s = 2.998×10<sup>10</sup> cm/s；普朗克常量 h = 6.626×10<sup>−34</sup> J·s；1 eV = 1.602×10<sup>−19</sup> J；波数 σ 常用单位 cm<sup>−1</sup>（注意 λ 须先换算成 cm！）。</div>
     </div>
     <table>
@@ -83,19 +87,7 @@
     <blockquote>易错提醒：连续光谱来自黑体辐射（如卤钨灯、硅碳棒），既能作光源，也是光谱分析里的背景干扰来源；荧光/磷光本质上属于<strong>光致发光</strong>的发射光谱。</blockquote>
 
     <h2>2.4 光谱分析仪器的五大基本单元 <span class="tag-freq">高频</span></h2>
-    <p><span class="kp">通用流程：光源 → 样品系统 → 分光系统 → 检测器 → 数据处理与显示系统。</span><span class="exp"><strong>注意各仪器的关键排布差异：</strong>UV-Vis 单色器在<strong>样品池前</strong>（防复合光分解样品）；AAS 与色散型 IR 单色器在<strong>原子化器/样品池后</strong>（挡火焰直流/热辐射）；分子荧光与 AFS 为<strong>90° 直角光路 + 双单色器</strong>（避强激发光直射）；FTIR 用 Michelson 干涉仪取代传统狭缝与光栅。</span></p>
-    <table>
-      <thead>
-        <tr><th>单元（顺序）</th><th>核心作用</th><th>关键注意点</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><span class="kp">1. 光源</span></td><td>提供稳定、足够强度的特征光或连续光</td><td>AES 激发源兼光源；CL 化学发光<strong>无光源</strong></td></tr>
-        <tr><td><span class="kp">2. 样品系统</span></td><td>承载试样并使光与待测物发生相互作用</td><td>UV-Vis 紫外用石英；IR 用 NaCl/KBr 禁水；荧光须四壁透明</td></tr>
-        <tr><td><span class="kp">3. 分光系统</span></td><td>把复合光色散为单色光（狭缝→准直镜→色散元件→聚焦镜→出射狭缝）</td><td>光栅均匀线性色散、分辨率优于棱镜；FTIR 为干涉仪</td></tr>
-        <tr><td><span class="kp">4. 检测器</span></td><td>将光信号转换为可测量的电信号</td><td>高能 UV-Vis 用光电/PMT/CCD；低能 IR 用热检测器/MCT</td></tr>
-        <tr><td><span class="kp">5. 数据处理与显示</span></td><td>放大、模数转换、扣背景、积分与谱图输出</td><td>AAS 用交流调制放大屏蔽直流热发射</td></tr>
-      </tbody>
-    </table>
+    <p><span class="kp">通用流程：光源 → 样品系统 → 分光系统 → 检测器 → 数据处理与显示系统。</span><span class="exp">吸收与发射光谱仪中光源与检测器通常在平行光轴上；荧光（包括分子荧光与 AFS）采用 90° 直角光路以避免强激发光直射干扰。</span></p>
     <h3>1）光源：连续光源 vs 线光源</h3>
     <table>
       <thead>
@@ -107,15 +99,18 @@
         <tr><td>连续光源</td><td><span class="kp">氙灯</span>（气体放电）</td><td>200～700 nm（全连续+锐线）</td><td>荧光光度计主流光源</td></tr>
         <tr><td>连续光源</td><td><span class="kp">硅碳棒 / 能斯特灯</span>（1500～2000 K）</td><td>红外区</td><td>色散型 IR</td></tr>
         <tr><td>线光源</td><td><span class="kp">空心阴极灯 (HCL)</span>、汞/钠蒸气灯、激光</td><td>元素特征锐线 / 单色相干光</td><td>AAS、拉曼、荧光</td></tr>
+        <tr><td>脉冲光源</td><td><span class="kp">脉冲氙灯 / 脉冲激光</span>（线/连续光源皆可脉冲化）</td><td>纳秒～微秒级短脉冲</td><td><strong>时间分辨光谱</strong>、荧光/磷光寿命测定</td></tr>
       </tbody>
     </table>
 
     <h3>2）分光系统：棱镜 vs 光栅</h3>
     <p><span class="exp">组成：入射狭缝 → 准直镜（变平行光） → 色散元件（核心） → 聚焦镜 → 出射狭缝（选单色光）。</span></p>
     <div class="formula-box">
-      <div class="f-eq">光栅方程：d(sin α + sin β) = Kλ　　光栅分辨率：R = λ / Δλ = KN = Klb</div>
-      <div class="f-note">d 为光栅常数，K 为光谱级次（K=0 为零级无分光），N = ℓ×b 为刻痕总数（ℓ 为光栅有效宽度 mm，b 为刻痕密度 mm<sup>−1</sup>）；闪耀光栅可将约 80% 能量集中到所需波段。棱镜分辨率 R = mb·(dn/dλ)。</div>
+      <div class="f-eq">光栅方程：d(sin α ± sin β) = nλ　｜　倒线色散率：D<sup>−1</sup> = dλ/dl = d cosβ / (nf) ≈ d / (nf)</div>
+      <div class="f-eq" style="margin-top:6px;">光栅分辨率（瑞利准则）：R = λ̄ / Δλ = nN = nlb　｜　狭缝光谱带宽：W (Å) = D · S × 10<sup>−3</sup></div>
+      <div class="f-note"><strong>符号规则：</strong>入射光与衍射光在法线<strong>同侧取“+”，异侧取“−”</strong>；n（亦作 K）为光谱级次（n=0 零级不分光但光强最大），d 为光栅常数，f 为焦距，β&lt;20° 时 cosβ≈1 呈均匀线性色散；N = l×b 为刻痕总数。<strong>瑞利准则：</strong>一条谱线极大值恰好落在另一条谱线极小值处即为恰好分辨。<strong>闪耀光栅集光机理：</strong>普通光栅零级包络光强最大、高级次迅速变弱；定向闪耀光栅将三角形槽面倾角刻成闪耀角，使单缝衍射主极大偏向所需衍射角方向（θ = −φ），将约 80% 能量集中到目标波段。棱镜分辨率 R = mb·(dn/dλ)。</div>
     </div>
+    <p><span class="kp">狭缝宽度选择四原则：</span><span class="exp">① <strong>定性分析</strong>选窄缝（提分辨率、减邻线干扰）；② <strong>定量分析</strong>选较宽缝（增光通量、提灵敏度与信噪比）；③ 结合样品复杂度与分析目标做条件优化；④ <strong>AAS 谱线稀疏</strong>可比 AES 选更宽狭缝，但背景大时须适当收窄。</span></p>
     <table>
       <thead>
         <tr><th>对比项目</th><th>棱镜</th><th>光栅</th></tr>
@@ -140,6 +135,13 @@
       <a class="btn" href="https://sdbs.db.aist.go.jp/" target="_blank" rel="noopener">🌐 SDBS 有机化合物谱库（日本 AIST）</a>
     </p>
 
+    <details class="checkpoint"><summary>原课件例题 · 光栅 50.0 mm × 1200 条/mm 分辨力与 Fe 三线判据（p.45）</summary>
+      <div class="cp-answer">
+        ① 已知光栅宽度 l = 50.0 mm，刻痕密度 b = 1200 mm<sup>−1</sup>，一级光谱 n = 1：<br>
+        分辨率 <strong>R = nlb = 1 × 50.0 × 1200 = 6.0 × 10<sup>4</sup></strong>；在 600 nm 处最小可分辨波长差 <strong>Δλ = λ/R = 600 / 60000 = 0.010 nm</strong>。<br>
+        ② <strong>经典检验标尺——Fe 三线（310.0671 / 310.0369 / 309.9971 nm）：</strong>最窄间距 Δλ = 310.0671 − 310.0369 = 0.0302 nm，分辨所需最小分辨率 <strong>R<sub>need</sub> = 310 / 0.0302 ≈ 10 265 &gt; 10 000</strong>，因此常用能否分开 Fe 三线检验高分辨光谱仪。
+      </div>
+    </details>
     <details class="checkpoint"><summary>Checkpoint 1 · 光栅分辨率计算（学习指导题 10）</summary>
       <div class="cp-answer">
         已知光栅刻痕密度 b = 2400 mm<sup>−1</sup>，宽度 l = 50 mm，级次 K = 1。<br>

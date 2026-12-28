@@ -30,14 +30,29 @@
     <div class="tldr">
       <strong>一句话主线：</strong>GC 专攻沸点 &lt;500℃、热稳定、相对分子质量 &lt;400 的可挥发物（不挥发可<strong>衍生化</strong>）。期末高频聚焦：<span class="kp">五大系统流程</span>、<span class="kp">TCD/FID/ECD/FPD/NPD 选型对比</span>、<span class="kp">固定液极性选择（相似相溶）</span>、<span class="kp">分离条件优化（柱温/载气/液膜/分流尾吹）</span>。
     </div>
+    <div class="tldr no-print" style="background:#eff6ff;border-left-color:#1d4ed8;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+      <div><strong>Ch14–Ch15 合集动态微课（SVG 矢量 + edge-tts）：</strong>一集对照气相 GC（五大检测器/相似相溶）与高效液相 HPLC（C<sub>18</sub> 反相/键合相简式/梯度洗脱）+ CE！</div>
+      <a class="btn btn-teal" href="lesson-ch14-15-gc-hplc.html">🎬 打开 Ch14–15 GC/HPLC 精讲</a>
+    </div>
 
     <h2>14.1 仪器五大系统流程与固定相极性 <span class="tag-key">核心</span></h2>
     <p><span class="kp">GC 五大系统：</span><span class="exp">① <strong>载气系统</strong>（钢瓶 H<sub>2</sub>/He/N<sub>2</sub>/Ar → 减压稳压阀 → 净化器除水/氧）→ ② <strong>进样系统</strong>（气化室瞬间气化不分解；毛细管常用<strong>分流进样</strong>）→ ③ <strong>分离系统</strong>（色谱柱：填充柱 / 毛细管柱）→ ④ <strong>温控系统</strong>（气化室、柱温箱恒温或程序升温、检测室）→ ⑤ <strong>检测与数据系统</strong>。</span></p>
     <ul>
       <li><span class="kp">固体固定相（气-固吸附 LSC）：</span><span class="exp">硅胶、分子筛、活性炭、多孔聚合物等；适合永久气体和轻烃分离。</span></li>
-      <li><span class="kp">液体固定相（气-液分配 GLC）：</span><span class="exp"><strong>担体</strong>（如硅藻土：<strong>红色</strong>机械强度高、涂非/弱极性高含量液；<strong>白色</strong>吸附弱、涂极性低含量液）+ <strong>固定液</strong>（如非极性 SE-30/OV-1；中极性 OV-17/XE-60；强极性 PEG-20M）。</span></li>
+      <li><span class="kp">液体固定相（气-液分配 GLC）：</span><span class="exp"><strong>担体</strong>（如硅藻土：<strong>红色</strong>机械强度高、涂非/弱极性高含量液；<strong>白色</strong>吸附弱、涂极性低含量液；<strong>担体钝化三法：酸洗法、碱洗法、硅烷化法</strong>封闭表面活性硅羟基消除拖尾）+ <strong>固定液</strong>（非极性 SE-30/OV-1；中极性 OV-17/XE-60；强极性 PEG-20M）。</span></li>
       <li><span class="kp">相对极性标度（5 级）：</span><span class="exp">规定<strong>角鲨烷 P = 0</strong>（非极性）、<strong>β,β′-氧二丙腈 P = 100</strong>（强极性），每 20 分为 1 级。<strong>选择原则（相似相溶）：</strong>① 非极性样 → 非极性液（按<strong>沸点</strong>由低到高出峰）；② 强极性样 → 强极性液（按<strong>极性</strong>出峰）；③ 沸点相近而极性不同（如苯 80.1℃ vs 环己烷 80.7℃）→ 换<strong>强极性固定液</strong>拉大 α！</span></li>
     </ul>
+    <div class="formula-box">
+      <div class="f-eq">气-液选择性根公式：α = K<sub>2</sub> / K<sub>1</sub> = (γ<sub>1</sub> P<sub>1</sub><sup>0</sup>) / (γ<sub>2</sub> P<sub>2</sub><sup>0</sup>)　｜　相对极性：P<sub>x</sub> = 100 − 100 · (q<sub>1</sub> − q<sub>x</sub>) / (q<sub>1</sub> − q<sub>2</sub>)</div>
+      <div class="f-note">P<sup>0</sup> 为纯组分饱和蒸气压，γ 为活度系数；非极性液中 γ<sub>1</sub>≈γ<sub>2</sub> 故按沸点（P<sup>0</sup>）分离，极性液则借改变 γ<sub>1</sub>/γ<sub>2</sub> 分离近沸点异极性物。相对极性标定：q = lg(t<sub>R2</sub>′/t<sub>R1</sub>′)，下标 1 为 β,β′-氧二丙腈（P=100）、2 为角鲨烷（P=0）。</div>
+    </div>
+    <details class="checkpoint"><summary>原课件算例（p.10）· 由正丁烷-丁二烯相对保留值计算固定液相对极性 P<sub>x</sub></summary>
+      <div class="cp-answer">
+        <strong>题干：</strong>在 β,β′-氧二丙腈（q<sub>1</sub>）和角鲨烷（q<sub>2</sub>）上测得正丁烷-丁二烯相对保留值分别为 6.24 和 0.95；若某固定液上二者相对保留值为 1.00，求其相对极性 P<sub>x</sub>。<br>
+        <strong>解：</strong>q<sub>1</sub> = lg(6.24) = 0.7952，q<sub>2</sub> = lg(0.95) = −0.0223，q<sub>x</sub> = lg(1.00) = 0。<br>
+        P<sub>x</sub> = 100 − 100 × (0.7952 − 0) / [0.7952 − (−0.0223)] = 100 − 100 × (0.7952 / 0.8175) = <strong>2.73</strong>（属 +1 级非极性固定液）。
+      </div>
+    </details>
 
     <h2>14.2 五大常用检测器选型对比（必背大表！） <span class="tag-must">必考</span></h2>
     <p><span class="exp">性能指标：<strong>浓度型</strong>（TCD、ECD，响应 ∝ 浓度，单位 mV·mL/mg，<strong>尾吹气会稀释信号！</strong>）；<strong>质量型</strong>（FID、FPD、NPD，响应 ∝ 质量流量，单位 mV·s/g，加尾吹气不影响峰面积反而降低峰展宽）；检出限 <strong>D = 3N / S</strong>。</span></p>
@@ -60,15 +75,14 @@
         <tr><th>操作参数</th><th>选择原则与原因（结合速率理论 H = A + B/u + C·u）</th></tr>
       </thead>
       <tbody>
-        <tr><td><span class="kp">1. 液膜厚度 d<sub>f</sub></span></td><td>液膜薄 → 液相传质阻力 <strong>C<sub>s</sub> ↓</strong>、分析加快、高沸样易出峰；但<strong>柱容量 ↓</strong>（太薄易超载拖尾）</td></tr>
-        <tr><td><span class="kp">2. 填料/担体颗粒 d<sub>p</sub></span></td><td>颗粒细而均匀 → 涡流扩散 <strong>A ↓</strong>、流动相传质 <strong>C<sub>m</sub> ↓</strong>、柱效升高；但柱压降 ↑</td></tr>
-        <tr><td><span class="kp">3. 载气种类与流速 u</span></td><td>低速时 <strong>B/u 主导</strong>，选大分子量低扩散载气（N<sub>2</sub>）；高速时 <strong>C<sub>m</sub>·u 主导</strong>，选高扩散 H<sub>2</sub>/He（曲线平缓，可高速兼顾效率）；通常取略高于 u<sub>opt</sub> 的流速</td></tr>
-        <tr><td><span class="kp">4. 柱温</span></td><td>降温 → K、α ↑ 分离改善，但分析变慢、峰展宽；升温 → 加快出峰但 α 下降；<strong>宽沸程必用程序升温</strong>（防低沸挤堆、高沸拖宽不出）</td></tr>
-        <tr><td><span class="kp">5. 柱长 L 与内径 d<sub>c</sub></span></td><td>柱长增加 R<sub>s</sub> ∝ √L（翻倍时间仅换 1.41 倍分离度，不划算）；内径细 → 径向扩散短、传质快、柱效高但柱容量小</td></tr>
-        <tr><td><span class="kp">6. 进样方式/进样量与尾吹气</span></td><td>气化室须瞬间气化不分解、进样小防超载；毛细管常用<strong>分流进样（20:1～200:1）</strong>，缺点不适 &lt;50 ppm 痕量且有<strong>分流歧视</strong>（宽沸程失真）；质量型（FID）加<strong>尾吹气</strong>减峰宽，浓度型（TCD/ECD）过大会稀释信号</td></tr>
+        <tr><td><span class="kp">担体颗粒 / 液膜厚度</span></td><td>颗粒细而匀 → <strong>A ↓、C<sub>m</sub> ↓</strong>（但柱压 ↑）；液膜薄 → <strong>C<sub>s</sub> ↓</strong>、分析快（但柱容量 ↓）</td></tr>
+        <tr><td><span class="kp">载气种类与流速</span></td><td>低速时 <strong>B/u 主导</strong>，选大分子量载气（N<sub>2</sub>）；高速时 <strong>C<sub>m</sub>·u 主导</strong>，选高扩散 H<sub>2</sub>/He；取最佳流速 u<sub>opt</sub> 附近（略高于 u<sub>opt</sub> 兼顾速度）</td></tr>
+        <tr><td><span class="kp">柱温与双柱补偿</span></td><td>降温 α ↑ 但峰展宽、时间长；<strong>下限</strong>应高于固定液凝固点并保证样气化；<strong>上限绝不可超过固定液最高使用温度</strong>（防流失热分解）。<strong>宽沸程样品必用“程序升温”</strong>，并常配<strong>双柱双气路补偿</strong>（分析柱 + 同规格参比柱差动扣除高温固定液流失基线漂移）</td></tr>
+        <tr><td><span class="kp">柱长与内径</span></td><td>柱长增加 R<sub>s</sub> ∝ √L（翻倍时间换 1.41 倍分离度，不划算）；内径细 → 传质快柱效高</td></tr>
+        <tr><td><span class="kp">进样与分流/尾吹</span></td><td>毛细管柱容量小 → <strong>分流进样（20:1～200:1）</strong>；缺点是不适 &lt;50 ppm 痕量且有<strong>分流歧视</strong>（宽沸程失真）；FID 等质量型宜加<strong>尾吹气</strong></td></tr>
       </tbody>
     </table>
-    <p><span class="kp">毛细管柱对比填充柱：</span><span class="exp">开管型无填料 → <strong>A = 0（Golay 方程）</strong>，阻力小可长至 10～100 m，总塔板数达 <strong>10<sup>4</sup>～10<sup>6</sup></strong>！常见类型：<strong>WCOT</strong>（涂壁开管柱，最常用，1000～4000 塔板/m）、<strong>SCOT</strong>（载体涂渍）、<strong>PLOT</strong>（多孔层吸附开管柱）。</span></p>
+    <p><span class="kp">毛细管柱对比填充柱：</span><span class="exp">开管型无填料 → <strong>A = 0，服从 Golay 方程 <code>H = B/u + (C<sub>g</sub> + C<sub>l</sub>) u</code></strong>，阻力小可长至 10～100 m，总塔板数达 <strong>10<sup>4</sup>～10<sup>6</sup></strong>！常见类型：<strong>WCOT</strong>（涂壁开管柱，最常用，1000～4000 塔板/m）、<strong>SCOT</strong>（载体涂渍）、<strong>PLOT</strong>（多孔层吸附开管柱）。</span></p>
     <blockquote>易错提醒：GC 载气（流动相）几乎是<strong>惰性的</strong>，不与样品发生化学亲和作用，只负责运载——所以 GC 中想改选择性 α 主要靠<strong>换固定液和调柱温</strong>（不像 HPLC 可以靠换流动相配方调 α！）。</blockquote>
 
     <h2>14.4 末页随堂真题（已核验修正顺序）与 Checkpoint</h2>

@@ -30,6 +30,10 @@
     <div class="tldr">
       <strong>一句话主线：</strong>期末 <strong>10 分色谱计算题</strong>的大本营！背透四大公式组：<span class="kp">保留值/K/k/α</span>、<span class="kp">塔板数 N 与有效塔板数 N<sub>eff</sub></span>、<span class="kp">范第姆特方程 H = A + B/u + C·u</span>、<span class="kp">基本分离方程 R<sub>s</sub></span> 及<span class="kp">归一化/内标/外标定量</span>。
     </div>
+    <div class="tldr no-print" style="background:#eff6ff;border-left-color:#1d4ed8;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+      <div><strong>Ch13 动态微课（SVG 矢量 + edge-tts）：</strong>动画走透塔板模型、范第姆特 U 形曲线、R<sub>s</sub> = 1.5 基线分离三旋钮与定量三法算例！</div>
+      <a class="btn btn-teal" href="lesson-ch13-chrom.html">🎬 打开 Ch13 色谱导论精讲</a>
+    </div>
 
     <h2>13.1 色谱四大分类机制与核心术语 <span class="tag-must">必考</span></h2>
     <table>
@@ -44,11 +48,14 @@
       </tbody>
     </table>
     <div class="formula-box">
-      <div class="f-eq">t<sub>R</sub>′ = t<sub>R</sub> − t<sub>M</sub>　｜　k = t<sub>R</sub>′ / t<sub>M</sub> = K · (V<sub>s</sub> / V<sub>M</sub>) = K / β　｜　α = K<sub>2</sub>/K<sub>1</sub> = k<sub>2</sub>/k<sub>1</sub> = t<sub>R2</sub>′/t<sub>R1</sub>′ (α &gt; 1)</div>
-      <div class="f-note">死体积 V<sub>M</sub> = t<sub>M</sub>·F<sub>c</sub>；调整保留体积 V<sub>R</sub>′ = t<sub>R</sub>′·F<sub>c</sub>；<strong>K 为分配系数</strong>（c<sub>s</sub>/c<sub>M</sub>，仅取决于组分/固定相/温度）；<strong>k 为容量因子/分配比</strong>（质量比 m<sub>s</sub>/m<sub>M</sub>，最佳 1～10）；<strong>α 为相对保留值/选择性因子</strong>（判断能否分开的前提，α=1 永远分不开！）。保留指数 I（Kovats）用相邻正构烷烃标定，重现性极好。</div>
+      <div class="f-eq">u = L / t<sub>M</sub>　｜　t<sub>R</sub>′ = t<sub>R</sub> − t<sub>M</sub>　｜　k = t<sub>R</sub>′ / t<sub>M</sub> = K · (V<sub>s</sub> / V<sub>M</sub>)　｜　R<sub>f</sub> = u<sub>x</sub> / u = 1 / (1 + k)</div>
+      <div class="f-eq" style="margin-top:6px;">α = K<sub>2</sub> / K<sub>1</sub> = k<sub>2</sub> / k<sub>1</sub> = t<sub>R2</sub>′ / t<sub>R1</sub>′ (α &gt; 1)　｜　W<sub>1/2</sub> = 2.354 σ　（W = 4σ = 1.699 W<sub>1/2</sub>）</div>
+      <div class="f-note">死体积 V<sub>M</sub> = t<sub>M</sub>·F<sub>c</sub>；调整保留体积 V<sub>R</sub>′ = t<sub>R</sub>′·F<sub>c</sub>；<strong>K 为分配系数</strong>（c<sub>s</sub>/c<sub>M</sub>，仅取决于组分/固定相/温度）；<strong>k 为容量因子/分配比</strong>（质量比 m<sub>s</sub>/m<sub>M</sub>，最佳 1～10）；<strong>α 为相对保留值/选择性因子</strong>（α=1 永远分不开！）。保留指数 I（Kováts）用相邻正构烷烃标定，公式 <code>I<sub>x</sub> = 100 [ n + (lg t<sub>Rx</sub>′ − lg t<sub>Rn</sub>′) / (lg t<sub>R(n+1)</sub>′ − lg t<sub>Rn</sub>′) ]</code>。</div>
     </div>
+    <blockquote><strong>⚠️ 相比 β 符号定义高危防坑（课件 p.10 vs 教材）：</strong>物理关系恒为 <strong>k = K · (V<sub>s</sub> / V<sub>M</sub>)</strong>！主流教材将相比定义为 <strong>β = V<sub>M</sub> / V<sub>s</sub></strong>（故写 <code>k = K / β</code>），但<strong>原课件 p.10 将 V<sub>s</sub> / V<sub>M</sub> 记为 β</strong>（写作 <code>k = K β</code>）！做题时千万先核对题干给的是“固定相/流动相体积比”还是“流动相/固定相体积比”，记牢 <strong>k = K · V<sub>s</sub> / V<sub>M</sub></strong> 绝不背反！</blockquote>
 
-    <h2>13.2 塔板理论（热力学）：公式、意义与局限 <span class="tag-must">必考</span></h2>
+    <h2>13.2 塔板理论（热力学）：四假定、公式、意义与局限 <span class="tag-must">必考</span></h2>
+    <p><span class="kp">塔板理论四大假定：</span><span class="exp">① 色谱柱由 n 块完全相同的理论塔板组成（板高 H = L/n）；② 溶质在每块塔板上的分配系数 K 相同且为常数；③ 溶质在每块塔板两相间<strong>瞬时达平衡</strong>；④ 塔板间不连续，流动相以脉冲式逐板推进（忽略纵向扩散）。</span></p>
     <div class="formula-box">
       <div class="f-eq">N = 16 (t<sub>R</sub> / W)<sup>2</sup> = 5.54 (t<sub>R</sub> / W<sub>1/2</sub>)<sup>2</sup>　｜　N<sub>eff</sub> = 16 (t<sub>R</sub>′ / W)<sup>2</sup> = N · [k / (k + 1)]<sup>2</sup>　｜　H = L / N</div>
       <div class="f-note">W 为峰底宽，W<sub>1/2</sub> 为半峰宽（W = 1.699 W<sub>1/2</sub> ≈ 4σ）。柱长 L 一定时，<strong>N 越大、H 越小 → 柱效越高、色谱峰越窄越高</strong>（C<sub>max</sub> ∝ √N）。<strong>局限：</strong>塔板理论是静态平衡假说，<strong>不能解释为什么 H 随流速 u 变化，也未指明如何减小 H 的动力学途径</strong>。</div>
@@ -56,8 +63,9 @@
 
     <h2>13.3 速率理论（动力学）：范第姆特方程 H = A + B/u + C·u <span class="tag-must">必考</span></h2>
     <div class="formula-box">
-      <div class="f-eq">气相填充柱 Van Deemter：H = A + B / u + (C<sub>s</sub> + C<sub>m</sub>) u　　｜　　毛细管 GC (Golay)：A = 0</div>
-      <div class="f-note">对 u 求导得最佳流速 <strong>u<sub>opt</sub> = √(B / C)</strong>，最小塔板高度 <strong>H<sub>min</sub> = A + 2√(BC)</strong>。</div>
+      <div class="f-eq">气相填充柱 Van Deemter：H = A + B / u + (C<sub>s</sub> + C<sub>m</sub>) u　｜　毛细管 GC (Golay)：A = 0</div>
+      <div class="f-eq" style="margin-top:6px;">展开式：H = 2λd<sub>p</sub> + (2γD<sub>m</sub>)/u + [ (8/π<sup>2</sup>)·(k/(1+k)<sup>2</sup>)·(d<sub>f</sub><sup>2</sup>/D<sub>s</sub>) + (ωd<sub>p</sub><sup>2</sup>/D<sub>m</sub>) ] u　（液相另增滞留流动相项 + C<sub>sm</sub>u）</div>
+      <div class="f-note">对 u 求导得最佳流速 <strong>u<sub>opt</sub> = √(B / C)</strong>，最小塔板高度 <strong>H<sub>min</sub> = A + 2√(BC)</strong>；u &lt; u<sub>opt</sub> 时 B/u 主导，u &gt; u<sub>opt</sub> 时 C·u 主导。</div>
     </div>
     <table>
       <thead>
@@ -73,7 +81,8 @@
     <h2>13.4 分离度 R<sub>s</sub> 与色谱基本分离方程 <span class="tag-must">10分计算核心</span></h2>
     <div class="formula-box">
       <div class="f-eq">R<sub>s</sub> = 2(t<sub>R2</sub> − t<sub>R1</sub>) / (W<sub>1</sub> + W<sub>2</sub>) = (√N / 4) · [(α − 1) / α] · [k<sub>2</sub> / (1 + k<sub>2</sub>)]</div>
-      <div class="f-note"><strong>三因素拆分：</strong>柱效项（√N，柱长加倍 R<sub>s</sub> 仅增 √2 倍）× 选择性项（<strong>最有效！换固定相或调流动相</strong>）× 容量因子项（控 k 在 2～10 最经济）。判据：R<sub>s</sub>=1.0（重叠 ~2%）；<strong>R<sub>s</sub> ≥ 1.5 为完全基线分离（99.7%）</strong>。<br>所需塔板数：<strong>N = 16 R<sub>s</sub><sup>2</sup> · [α / (α − 1)]<sup>2</sup> · [(k<sub>2</sub> + 1) / k<sub>2</sub>]<sup>2</sup></strong>。</div>
+      <div class="f-eq" style="margin-top:6px;">分离速度（时间）方程：t<sub>R2</sub> = 16 R<sub>s</sub><sup>2</sup> · (H / u) · [ α / (α − 1) ]<sup>2</sup> · [ (1 + k<sub>2</sub>)<sup>3</sup> / k<sub>2</sub><sup>2</sup> ]</div>
+      <div class="f-note"><strong>三因素拆分：</strong>柱效项（√N，柱长加倍 R<sub>s</sub> 仅增 √2 倍）× 选择性项（<strong>最有效！换固定相或调流动相</strong>）× 容量因子项（控 k 在 2～10 最经济，由 t<sub>R2</sub> 求导得 <strong>k<sub>2</sub> = 2 时分析时间最短</strong>）。判据：R<sub>s</sub>=1.0（分离 98%）；<strong>R<sub>s</sub> ≥ 1.5 为完全基线分离（99.7%）</strong>。<br>所需塔板数：<strong>N = 16 R<sub>s</sub><sup>2</sup> · [α / (α − 1)]<sup>2</sup> · [(k<sub>2</sub> + 1) / k<sub>2</sub>]<sup>2</sup></strong>。</div>
     </div>
 
     <h2>13.5 定量分析：校正因子与三大方法（含甲酯化真题！） <span class="tag-must">必考计算</span></h2>
@@ -92,24 +101,40 @@
       </tbody>
     </table>
 
-    <h3>色谱定性分析（提纲第 6 条） <span class="tag-freq">高频</span></h3>
-    <p><span class="exp">色谱法本质上主要用于分离而非独立结构鉴定，但在固定色谱条件下可借保留值与标准物质对照实现可靠初判：</span></p>
-    <ul>
-      <li><span class="kp">保留时间对照法（已知物对照）：</span><span class="exp">相同色谱系统与操作条件下，对比未知峰与标准品的保留时间 t<sub>R</sub>（或相对保留值 r<sub>i,s</sub>），一致则可初步认定为同一物质；若向样品中加入标准品后峰高增大而无新峰，可进一步佐证。</span></li>
-      <li><span class="kp">变条件复核（防共洗脱误判）：</span><span class="exp">更换固定相/色谱柱、改变流动相组成或柱温后，若未知峰与标准品 t<sub>R</sub> 仍保持一致，定性可靠性大幅提高。</span></li>
-      <li><span class="kp">Kováts 保留指数（I）定性法：</span><span class="exp">以正构烷烃 H(CH<sub>2</sub>)<sub>n</sub>H 为统一标尺，规定其保留指数 <strong>I = 100n</strong>（如正己烷 I=600、正辛烷 I=800）。用紧邻未知物 x 前后的两个正构烷烃（碳数 n、n+1）标定，可抵消柱温/流速微小波动并与文献值对照：</span></li>
-    </ul>
-    <div class="formula-box">
-      <div class="f-eq">I = 100 × [ n + (lg t<sub>R</sub>′<sub>(x)</sub> − lg t<sub>R</sub>′<sub>(n)</sub>) / (lg t<sub>R</sub>′<sub>(n+1)</sub> − lg t<sub>R</sub>′<sub>(n)</sub>) ]</div>
-      <div class="f-note">满足 t<sub>R</sub>′<sub>(n)</sub> &lt; t<sub>R</sub>′<sub>(x)</sub> &lt; t<sub>R</sub>′<sub>(n+1)</sub>；同系物相邻两成员的保留指数通常相差 100（正构烷烃即 ΔI = 100）。</div>
-    </div>
-    <details class="checkpoint"><summary>Checkpoint 6 · 色谱定性为何不能只靠单根柱子上的 t<sub>R</sub>？如何用 Kováts 保留指数提高可比性？</summary>
+    <h2>13.6 课件真实计算例题与 4 大 10 分母题 Checkpoint</h2>
+    <details class="checkpoint"><summary>10 分母题 1 · Kováts 保留指数计算与同系物判别（课件 p.11 原题）</summary>
       <div class="cp-answer">
-        不同物质在特定色谱柱上可能发生<strong>共洗脱（t<sub>R</sub> 相同）</strong>造成误判；因此须结合<strong>加标增峰 + 变条件复核</strong>（换极性不同的柱子/调流动相或柱温），或联用 MS/IR 确证。<strong>Kováts 保留指数 I</strong> 利用相邻正构烷烃（I=100n）对数插值标定，消除了操作参数差异，可直接查文献对照。
+        <strong>题干：</strong>A 与相邻两正构烷烃的调整保留时间 t<sub>R</sub>′ 分别为 10、11、12 min，最先流出正构烷烃 I = 800（正辛烷，n=8），组分 B 的 I<sub>B</sub> = 882.3。求 I<sub>A</sub> 并判断 A、B 能否为同系物。<br>
+        <strong>解：</strong>I<sub>A</sub> = 100 × [ 8 + (lg 11 − lg 10) / (lg 12 − lg 10) ] = 100 × [ 8 + 0.04139 / 0.07918 ] = <strong>852.3</strong>。<br>
+        因同系物每增减一个 –CH<sub>2</sub>– 保留指数差约 100 单位，而 I<sub>B</sub> − I<sub>A</sub> = 882.3 − 852.3 = 30 ≠ 100，故 <strong>A 与 B 不可能是同系物</strong>。
       </div>
     </details>
-
-    <h2>13.6 课件真实计算例题与 Checkpoint</h2>
+    <details class="checkpoint"><summary>10 分母题 2 · 镇静药物 A/B 的 u、k<sub>B</sub> 与分离度 R<sub>s</sub>（课件 p.12 原题）</summary>
+      <div class="cp-answer">
+        <strong>题干：</strong>L = 1 m = 100 cm 填充柱，t<sub>RA</sub> = 5.80 min、t<sub>RB</sub> = 6.60 min，W<sub>A</sub> = 0.78 min、W<sub>B</sub> = 0.82 min，空气 t<sub>M</sub> = 1.10 min。<br>
+        <strong>解：</strong>① 载气平均线速：u = L / t<sub>M</sub> = 100 / 1.10 = <strong>90.90 cm/min</strong>；<br>
+        ② 组分 B 容量因子：k<sub>B</sub> = (6.60 − 1.10) / 1.10 = <strong>5.00</strong>；<br>
+        ③ 分离度：R<sub>s</sub> = 2 × (6.60 − 5.80) / (0.78 + 0.82) = 1.60 / 1.60 = <strong>1.00</strong>（98% 分离）。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>10 分母题 3 · 由 K<sub>A</sub>、K<sub>B</sub> 与 V<sub>s</sub>/V<sub>M</sub> 串算 k、α、N 与洗出时间 t<sub>R</sub>（课件 p.17 原题）</summary>
+      <div class="cp-answer">
+        <strong>题干：</strong>K<sub>A</sub> = 6.50、K<sub>B</sub> = 6.31，固定相与流动相体积比 V<sub>s</sub>/V<sub>M</sub> = 0.422。求：(1) k<sub>A</sub>、k<sub>B</sub>；(2) α；(3) R<sub>s</sub>=1.5 所需 N；(4) 柱长 L=806 cm、u=7.10 cm/s 时各组分洗出时间。<br>
+        <strong>解：</strong>① k<sub>A</sub> = 6.50 × 0.422 = <strong>2.74</strong>，k<sub>B</sub> = 6.31 × 0.422 = <strong>2.66</strong>；<br>
+        ② 选择性因子（大比小）：α = 2.74 / 2.66 = <strong>1.03</strong>；<br>
+        ③ 所需塔板数（以后出峰 A 为 k<sub>2</sub>）：N = 16 × 1.5<sup>2</sup> × (1.03 / 0.03)<sup>2</sup> × (3.74 / 2.74)<sup>2</sup> ≈ <strong>7.9 × 10<sup>4</sup></strong>；<br>
+        ④ 死时间 t<sub>M</sub> = L / u = 806 / (7.10 × 60) = 1.89 min → t<sub>RB</sub> = t<sub>M</sub>(1 + k<sub>B</sub>) = 1.89 × 3.66 = <strong>6.92 min</strong>；t<sub>RA</sub> = 1.89 × 3.74 = <strong>7.07 min</strong>。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>10 分母题 4 · 三组 (u, t<sub>R</sub>, W) 数据解范第姆特 A、B、C 与 u<sub>opt</sub>、H<sub>min</sub>（课件原题）</summary>
+      <div class="cp-answer">
+        <strong>题干：</strong>柱长 L = 200 cm，三组实验数据：(11 cm/s, 2020 s, 223 s)、(25 cm/s, 888 s, 99 s)、(40 cm/s, 558 s, 68 s)。<br>
+        <strong>解：</strong>① 分别用 N = 16(t<sub>R</sub>/W)<sup>2</sup> 与 H = L/N 算板高：<br>
+        u<sub>1</sub>=11 → N<sub>1</sub>=1313, H<sub>1</sub>=<strong>0.152 cm</strong>；u<sub>2</sub>=25 → N<sub>2</sub>=1287, H<sub>2</sub>=<strong>0.155 cm</strong>；u<sub>3</sub>=40 → N<sub>3</sub>=1077, H<sub>3</sub>=<strong>0.186 cm</strong>。<br>
+        ② 代入 H = A + B/u + C·u 联立三元一次方程解得：<strong>A = 0.0605 cm</strong>，<strong>B = 0.68 cm<sup>2</sup>/s</strong>，<strong>C = 0.0027 s</strong>。<br>
+        ③ 最佳线速 u<sub>opt</sub> = √(0.68 / 0.0027) = <strong>15.9 cm/s</strong>；最小板高 H<sub>min</sub> = 0.0605 + 2√(0.68 × 0.0027) = <strong>0.146 cm</strong>。
+      </div>
+    </details>
     <details class="checkpoint" open><summary>必看真题例 1 · 苯二甲酸甲酯化内标法定量（课件第 39 页原题！）</summary>
       <div class="cp-answer">
         <strong>题干：</strong>称取苯二甲酸混合物 0.3578 g，加内标物癸二酸 0.1029 g，甲酯化后 GC 分析。间苯二甲酸二甲酯（M=194，对应原酸 M=166）峰面积 A<sub>i</sub>=23.7，相对重量校正因子 f<sub>i</sub>′=0.77；癸二酸二甲酯（M=230，对应原酸 M=202）峰面积 A<sub>s</sub>=24.5，f<sub>s</sub>′=1.00。求间苯二甲酸质量分数！<br>

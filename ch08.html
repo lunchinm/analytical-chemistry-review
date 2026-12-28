@@ -30,6 +30,10 @@
     <div class="tldr">
       <strong>一句话主线：</strong>NMR 看的是分子里的<strong>氢（骨架碳）住在什么邻居环境中</strong>！牢记 3 大读谱参数：<span class="kp">化学位移 δ（位置，不随 B<sub>0</sub> 变！）</span>、<span class="kp">自旋裂分 n+1 律与 J 值（邻居个数与构型，J 也不随 B<sub>0</sub> 变！）</span>、<span class="kp">积分面积（各组氢个数比）</span>。
     </div>
+    <div class="tldr no-print" style="background:#eff6ff;border-left-color:#1d4ed8;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+      <div><strong>Ch8 动态微课（首轮初学 · SVG 矢量 + edge-tts）：</strong>直观动画讲透 δ/J 为何不随 B₀ 变、芳环/乙炔磁各向异性、n+1 邻居投票机、芳香区脸谱与酯/烯醇防坑！</div>
+      <a class="btn btn-teal" href="lesson-ch08-nmr.html">🎬 打开 Ch8 动态精讲</a>
+    </div>
 
     <h2>8.1 原子核自旋、磁性核与共振条件 <span class="tag-must">必考</span></h2>
     <p><span class="kp">磁性核判定（质子数 p、中子数 n 与自旋量子数 I）：</span><span class="exp"><strong>I ≠ 0 为磁性核</strong>（有磁矩 μ = γP，能出 NMR 信号）；I = 0 为非磁性核（无信号）。</span></p>
@@ -63,7 +67,7 @@
 
     <h2>8.3 化学位移 δ（核心必考：δ 与 B<sub>0</sub> 无关！） <span class="tag-must">必考</span></h2>
     <div class="formula-box">
-      <div class="f-eq">ν = (γ / 2π) (1 − σ) B<sub>0</sub>　　｜　　δ = [(ν<sub>样</sub> − ν<sub>TMS</sub>) / ν<sub>标</sub>] × 10<sup>6</sup> ≈ (σ<sub>TMS</sub> − σ<sub>样</sub>) × 10<sup>6</sup> （ppm）</div>
+      <div class="f-eq">ν = (γ / 2π) (1 − σ) B<sub>0</sub>　｜　扫频：δ = [(ν<sub>样</sub> − ν<sub>TMS</sub>) / ν<sub>标</sub>] × 10<sup>6</sup>　｜　扫场：δ = [(B<sub>TMS</sub> − B<sub>样</sub>) / B<sub>标</sub>] × 10<sup>6</sup>（ppm）</div>
       <div class="f-note">σ 为屏蔽常数。<strong>铁律：δ 数值完全不随外磁场 B<sub>0</sub> 改变</strong>（无量纲 ppm），但<strong>以 Hz 表示的共振频率差 Δν = ν<sub>样</sub> − ν<sub>TMS</sub> 随 B<sub>0</sub> 增大而成正比增大</strong>，因此高场仪分辨率更高！<strong>方向口诀：左低场、去屏蔽、δ 大；右高场、屏蔽强、δ 小。</strong></div>
     </div>
     <blockquote>易错提醒：考试常挖坑问“同一化合物在 300 MHz 和 500 MHz 仪上测得的 δ 和 Δν(Hz) 以及 J(Hz) 怎么变？”——答案：<strong>δ 不变，J 不变，唯独 Δν(Hz) 随频率成比例变大（500/300 倍）！</strong></blockquote>
@@ -78,7 +82,7 @@
         <tr><td><span class="kp">2. 共轭效应</span></td><td><strong>p–π 共轭</strong>（—OR/—NH<sub>2</sub>）→ 电子云↑ → <strong>高场（δ↓）</strong><br><strong>π–π 共轭</strong>（—C=O/—NO<sub>2</sub>）→ 电子云↓ → <strong>低场（δ↑）</strong></td><td>乙烯 (5.25)；烯醚 =CH– (<strong>4.03</strong>，高场！)；烯酮 β-H (<strong>6.27</strong>，低场！)。苯胺邻对位高场、硝基苯邻位低场</td></tr>
         <tr><td><span class="kp">3. 磁各向异性</span></td><td>芳环/双键外侧平面 → <strong>去屏蔽（低场）</strong><br>叁键轴向 / 环上方正中心 → <strong>屏蔽（高场）</strong></td><td><strong>芳氢 (~7.27) &gt; 烯氢 (4.5～5.7) &gt; 炔氢 (~2.88) &gt; 烷氢 (0.8～1.7)</strong>；环多烯内侧 H 甚至出现 δ &lt; 0（−3.0 ppm）</td></tr>
         <tr><td><span class="kp">4. 氢键效应</span></td><td>成氢键电子云↓ → <strong>显著低场（δ↑）</strong>且峰变宽</td><td>烯醇分子内氢键 <strong>11～16 ppm</strong>（与浓度无关）；醇 —OH 随浓度从 1 升至 5.5（分子间氢键受浓度/温度影响）</td></tr>
-        <tr><td><span class="kp">5. 溶剂与范德华效应</span></td><td>空间拥挤（范德华排斥）→ 去屏蔽 <strong>δ↑</strong>；溶剂极性/各向异性改变 δ（可拉散重叠峰）</td><td>位阻紧迫的直连氢电子云畸变低场移；在 CDCl<sub>3</sub> 中混少量 C<sub>6</sub>D<sub>6</sub>（苯环磁各向异性）可分离 DMF 氮上两个不等价甲基（~3.0/2.9）</td></tr>
+        <tr><td><span class="kp">5. 溶剂与范德华</span></td><td>空间拥挤电子排斥 δ↑；苯溶剂各向异性可拉散重叠峰</td><td>CDCl<sub>3</sub> 中混少量 C<sub>6</sub>D<sub>6</sub> 可分开 DMF 氮上两个不等价甲基（~3.0/2.9）</td></tr>
       </tbody>
     </table>
 
@@ -101,8 +105,17 @@
       <li><span class="kp">n+1 裂分律（一级图谱）：</span><span class="exp">对 I=1/2 核（<sup>1</sup>H、<sup>13</sup>C），邻近有 n 个<strong>磁等价且化学位移不同</strong>的质子时，目标峰裂分为 <strong>N = n+1</strong> 重峰（通用公式 2nI+1），峰高比符合二项式系数：d (1:1)、t (1:2:1)、q (1:3:3:1)。若相邻有两组不等价质子（n、m），且 J 不同 → 最多 <strong>(n+1)(m+1)</strong> 重峰；若 J 接近 → m+n+1。</span></li>
       <li><span class="kp">一级图谱 vs 二级图谱：</span><span class="exp">以 <strong>|Δν| / J &gt; 10</strong>（弱耦合）为一阶谱，严格服从 n+1 律，直接从多重峰中心读 δ、从相邻裂距读 J；&lt; 10 为高级/二级谱（如对位不同二取代苯为左右对称 <strong>AA'BB'</strong> 假二重双峰！）。</span></li>
       <li><span class="kp">耦合常数 J (Hz)：</span><span class="exp">J = |δ<sub>1</sub>−δ<sub>2</sub>| × 仪频（<strong>单位：ppm × MHz = Hz</strong>），<strong>与 B<sub>0</sub> 无关</strong>！典型大小：<strong>烯烃 <sup>3</sup>J<sub>反</sub> (12～18 Hz) &gt; <sup>3</sup>J<sub>顺</sub> (6～12 Hz) &gt; <sup>2</sup>J<sub>同碳</sub> (0～3 Hz)</strong>；饱和单键自由旋转 <sup>3</sup>J ≈ 6～8 Hz（~7 Hz）；超过 3 个键远程耦合 J≈0。</span></li>
-      <li><span class="kp">化学等价 vs 磁等价：</span><span class="exp">化学等价核（可经对称操作或快速旋转互换）δ 相同；<strong>磁等价</strong>须同时满足“化学等价 + <strong>对分子中任意其他核的 J 都相同</strong>”。磁等价核之间无裂分（如 CH<sub>2</sub>F<sub>2</sub>、TMS、ClCH<sub>2</sub>CH<sub>2</sub>Cl 均为单峰）；化学等价但磁不等价会产生复杂裂分（如 1,1-二氟乙烯、对二取代苯 AA'BB'）。</span></li>
+      <li><span class="kp">化学等价 vs 磁等价与自旋系统命名：</span><span class="exp">化学等价核（可经对称操作或快速旋转互换）δ 相同；<strong>磁等价</strong>须同时满足“化学等价 + <strong>对分子中任意其他核的 J 都相同</strong>”。磁等价核间无裂分（CH<sub>2</sub>F<sub>2</sub>、TMS 为单峰）；化学等价但磁不等价加撇表示（如对氯苯胺 <strong>AA′BB′</strong>）。<strong>自旋系统命名：</strong>Δν ≫ J（弱耦合）用字母表相距远的字母（乙基 <strong>A<sub>2</sub>X<sub>3</sub></strong>、独立甲基 <strong>A<sub>3</sub></strong>、端烯 <strong>AMX</strong>）；Δν 与 J 接近（强耦合）用相邻字母（AB、ABC）。</span></li>
+      <li><span class="kp">苯环芳香区氢谱指纹（解谱速杀）：</span><span class="exp"><strong>单取代苯</strong>（烷基）常呈近单峰 5H（~7.3），强吸/给电子基裂分为邻/间/对三组；<strong>对位不同二取代苯</strong>呈左右对称 <strong>AA′BB′ 四线假双峰</strong>（极醒目）；<strong>间位二取代苯</strong>夹在两取代基间的 2-H 无邻氢，常现<strong>孤立尖单峰（1H）</strong>；<strong>邻位相同二取代苯</strong>亦呈对称 AA′BB′。</span></li>
     </ul>
+    <details class="checkpoint"><summary>高频裂分专题 · 端烯（CH<sub>2</sub>=CH–R）三组 dd 双二重峰如何一步归属？（³J<sub>反</sub> &gt; ³J<sub>顺</sub> &gt; ²J<sub>同</sub>）</summary>
+      <div class="cp-answer">
+        端烯三个烯氢（H<sub>a</sub> 顺式、H<sub>b</sub> 反式、H<sub>c</sub> 邻 R 质子）因双键不可旋转与磁各向异性而化学不等价，构成 <strong>AMX 系统</strong>，每个氢被另两个氢依次裂分为 <strong>dd（4 条线）</strong>，裂距直接对应耦合常数：<br>
+        ① <strong>H<sub>c</sub>（连 R 碳）：</strong>与反式 H<sub>b</sub>（³J<sub>反</sub> ≈ 12～18 Hz）及顺式 H<sub>a</sub>（³J<sub>顺</sub> ≈ 6～12 Hz）偶合 → <strong>dd 的两组裂距都很大</strong>；<br>
+        ② <strong>H<sub>b</sub>（与 H<sub>c</sub> 反式）：</strong>呈现<strong>一大（³J<sub>反</sub>）+ 一极小（²J<sub>同</sub> ≈ 0～3 Hz）</strong>；<br>
+        ③ <strong>H<sub>a</sub>（与 H<sub>c</sub> 顺式）：</strong>呈现<strong>一中（³J<sub>顺</sub>）+ 一极小（²J<sub>同</sub>）</strong>。
+      </div>
+    </details>
 
     <h2>8.7 真实课件综合氢谱解析四连 + <sup>13</sup>C 谱速览 <span class="tag-must">30分实战</span></h2>
     <p><span class="kp">解析六步法：</span><span class="exp">① 撇除溶剂峰（如 CDCl<sub>3</sub> 7.26）/TMS/杂质峰 → ② 算不饱和度 Ω = 1 + n<sub>C</sub> − n<sub>H</sub>/2 + n<sub>N</sub>/2 → ③ 积分面积定各组 H 数 → ④ 看 δ 定基团环境、看裂分和 J 拼邻居碎片 → ⑤ 拼出候选结构 → ⑥ 反向指认核验（活泼氢做 D<sub>2</sub>O 交换）。</span></p>
@@ -117,6 +130,20 @@
         <tr><td><span class="kp">C<sub>3</sub>H<sub>8</sub>O</span>（Ω=0）</td><td>4.0 (1H, m)；1.6 (1H, br s)；1.2 (6H, d)</td><td><strong>异丙醇 (CH<sub>3</sub>)<sub>2</sub>CHOH</strong>（典型异丙基 d 6H + m 1H；1.6 宽单峰活泼 OH）</td></tr>
       </tbody>
     </table>
+    <details class="checkpoint"><summary>原课件必考对比（p.52）· 酯氧站位二选一：C<sub>10</sub>H<sub>12</sub>O<sub>2</sub> 是苯乙酸乙酯还是丙酸苄酯？</summary>
+      <div class="cp-answer">
+        <strong>谱图数据（Ω=5）：</strong>δ 7.3 (5H, s)、<strong>5.21 (2H, s)</strong>、<strong>2.32 (2H, q)</strong>、1.2 (3H, t)。<br>
+        <strong>候选 A：</strong>Ph–CH<sub>2</sub>–CO–OCH<sub>2</sub>CH<sub>3</sub>（苯乙酸乙酯） vs <strong>候选 B：</strong>Ph–CH<sub>2</sub>–O–CO–CH<sub>2</sub>CH<sub>3</sub>（丙酸苄酯）。<br>
+        <strong>秒杀判定 → 选 B（丙酸苄酯）！</strong>因 <strong>δ 5.21（2H, s）</strong>处单峰极低场，只能是同时受苯环与酯氧双重去屏蔽的 <strong>Ph–CH<sub>2</sub>–O–</strong>；而乙基的 –CH<sub>2</sub>– 仅在 <strong>2.32（q）</strong>，证明接的是羰基 –CO–CH<sub>2</sub>–（若为 A 则 –OCH<sub>2</sub>– 应在 ~4.1、苄基 –CH<sub>2</sub>CO– 在 ~3.6）。
+      </div>
+    </details>
+    <details class="checkpoint"><summary>原课件定量专题（p.56–57）· NMR 定量公式与乙酰丙酮酮-烯醇互变百分数计算（79.1%）</summary>
+      <div class="cp-answer">
+        <strong>定量原理：</strong>氢谱积分面积 A 与质子数 n×物质的量成正比。内标法：<code>m<sub>R</sub> / m<sub>S</sub> = (A<sub>R</sub> / A<sub>S</sub>) · (n<sub>S</sub> / n<sub>R</sub>) · (M<sub>R</sub> / M<sub>S</sub>)</code>（亦可反求相对分子质量 M<sub>R</sub>；外标用纯品时 m<sub>R</sub> = m<sub>S</sub>·A<sub>R</sub>/A<sub>S</sub>）。<br>
+        <strong>乙酰丙酮算例（43℃）：</strong>烯醇式特征峰 =CH– 在 δ 5.62（1H，面积 <strong>37</strong>；另分子内氢键 –OH 在 δ 15.30），酮式特征峰 –CH<sub>2</sub>– 在 δ 3.66（2H，面积 <strong>19.5</strong>）。<br>
+        归算为单分子面积：烯醇 = 37 / 1 = 37，酮式 = 19.5 / 2 = 9.75 → 烯醇含量 = 37 / (37 + 9.75) × 100% = <strong>79.1%</strong>！
+      </div>
+    </details>
     <p><span class="kp"><sup>13</sup>C NMR 简介：</span><span class="exp">研究碳骨架，化学位移范围极宽（<strong>0～250 ppm</strong>，也用 TMS 为 0），<sup>13</sup>C 天然丰度仅 1.1%，几乎无 <sup>13</sup>C–<sup>13</sup>C 偶合；但相对灵敏度仅为 <sup>1</sup>H 的 <strong>1/5600</strong>，常规为对 <sup>1</sup>H 全去耦谱（每类碳出 1 条单线），<strong>峰面积通常与碳数不成正比</strong>！典型范围：烷烃 &lt;50、炔 65～90、烯/芳 100～150、酮/醛羰基 ~200+ ppm。</span></p>
 
     <h2>8.8 高频自测 Checkpoint</h2>
@@ -151,11 +178,10 @@
 
     <div class="next-cta no-print">
 
-      <div><strong>下一步：</strong>进入电化学模块 Ch9–Ch10，或前往三大谱图解析馆做 IR/NMR/MS 综合联解！</div>
+      <div><strong>阶段 3 上半程完成！</strong>接下来在 Stage 2B 会补齐 Ch9/Ch10 电化学与三大谱图专项馆。</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a class="btn btn-teal" href="ch09.html">下一章：Ch9 电分析化学导论 →</a>
-        <a class="btn btn-primary" href="quiz-s3.html">⚔️ 阶段 3 综合闯关</a>
-        <a class="btn" href="spectra-lab.html">📊 三大谱图解析馆</a>
+        <a class="btn btn-primary" href="exams.html#ms">📝 先体验 Ch17 分子质谱原卷</a>
+        <a class="btn" href="index.html">← 回总路线图打卡进度</a>
       </div>
     </div>
   </main>

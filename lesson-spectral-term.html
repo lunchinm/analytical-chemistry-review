@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3A 动态精讲：光谱项 n^(2S+1)L_J 直觉原理与选择定则 · 分析化学 I-2</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fdf6e3' stroke='%237c4d35' stroke-width='4'/%3E%3Cpolygon points='25,18 47,32 25,46' fill='%230f766e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/lessons/player.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar chrome-only">
+      <div class="topbar-left">
+        <a href="ch03.html#sec-3-2">← 返回 Ch3 3.2 精读讲义</a>
+        <span>/</span>
+        <strong>Ch3-A · 光谱项 n<sup>2S+1</sup>L<sub>J</sub>（直觉强化版 v2）</strong>
+        <span class="topbar-badge">SVG 矢量 · 直觉前置 · edge-tts</span>
+      </div>
+      <div class="topbar-left" id="ep-nav">
+        <a class="btn btn-rust" href="lesson-aes-instrument.html">下一集 3B →</a>
+      </div>
+    </header>
+
+    <div class="stage-viewport" id="stage-viewport">
+      <div class="stage-canvas" id="stage-canvas" role="region" aria-label="Ch3-A 光谱项动态讲解画面">
+        <div class="stage-head">
+          <div>
+            <span class="chapter-pill" id="stage-chapter">01 · 为什么要学光谱项</span>
+            <span class="stage-title" id="stage-title">电子排布相同，能量却分裂成了两条线</span>
+          </div>
+          <div class="stage-page" id="stage-page">1 / 9</div>
+        </div>
+
+        <div class="stage-body">
+          <!-- Scene 1: Hook -->
+          <section class="scene active" data-scene="s1_hook">
+            <div class="panel" style="display:flex;flex-direction:column;gap:20px;padding:26px 32px;height:100%;justify-content:center;">
+              <div style="text-align:center;">
+                <div style="font-size:19px;font-weight:700;color:var(--ink-soft);margin-bottom:8px;">钠灯黄色发射光谱（放大 D 双线区域）</div>
+                <svg viewBox="0 0 980 128" width="980" height="128" style="max-width:100%;display:block;margin:0 auto;">
+                  <rect x="0" y="10" width="980" height="72" rx="10" fill="#1e1b18" stroke="#7c4d35" stroke-width="3"/>
+                  <line x1="20" y1="46" x2="960" y2="46" stroke="#3a332c" stroke-width="1" stroke-dasharray="4 6"/>
+                  <text x="80" y="110" font-size="16" fill="#5c534a" text-anchor="middle">588.0 nm</text>
+                  <text x="900" y="110" font-size="16" fill="#5c534a" text-anchor="middle">590.4 nm</text>
+                  <line x1="418" y1="14" x2="418" y2="78" stroke="#facc15" stroke-width="12" opacity="0.28"/>
+                  <line x1="418" y1="14" x2="418" y2="78" stroke="#fde047" stroke-width="5"/>
+                  <text x="418" y="112" font-size="18" font-weight="800" fill="#b45309" text-anchor="middle">588.99 nm (D₂)</text>
+                  <line x1="623" y1="14" x2="623" y2="78" stroke="#f59e0b" stroke-width="10" opacity="0.28"/>
+                  <line x1="623" y1="14" x2="623" y2="78" stroke="#fbbf24" stroke-width="4"/>
+                  <text x="623" y="112" font-size="18" font-weight="800" fill="#b45309" text-anchor="middle">589.59 nm (D₁)</text>
+                </svg>
+              </div>
+              <div class="grid-2" style="height:auto;align-items:center;">
+                <div class="panel reveal" data-step-min="1" style="background:#fff7ed;border-color:#fdba74;text-align:center;">
+                  <div style="font-size:17px;font-weight:700;color:#9a3412;">疑问：只有一种电子排布</div>
+                  <div class="mono" style="font-size:35px;font-weight:700;margin:8px 0;">Na* : 1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3p<sup>1</sup></div>
+                  <div style="font-size:18px;color:#7c2d12;">排布式一模一样，为什么发出<strong>两条</strong>不同波长的光？</div>
+                </div>
+                <div class="panel reveal" data-step-min="2" style="background:var(--teal-soft);border-color:var(--teal);text-align:center;">
+                  <div style="font-size:17px;font-weight:700;color:var(--teal);">答案：用「光谱项」精确上户口</div>
+                  <div class="big-term" style="margin:6px 0;font-size:54px;border-width:2px;background:#fff;">
+                    n<sup style="color:var(--amber);">2S+1</sup><span style="color:var(--blue);">L</span><sub style="color:var(--teal);">J</sub>
+                  </div>
+                  <div style="font-size:17px;color:#134e4a;">把<strong>轨道角动量 (L)</strong> 与<strong>自旋 (S)</strong> 耦合起来区分精细能级。</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Scene 2 (NEW): Intuition 1 — How to count L & S -->
+          <section class="scene" data-scene="s2_intuition_LS">
+            <div class="grid-2">
+              <div class="panel reveal on" data-step-min="0" data-focus-id="L_vec" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+                <div style="font-size:20px;font-weight:800;color:var(--blue);">① L 怎么数？两根箭头的夹角（矢量和）</div>
+                <svg viewBox="0 0 540 205" width="540" height="205" style="max-width:100%;">
+                  <defs>
+                    <marker id="v-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker>
+                    <marker id="v-rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7c4d35"/></marker>
+                    <marker id="v-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker>
+                  </defs>
+                  <!-- 0° 同向 -->
+                  <text x="16" y="34" font-size="16" font-weight="800" fill="#27221f">0° 同向</text>
+                  <line x1="100" y1="28" x2="184" y2="28" stroke="#1d4ed8" stroke-width="4" marker-end="url(#v-blue)"/>
+                  <line x1="188" y1="28" x2="272" y2="28" stroke="#7c4d35" stroke-width="4" marker-end="url(#v-rust)"/>
+                  <text x="142" y="18" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">l₁=1</text>
+                  <text x="230" y="18" font-size="14" font-weight="700" fill="#7c4d35" text-anchor="middle">l₂=1</text>
+                  <text x="300" y="34" font-size="18" font-weight="800" fill="#0f766e">→ L = 1+1 = 2 (D)</text>
+
+                  <!-- 斜角 -->
+                  <text x="16" y="106" font-size="16" font-weight="800" fill="#27221f">120° 斜角</text>
+                  <line x1="100" y1="118" x2="184" y2="118" stroke="#1d4ed8" stroke-width="4" marker-end="url(#v-blue)"/>
+                  <line x1="186" y1="116" x2="146" y2="54" stroke="#7c4d35" stroke-width="4" marker-end="url(#v-rust)"/>
+                  <line x1="100" y1="118" x2="141" y2="56" stroke="#0f766e" stroke-width="4.5" stroke-dasharray="6 4" marker-end="url(#v-teal)"/>
+                  <text x="300" y="106" font-size="18" font-weight="800" fill="#0f766e">→ L = 1 (P)　步长 1</text>
+
+                  <!-- 180° 反向（等长对齐，合矢量为圆点 0） -->
+                  <text x="16" y="176" font-size="16" font-weight="800" fill="#27221f">180° 反向</text>
+                  <line x1="100" y1="167" x2="184" y2="167" stroke="#1d4ed8" stroke-width="4" marker-end="url(#v-blue)"/>
+                  <line x1="184" y1="180" x2="100" y2="180" stroke="#7c4d35" stroke-width="4" marker-end="url(#v-rust)"/>
+                  <circle cx="96" cy="173.5" r="7" fill="#fff" stroke="#0f766e" stroke-width="3"/>
+                  <text x="300" y="176" font-size="18" font-weight="800" fill="#0f766e">→ L = |1−1| = 0 (S)</text>
+                </svg>
+                <div class="reveal" data-step-min="1" data-focus-id="L_examples">
+                  <table class="stage-table" style="font-size:15.5px;">
+                    <thead><tr><th>价电子排布</th><th>l₁, l₂</th><th>L 取值（每次减 1）</th></tr></thead>
+                    <tbody>
+                      <tr><td>Mg 3s¹3p¹</td><td>0, 1</td><td>只有 <strong>1 (P)</strong></td></tr>
+                      <tr style="background:var(--amber-soft);"><td><strong>课件 p.8 小黄框 p¹p¹</strong></td><td>1, 1</td><td><strong>2, 1, 0 (D, P, S)</strong></td></tr>
+                      <tr><td>p¹d¹</td><td>1, 2</td><td><strong>3, 2, 1 (F, D, P)</strong></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="tiny-note">规则：划掉内层满壳层，L 从 <strong>l₁+l₂</strong> 每次减 1 取到 <strong>|l₁−l₂|</strong>（同亚层如 p² 还要再受泡利排除）。</div>
+              </div>
+
+              <div class="panel reveal" data-step-min="2" data-focus-id="S_count" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+                <div style="font-size:20px;font-weight:800;color:var(--amber);">② S 能取 2、3 吗？能！直接数单电子 × 1/2</div>
+                <table class="stage-table" style="font-size:15.5px;">
+                  <thead><tr><th>未成对平行电子</th><th>S 值</th><th>2S+1</th><th>典型例子</th></tr></thead>
+                  <tbody>
+                    <tr><td>0 个（↑↓ 抵消）</td><td><strong>0</strong></td><td>1（单重）</td><td>基态 Mg 3s²</td></tr>
+                    <tr><td>1 个（↑）</td><td><strong>1/2</strong></td><td>2（双重）</td><td>Na 3s¹ / 3p¹</td></tr>
+                    <tr><td>2 个（↑↑）</td><td><strong>1</strong></td><td>3（三重）</td><td>激发态 Mg 3s¹3p¹</td></tr>
+                    <tr><td>3 个（↑↑↑）</td><td><strong>3/2</strong></td><td>4（四重）</td><td>N 2p³</td></tr>
+                    <tr style="background:var(--green-soft);"><td><strong>4 个（↑↑↑↑）</strong></td><td><strong>2</strong></td><td><strong>5（五重）</strong></td><td><strong>Fe 3d⁶4s²（Q3）</strong></td></tr>
+                    <tr style="background:var(--blue-soft);"><td><strong>6 个（↑↑↑↑↑↑）</strong></td><td><strong>3</strong></td><td><strong>7（七重）</strong></td><td><strong>Cr 3d⁵4s¹</strong></td></tr>
+                  </tbody>
+                </table>
+                <div class="reveal" data-step-min="3" data-focus-id="S_note" style="padding:10px 14px;border-radius:10px;background:#fff7ed;border:2px solid #fdba74;font-size:15.5px;color:#9a3412;">
+                  <strong>课件 p.10 排坑：</strong>写着 <code>0, ±1/2, ±1…</code>——带 ± 号说的是总自旋在磁场方向上的<strong>投影 M<sub>S</sub></strong>；代入 2S+1 与 J 的 <strong>S 是长度，永远 ≥ 0</strong>！
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Scene 3 (NEW): Intuition 2 — 2S+1 & J -->
+          <section class="scene" data-scene="s3_intuition_MJ">
+            <div class="grid-2">
+              <div class="panel reveal on" data-step-min="0" data-focus-id="M_orient" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+                <div style="font-size:20px;font-weight:800;color:var(--amber);">③ 2S+1 怎么来？S 在磁场里的站姿总数</div>
+                <svg viewBox="0 0 530 220" width="530" height="220" style="max-width:100%;">
+                  <text x="16" y="34" font-size="16" font-weight="800" fill="#27221f">S = 0</text>
+                  <circle cx="140" cy="28" r="14" fill="#e8efff" stroke="#1d4ed8" stroke-width="2.5"/>
+                  <text x="140" y="33" font-size="14" font-weight="800" fill="#1e3a8a" text-anchor="middle">0</text>
+                  <text x="390" y="34" font-size="17" font-weight="800" fill="#1e40af">1 种（单重态）</text>
+
+                  <text x="16" y="84" font-size="16" font-weight="800" fill="#27221f">S = 1/2</text>
+                  <rect x="116" y="62" width="52" height="32" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/><text x="142" y="84" font-size="15" font-weight="800" fill="#92400e" text-anchor="middle">+1/2</text>
+                  <rect x="178" y="62" width="52" height="32" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/><text x="204" y="84" font-size="15" font-weight="800" fill="#92400e" text-anchor="middle">−1/2</text>
+                  <text x="390" y="84" font-size="17" font-weight="800" fill="#92400e">2 种（双重态）</text>
+
+                  <text x="16" y="134" font-size="16" font-weight="800" fill="#27221f">S = 1</text>
+                  <rect x="116" y="112" width="44" height="32" rx="8" fill="#e6f6f3" stroke="#0f766e" stroke-width="2"/><text x="138" y="134" font-size="15" font-weight="800" fill="#0f766e" text-anchor="middle">+1</text>
+                  <rect x="168" y="112" width="44" height="32" rx="8" fill="#e6f6f3" stroke="#0f766e" stroke-width="2"/><text x="190" y="134" font-size="15" font-weight="800" fill="#0f766e" text-anchor="middle">0</text>
+                  <rect x="220" y="112" width="44" height="32" rx="8" fill="#e6f6f3" stroke="#0f766e" stroke-width="2"/><text x="242" y="134" font-size="15" font-weight="800" fill="#0f766e" text-anchor="middle">−1</text>
+                  <text x="390" y="134" font-size="17" font-weight="800" fill="#0f766e">3 种（三重态）</text>
+
+                  <text x="16" y="186" font-size="16" font-weight="800" fill="#27221f">S = 2</text>
+                  <rect x="108" y="164" width="42" height="32" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><text x="129" y="186" font-size="15" font-weight="800" fill="#166534" text-anchor="middle">+2</text>
+                  <rect x="156" y="164" width="42" height="32" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><text x="177" y="186" font-size="15" font-weight="800" fill="#166534" text-anchor="middle">+1</text>
+                  <rect x="204" y="164" width="42" height="32" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><text x="225" y="186" font-size="15" font-weight="800" fill="#166534" text-anchor="middle">0</text>
+                  <rect x="252" y="164" width="42" height="32" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><text x="273" y="186" font-size="15" font-weight="800" fill="#166534" text-anchor="middle">−1</text>
+                  <rect x="300" y="164" width="42" height="32" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><text x="321" y="186" font-size="15" font-weight="800" fill="#166534" text-anchor="middle">−2</text>
+                  <text x="390" y="186" font-size="17" font-weight="800" fill="#166534">5 种（五重态）</text>
+                </svg>
+                <div style="background:var(--amber-soft);border:2px solid #fcd34d;border-radius:10px;padding:9px 12px;text-align:center;font-size:17px;font-weight:800;color:#92400e;">
+                  从 +S 每次减 1 排到 −S → 个数 = (S − (−S)) + 1 = <span style="font-size:21px;">2S + 1</span>
+                </div>
+                <div class="reveal" data-step-min="1" data-focus-id="M_na_note" style="background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;padding:9px 12px;font-size:15px;color:#1e3a8a;">
+                  <strong>解惑：</strong>基态 Na <code>3²S₁/₂</code> 写着 <strong>2</strong> 却没裂成两条，是因为 2S+1 只管 S；基态 <strong>L = 0</strong> 没有轨道磁场推它，所以只剩 1 条线！
+                </div>
+              </div>
+
+              <div class="panel reveal" data-step-min="2" data-focus-id="J_couple" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+                <div style="font-size:20px;font-weight:800;color:var(--teal);">④ J 怎么来？公转磁铁 L 与自转磁铁 S 耦合</div>
+                <svg viewBox="0 0 530 220" width="530" height="220" style="max-width:100%;">
+                  <defs>
+                    <marker id="mj-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker>
+                    <marker id="mj-amb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b45309"/></marker>
+                    <marker id="mj-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker>
+                  </defs>
+                  <!-- Na 3p 例（清晰标出 L 与 S） -->
+                  <rect x="12" y="8" width="506" height="98" rx="12" fill="#fffaf0" stroke="#d6c8a8" stroke-width="2"/>
+                  <text x="28" y="32" font-size="16" font-weight="800" fill="#7c4d35">Na 3p¹（L=1, S=1/2）→ 劈成 2 条能级</text>
+                  <text x="72" y="54" font-size="12" font-weight="800" fill="#1d4ed8" text-anchor="middle">L=1</text>
+                  <text x="136" y="54" font-size="12" font-weight="800" fill="#b45309" text-anchor="middle">S=½</text>
+                  <line x1="36" y1="62" x2="110" y2="62" stroke="#1d4ed8" stroke-width="4" marker-end="url(#mj-blue)"/>
+                  <line x1="114" y1="62" x2="154" y2="62" stroke="#b45309" stroke-width="4" marker-end="url(#mj-amb)"/>
+                  <text x="168" y="67" font-size="15.5" font-weight="800" fill="#0f766e">同向 → J = 3/2（能量略高）</text>
+                  <line x1="36" y1="88" x2="110" y2="88" stroke="#1d4ed8" stroke-width="4" marker-end="url(#mj-blue)"/>
+                  <line x1="110" y1="95" x2="70" y2="95" stroke="#b45309" stroke-width="4" marker-end="url(#mj-amb)"/>
+                  <text x="168" y="93" font-size="15.5" font-weight="800" fill="#1e40af">反向 → J = 1/2（能量略低）</text>
+
+                  <!-- Mg 3s3p 例（画出三种夹角） -->
+                  <rect x="12" y="114" width="506" height="98" rx="12" fill="#e6f6f3" stroke="#5eead4" stroke-width="2"/>
+                  <text x="28" y="138" font-size="16" font-weight="800" fill="#0f766e">Mg* 3s¹3p¹（L=1, S=1 平行）→ 三种夹角劈成 3 条</text>
+                  <line x1="36" y1="164" x2="88" y2="164" stroke="#1d4ed8" stroke-width="3.5" marker-end="url(#mj-blue)"/>
+                  <line x1="90" y1="164" x2="142" y2="164" stroke="#b45309" stroke-width="3.5" marker-end="url(#mj-amb)"/>
+                  <text x="89" y="186" font-size="13.5" font-weight="800" fill="#134e4a" text-anchor="middle">同向 J=2</text>
+                  <line x1="210" y1="166" x2="262" y2="166" stroke="#1d4ed8" stroke-width="3.5" marker-end="url(#mj-blue)"/>
+                  <line x1="262" y1="166" x2="262" y2="144" stroke="#b45309" stroke-width="3.5" marker-end="url(#mj-amb)"/>
+                  <text x="242" y="186" font-size="13.5" font-weight="800" fill="#134e4a" text-anchor="middle">斜/直 J=1</text>
+                  <line x1="336" y1="160" x2="388" y2="160" stroke="#1d4ed8" stroke-width="3.5" marker-end="url(#mj-blue)"/>
+                  <line x1="388" y1="170" x2="336" y2="170" stroke="#b45309" stroke-width="3.5" marker-end="url(#mj-amb)"/>
+                  <text x="362" y="186" font-size="13.5" font-weight="800" fill="#134e4a" text-anchor="middle">反向 J=0</text>
+                  <text x="265" y="205" font-size="13" fill="#134e4a" text-anchor="middle">蓝=L，橙=S；未满半层时 J 越小能量越低</text>
+                </svg>
+                <div class="reveal" data-step-min="3" data-focus-id="J_bottleneck" style="background:var(--teal-soft);border:2px solid var(--teal);border-radius:10px;padding:10px 14px;text-align:center;font-size:17px;color:#134e4a;">
+                  <strong>几个 J？看谁短谁卡脖子！</strong><br>
+                  <span style="font-size:15.5px;">L ≥ S 时有 <strong>(2S+1)</strong> 个值　｜　L ≤ S 时有 <strong>(2L+1)</strong> 个值</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Scene 4: Anatomy -->
+          <section class="scene" data-scene="s2_anatomy">
+            <div class="grid-asym">
+              <div class="panel reveal on" data-step-min="0" data-focus-id="quantum" style="display:flex;flex-direction:column;justify-content:center;gap:11px;">
+                <div style="font-size:20px;font-weight:800;color:var(--rust);">对照单个电子的四个量子数</div>
+                <div class="eq-line"><span class="eq-tag">n</span><span>主量子数 1, 2, 3… <span style="color:var(--ink-soft);">→ 楼层（主要能量）</span></span></div>
+                <div class="eq-line"><span class="eq-tag" style="background:var(--blue);">l</span><span>角量子数 0 ~ n−1 <span style="color:var(--ink-soft);">→ 房型（轨道形状 s,p,d,f）</span></span></div>
+                <div class="eq-line" style="background:#fff7ed;border-color:#fdba74;"><span class="eq-tag" style="background:var(--amber);">m</span><span>磁量子数 0, ±1…±l <span style="color:#9a3412;font-weight:700;">→ 朝向（Q2 坑）</span></span></div>
+                <div class="eq-line"><span class="eq-tag" style="background:var(--teal);">m<sub>s</sub></span><span>自旋量子数 ±1/2 <span style="color:var(--ink-soft);">→ 自旋方向（↑/↓）</span></span></div>
+                <div class="tiny-note">💡 <strong>原卷 Q2：</strong>决定电子云空间伸展方向的是 <strong>m</strong>，不是 <strong>l</strong>！</div>
+              </div>
+              <div class="panel" style="display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
+                <div style="display:flex;align-items:center;justify-content:center;">
+                  <svg viewBox="0 0 510 210" width="510" height="210" style="max-width:100%;">
+                    <text x="155" y="138" font-family="Cambria Math, serif" font-size="86" font-weight="700" fill="#7c4d35">n</text>
+                    <text x="200" y="72" font-family="Cambria Math, serif" font-size="34" font-weight="700" fill="#b45309">2S+1</text>
+                    <text x="255" y="138" font-family="Cambria Math, serif" font-size="92" font-weight="700" fill="#1d4ed8">L</text>
+                    <text x="310" y="156" font-family="Cambria Math, serif" font-size="46" font-weight="700" fill="#0f766e">J</text>
+                    <g class="reveal" data-step-min="1">
+                      <line x1="150" y1="130" x2="106" y2="156" stroke="#7c4d35" stroke-width="3"/><circle cx="150" cy="130" r="5" fill="#7c4d35"/>
+                      <text x="14" y="164" font-size="20" font-weight="800" fill="#7c4d35">主量子数</text>
+                      <text x="14" y="188" font-size="15" fill="#5c534a">最外层/激发层</text>
+                    </g>
+                    <g class="reveal" data-step-min="2">
+                      <line x1="308" y1="98" x2="360" y2="54" stroke="#1d4ed8" stroke-width="3"/><circle cx="308" cy="98" r="5" fill="#1d4ed8"/>
+                      <text x="366" y="48" font-size="20" font-weight="800" fill="#1d4ed8">总角量子数</text>
+                      <text x="366" y="72" font-size="15" fill="#5c534a">L = Σlᵢ（矢量和）</text>
+                    </g>
+                    <g class="reveal" data-step-min="3">
+                      <line x1="202" y1="52" x2="148" y2="34" stroke="#b45309" stroke-width="3"/><circle cx="202" cy="52" r="5" fill="#b45309"/>
+                      <text x="14" y="34" font-size="20" font-weight="800" fill="#b45309">多重性 (M)</text>
+                      <text x="14" y="58" font-size="15" fill="#5c534a">S = Σmₛ 总自旋</text>
+                    </g>
+                    <g class="reveal" data-step-min="4">
+                      <line x1="336" y1="146" x2="378" y2="156" stroke="#0f766e" stroke-width="3"/><circle cx="336" cy="146" r="5" fill="#0f766e"/>
+                      <text x="384" y="154" font-size="20" font-weight="800" fill="#0f766e">内量子数</text>
+                      <text x="384" y="178" font-size="15" fill="#5c534a">L 与 S 耦合</text>
+                    </g>
+                  </svg>
+                </div>
+                <div class="reveal" data-step-min="2" style="background:var(--blue-soft);border:1.5px solid #93c5fd;border-radius:10px;padding:7px 10px;font-size:15.5px;font-weight:700;color:#1e3a8a;text-align:center;white-space:nowrap;">L 代号：0→S ｜ 1→P ｜ 2→D ｜ 3→F ｜ 4→G</div>
+                <div class="reveal" data-step-min="3" style="background:var(--amber-soft);border:1.5px solid #fcd34d;border-radius:10px;padding:7px 10px;font-size:15.5px;font-weight:700;color:#92400e;text-align:center;white-space:nowrap;">S=0 单重态(1) ｜ S=1/2 双重态(2) ｜ S=1 三重态(3)</div>
+                <div class="reveal" data-step-min="4" style="background:var(--teal-soft);border:1.5px solid #5eead4;border-radius:10px;padding:7px 10px;font-size:16px;color:#134e4a;text-align:center;">
+                  <strong>J = L+S, L+S−1, …, |L−S|</strong><br><span style="font-size:14.5px;">L ≥ S 时有 (2S+1) 个值 ｜ L ≤ S 时有 (2L+1) 个值</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Scene 5: Na Ground State -->
+          <section class="scene" data-scene="s3_na_ground">
+            <div class="panel" style="height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:24px 30px;">
+              <div style="display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;padding:12px 18px;background:#f8f1e0;border-radius:12px;border:1.5px solid var(--line);">
+                <span style="font-size:21px;font-weight:800;">基态 Na 原子：</span>
+                <span class="mono" style="font-size:32px;color:#9c9184;text-decoration:line-through;text-decoration-color:#b5a793;">1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup></span>
+                <span class="mono" style="font-size:36px;font-weight:800;color:var(--crimson);background:var(--crimson-soft);padding:2px 14px;border-radius:10px;border:2px solid var(--crimson);">3s<sup>1</sup></span>
+                <span class="orb-box single">↑</span>
+                <span style="font-size:17px;color:var(--ink-soft);">满壳层抵消，只看 3s<sup>1</sup></span>
+              </div>
+              <div class="grid-asym" style="height:auto;flex:1;margin-top:14px;align-items:center;">
+                <div style="display:flex;flex-direction:column;gap:12px;">
+                  <div class="eq-line reveal" data-step-min="1"><span class="eq-tag">① n 与 L</span><span>位于 <strong>3s</strong> ⇒ n=3，l=0 ⇒ <strong>L=0 (S)</strong></span></div>
+                  <div class="eq-line reveal" data-step-min="2"><span class="eq-tag" style="background:var(--amber);">② S 与 M</span><span>1 个单电子 ⇒ S=1/2，M=2S+1=<strong>2 (双重态)</strong></span></div>
+                  <div class="eq-line reveal" data-step-min="3"><span class="eq-tag" style="background:var(--teal);">③ 内量子数 J</span><span>J = 0 + 1/2 = <strong>1/2</strong>（仅 1 个值）</span></div>
+                </div>
+                <div class="panel reveal" data-step-min="3" style="text-align:center;background:var(--teal-soft);border-color:var(--teal);padding:26px 18px;">
+                  <div style="font-size:18px;font-weight:700;color:var(--teal);margin-bottom:8px;">拼装结果（原课件 p.10）</div>
+                  <div class="big-term" style="background:#fff;font-size:76px;padding:12px 34px;"><span style="color:var(--rust);">3</span><sup style="color:var(--amber);">2</sup><span style="color:var(--blue);">S</span><sub style="color:var(--teal);">1/2</sub></div>
+                  <div style="margin-top:12px;font-size:16px;color:#134e4a;">有时省略 n 简写作 <sup>2</sup>S<sub>1/2</sub></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Scene 6: Na First Excited State -->
+          <section class="scene" data-scene="s4_na_excited">
+            <div class="grid-asym">
+              <div class="panel" style="display:flex;flex-direction:column;justify-content:center;gap:10px;padding:14px 20px;">
+                <div style="font-size:20px;font-weight:800;">Na* 第一激发态：<span class="mono" style="color:var(--rust);">1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>0</sup>3p<sup>1</sup></span></div>
+                <div class="eq-line" style="font-size:19px;margin-bottom:0;white-space:nowrap;"><span class="eq-tag">基础值</span><span>n=3，l=1 ⇒ <strong>L=1(P)</strong>；S=1/2 ⇒ <strong>M=2</strong></span></div>
+                <div class="eq-line reveal" data-step-min="1" style="background:var(--teal-soft);border-color:var(--teal);font-size:19px;margin-bottom:0;white-space:nowrap;"><span class="eq-tag" style="background:var(--teal);">关键裂分</span><span>J = L+S = <strong>3/2</strong>　或　|L−S| = <strong>1/2</strong></span></div>
+                <div class="reveal" data-step-min="1" style="display:flex;gap:18px;justify-content:center;margin:2px 0;">
+                  <div style="padding:8px 22px;background:#fff;border:2.5px solid var(--amber);border-radius:12px;font-family:'Cambria Math',serif;font-size:40px;font-weight:700;color:#92400e;">3<sup>2</sup>P<sub>3/2</sub></div>
+                  <div style="padding:8px 22px;background:#fff;border:2.5px solid var(--blue);border-radius:12px;font-family:'Cambria Math',serif;font-size:40px;font-weight:700;color:#1e40af;">3<sup>2</sup>P<sub>1/2</sub></div>
+                </div>
+                <div class="reveal" data-step-min="3" style="padding:9px 14px;border-radius:10px;background:var(--green-soft);border:1.5px solid #86efac;font-size:17px;line-height:1.45;color:#14532d;">
+                  <strong>ΔE = hc / λ</strong>（λ 越短，能量差越大）<br>
+                  3<sup>2</sup>P<sub>3/2</sub> → 3<sup>2</sup>S<sub>1/2</sub>：<strong>588.99 nm</strong>（D₂，上能级跃迁）<br>
+                  3<sup>2</sup>P<sub>1/2</sub> → 3<sup>2</sup>S<sub>1/2</sub>：<strong>589.59 nm</strong>（D₁，下能级跃迁）
+                </div>
+                <div class="reveal" data-step-min="3" style="font-size:15.5px;font-weight:800;color:var(--rust);">🎯 原卷 Q4：第一激发态两个支项 → <strong>秒选 B（3<sup>2</sup>P<sub>1/2</sub>、3<sup>2</sup>P<sub>3/2</sub>）</strong></div>
+              </div>
+              <div class="panel reveal" data-step-min="2" style="display:flex;flex-direction:column;justify-content:center;align-items:center;padding:12px;">
+                <div style="font-size:18px;font-weight:800;margin-bottom:4px;">Na 黄双线能级跃迁图（发射 ↓）</div>
+                <svg viewBox="0 0 470 380" width="470" height="380" style="max-width:100%;">
+                  <defs>
+                    <marker id="na-d2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker>
+                    <marker id="na-d1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d97706"/></marker>
+                    <marker id="na-ax" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5c534a"/></marker>
+                  </defs>
+                  <line x1="40" y1="330" x2="40" y2="24" stroke="#5c534a" stroke-width="2.5" marker-end="url(#na-ax)"/>
+                  <text x="16" y="34" font-size="16" font-weight="800" fill="#5c534a">E</text><text x="6" y="54" font-size="12" fill="#5c534a">(eV)</text>
+                  <line x1="142" y1="68" x2="372" y2="68" stroke="#b45309" stroke-width="5" stroke-linecap="round"/><text x="384" y="75" font-family="Cambria Math, serif" font-size="24" font-weight="700" fill="#92400e">3²P₃/₂</text><text x="142" y="50" font-size="14" font-weight="700" fill="#92400e">能量较高 (2.1044 eV)</text>
+                  <line x1="142" y1="138" x2="372" y2="138" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round"/><text x="384" y="145" font-family="Cambria Math, serif" font-size="24" font-weight="700" fill="#1e40af">3²P₁/₂</text><text x="142" y="124" font-size="14" font-weight="700" fill="#1e40af">能量较低 (2.1023 eV)</text>
+                  <path d="M132 68L120 68L120 138L132 138" fill="none" stroke="#7c4d35" stroke-width="2"/><text x="114" y="99" font-size="12" font-weight="700" fill="#7c4d35" text-anchor="end">ΔE≈</text><text x="114" y="114" font-size="12" font-weight="700" fill="#7c4d35" text-anchor="end">0.0021 eV</text>
+                  <line x1="142" y1="312" x2="372" y2="312" stroke="#27221f" stroke-width="5.5" stroke-linecap="round"/><text x="384" y="319" font-family="Cambria Math, serif" font-size="24" font-weight="700" fill="#27221f">3²S₁/₂</text><text x="257" y="338" font-size="14" font-weight="700" fill="#5c534a" text-anchor="middle">基态（0 eV）</text>
+                  <g class="reveal" data-step-min="3">
+                    <line x1="210" y1="72" x2="210" y2="305" stroke="#b91c1c" stroke-width="4" marker-end="url(#na-d2)"/>
+                    <rect x="145" y="206" width="130" height="32" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/><text x="210" y="228" font-size="15.5" font-weight="800" fill="#991b1b" text-anchor="middle">588.99 nm (D₂)</text>
+                    <line x1="316" y1="142" x2="316" y2="305" stroke="#d97706" stroke-width="4" marker-end="url(#na-d1)"/>
+                    <rect x="251" y="248" width="130" height="32" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><text x="316" y="270" font-size="15.5" font-weight="800" fill="#92400e" text-anchor="middle">589.59 nm (D₁)</text>
+                  </g>
+                  <text x="235" y="366" font-size="13" fill="#5c534a" text-anchor="middle">精细裂分间距放大示意；箭头向下代表发射光子</text>
+                </svg>
+              </div>
+            </div>
+          </section>
+
+          <!-- Scene 7: Mg Ground State -->
+          <section class="scene" data-scene="s5_mg_ground">
+            <div class="panel" style="height:100%;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:26px 32px;">
+              <div style="display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;padding:13px 18px;background:#f8f1e0;border-radius:12px;border:1.5px solid var(--line);">
+                <span style="font-size:21px;font-weight:800;">基态 Mg 原子：</span>
+                <span class="mono" style="font-size:32px;color:#9c9184;">1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup></span>
+                <span class="mono" style="font-size:36px;font-weight:800;color:var(--blue);background:var(--blue-soft);padding:2px 14px;border-radius:10px;border:2px solid var(--blue);">3s<sup>2</sup></span>
+                <span class="orb-box pair">↑↓</span>
+                <span style="font-size:17px;color:#1e3a8a;font-weight:700;">泡利不相容 → 必反自旋</span>
+              </div>
+              <div class="grid-asym" style="height:auto;align-items:center;">
+                <div class="reveal" data-step-min="1" style="display:flex;flex-direction:column;gap:12px;">
+                  <div class="eq-line"><span class="eq-tag">n 与 L</span><span>n=3，l₁=l₂=0 ⇒ <strong>L=0 (S)</strong></span></div>
+                  <div class="eq-line"><span class="eq-tag" style="background:var(--amber);">S 与 M</span><span>s₁=+1/2, s₂=−1/2 ⇒ S=0, M=<strong>1 (单重态)</strong></span></div>
+                  <div class="eq-line"><span class="eq-tag" style="background:var(--teal);">J</span><span>J = 0 + 0 = <strong>0</strong></span></div>
+                </div>
+                <div class="panel reveal" data-step-min="2" style="text-align:center;background:var(--blue-soft);border-color:var(--blue);padding:24px 18px;">
+                  <div style="font-size:18px;font-weight:700;color:#1e40af;margin-bottom:8px;">原课件 p.11 · Mg 基态光谱项</div>
+                  <div class="big-term" style="background:#fff;border-color:var(--blue);font-size:74px;padding:12px 36px;"><span style="color:var(--rust);">3</span><sup style="color:var(--amber);">1</sup><span style="color:var(--blue);">S</span><sub style="color:var(--teal);">0</sub></div>
+                  <div style="margin-top:12px;font-size:17px;font-weight:700;color:var(--rust);">下一幕：把 1 个电子踢去 3p →</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Scene 8: Mg First Excited State -->
+          <section class="scene" data-scene="s6_mg_excited">
+            <div class="grid-asym">
+              <div class="panel" style="display:flex;flex-direction:column;justify-content:center;gap:12px;">
+                <div style="font-size:20px;font-weight:800;">Mg* 第一激发态：<span class="mono" style="color:var(--rust);">1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>1</sup>3p<sup>1</sup></span></div>
+                <div class="eq-line" style="font-size:19px;"><span class="eq-tag">公共部分</span><span>n=3，l₁=0, l₂=1 ⇒ <strong>L=1 (P)</strong>；分占不同轨道！</span></div>
+                <div class="panel reveal" data-step-min="1" style="padding:11px 15px;background:var(--blue-soft);border-color:var(--blue);">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                    <div><div style="font-size:16px;font-weight:800;color:#1e40af;">分支一：自旋反平行（单重态）</div><div style="font-size:18px;">3s <span class="orb-box single" style="width:34px;height:32px;font-size:17px;">↑</span> 3p <span class="orb-box pair" style="width:34px;height:32px;font-size:17px;">↓</span> ⇒ S=0, M=1, J=1</div></div>
+                    <div class="mono" style="font-size:36px;font-weight:800;color:#1e3a8a;background:#fff;padding:4px 14px;border-radius:10px;border:2px solid var(--blue);">3<sup>1</sup>P<sub>1</sub></div>
+                  </div>
+                </div>
+                <div class="panel reveal" data-step-min="2" style="padding:11px 15px;background:var(--teal-soft);border-color:var(--teal);">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                    <div style="white-space:nowrap;"><div style="font-size:16px;font-weight:800;color:var(--teal);">分支二：自旋平行（三重态）</div><div style="font-size:18px;">3s <span class="orb-box single" style="width:34px;height:32px;font-size:17px;">↑</span> 3p <span class="orb-box single" style="width:34px;height:32px;font-size:17px;">↑</span> ⇒ S=1, M=3, J=<strong>2,1,0</strong></div></div>
+                    <div class="mono" style="font-size:21px;font-weight:800;color:#134e4a;background:#fff;padding:7px 11px;border-radius:10px;border:2px solid var(--teal);white-space:nowrap;">3<sup>3</sup>P<sub>2</sub> · 3<sup>3</sup>P<sub>1</sub> · 3<sup>3</sup>P<sub>0</sub></div>
+                  </div>
+                </div>
+                <div class="tiny-note reveal" data-step-min="3">💡 洪特规则：三重态能量低于单重态；未满半层 J 越小越低。</div>
+              </div>
+              <div class="panel reveal" data-step-min="3" style="display:flex;flex-direction:column;justify-content:center;align-items:center;padding:12px;">
+                <div style="font-size:18px;font-weight:800;margin-bottom:4px;">Mg 单重态 vs 三重态能级图（发射 ↓）</div>
+                <svg viewBox="0 0 460 380" width="460" height="380" style="max-width:100%;">
+                  <defs>
+                    <marker id="mg-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker>
+                    <marker id="mg-no" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker>
+                    <marker id="mg-ax" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5c534a"/></marker>
+                  </defs>
+                  <line x1="48" y1="330" x2="48" y2="24" stroke="#5c534a" stroke-width="2.5" marker-end="url(#mg-ax)"/><text x="22" y="34" font-size="16" font-weight="800" fill="#5c534a">E</text>
+                  <line x1="92" y1="64" x2="225" y2="64" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round"/><text x="158" y="48" font-family="Cambria Math, serif" font-size="24" font-weight="700" fill="#1e40af" text-anchor="middle">3¹P₁（单重态）</text>
+                  <line x1="258" y1="148" x2="365" y2="148" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/><text x="376" y="155" font-family="Cambria Math, serif" font-size="22" font-weight="700" fill="#0f766e">3³P₂</text>
+                  <line x1="258" y1="176" x2="365" y2="176" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/><text x="376" y="183" font-family="Cambria Math, serif" font-size="22" font-weight="700" fill="#0f766e">3³P₁</text>
+                  <line x1="258" y1="204" x2="365" y2="204" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/><text x="376" y="211" font-family="Cambria Math, serif" font-size="22" font-weight="700" fill="#0f766e">3³P₀</text>
+                  <text x="312" y="130" font-size="15" font-weight="700" fill="#0f766e" text-anchor="middle">三重态（能量更低）</text>
+                  <line x1="92" y1="312" x2="365" y2="312" stroke="#27221f" stroke-width="5.5" stroke-linecap="round"/><text x="376" y="319" font-family="Cambria Math, serif" font-size="24" font-weight="700" fill="#27221f">3¹S₀</text><text x="228" y="338" font-size="14" font-weight="700" fill="#5c534a" text-anchor="middle">基态（单重态）</text>
+                  <line x1="158" y1="68" x2="158" y2="305" stroke="#15803d" stroke-width="4" marker-end="url(#mg-ok)"/>
+                  <rect x="78" y="190" width="160" height="44" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/><text x="158" y="210" font-size="15" font-weight="800" fill="#166534" text-anchor="middle">✅ ΔS = 0 允许</text><text x="158" y="228" font-size="13" fill="#166534" text-anchor="middle">285.21 nm 共振线</text>
+                  <line x1="312" y1="180" x2="312" y2="305" stroke="#b91c1c" stroke-width="3.5" stroke-dasharray="8 6" marker-end="url(#mg-no)"/>
+                  <rect x="242" y="236" width="142" height="42" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/><text x="313" y="255" font-size="14" font-weight="800" fill="#991b1b" text-anchor="middle">❌ ΔS = −1 禁阻</text><text x="313" y="272" font-size="12" fill="#991b1b" text-anchor="middle">（严格 LS 耦合下）</text>
+                  <text x="230" y="366" font-size="13" fill="#5c534a" text-anchor="middle">注：3³P 裂分间距放大示意，实际仅约 0.002–0.005 eV</text>
+                </svg>
+              </div>
+            </div>
+          </section>
+
+          <!-- Scene 9: Selection Rules & Hund Pitfall -->
+          <section class="scene" data-scene="s7_rules_pitfalls">
+            <div style="display:flex;flex-direction:column;gap:14px;height:100%;justify-content:center;">
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;">
+                <div class="panel" style="padding:14px;text-align:center;border-color:var(--rust);"><div class="mono" style="font-size:30px;font-weight:800;color:var(--rust);">Δn 任意</div><div style="font-size:15px;color:var(--ink-soft);">0, 1, 2, 3… 均可</div></div>
+                <div class="panel" style="padding:14px;text-align:center;border-color:var(--blue);background:var(--blue-soft);"><div class="mono" style="font-size:30px;font-weight:800;color:#1e40af;">ΔL = ±1</div><div style="font-size:15px;color:#1e3a8a;">S↔P、P↔D、D↔F</div></div>
+                <div class="panel" style="padding:14px;text-align:center;border-color:var(--amber);background:var(--amber-soft);"><div class="mono" style="font-size:30px;font-weight:800;color:#92400e;">ΔS = 0</div><div style="font-size:15px;color:#78350f;">多重性不变（单↔单）</div></div>
+                <div class="panel" style="padding:14px;text-align:center;border-color:var(--teal);background:var(--teal-soft);"><div class="mono" style="font-size:27px;font-weight:800;color:var(--teal);">ΔJ = 0, ±1</div><div style="font-size:15px;color:#134e4a;">但 <strong>J=0 ↛ J=0</strong> 禁阻</div></div>
+              </div>
+              <div class="grid-2 reveal" data-step-min="1" style="height:auto;">
+                <div class="panel" style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--green-soft);border-color:#15803d;"><div class="mono" style="font-size:27px;font-weight:800;"><sup>1</sup>S<sub>0</sub> → <sup>1</sup>P<sub>1</sub></div><div style="font-size:15.5px;color:#166534;">ΔL=+1, ΔS=0, ΔJ=+1 <span class="badge-ok">✅ 允许</span></div></div>
+                <div class="panel" style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--crimson-soft);border-color:var(--crimson);"><div class="mono" style="font-size:27px;font-weight:800;"><sup>1</sup>S<sub>0</sub> → <sup>3</sup>P<sub>1</sub></div><div style="font-size:15.5px;color:#991b1b;">ΔS=+1 ≠ 0（单→三） <span class="badge-no">❌ 禁阻</span></div></div>
+              </div>
+              <div class="panel reveal" data-step-min="2" style="padding:15px 20px;display:flex;flex-direction:column;gap:10px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:19px;font-weight:800;color:var(--rust);">原卷 Q3 洪特规则排坑：Fe 外层 3d<sup>6</sup>4s<sup>2</sup> 基态填充</span><span style="font-size:15px;font-weight:700;color:var(--crimson);">刷题平台曾误标 B！</span></div>
+                <div><span class="badge-ok" style="margin-right:8px;">正确 A</span><span class="orb-row"><span class="orb-box pair">↑↓</span><span class="orb-box single">↑</span><span class="orb-box single">↑</span><span class="orb-box single">↑</span><span class="orb-box single">↑</span></span><span style="margin:0 8px;font-weight:700;">4s:</span><span class="orb-box pair">↑↓</span><span style="margin-left:10px;font-size:16px;font-weight:700;color:var(--green);">4 个未成对电子（S=2 五重态）</span></div>
+                <div style="opacity:0.78;"><span class="badge-no" style="margin-right:8px;">误标 B</span><span class="orb-row"><span class="orb-box bad">↑↓</span><span class="orb-box bad">↑↓</span><span class="orb-box bad">↑↓</span><span class="orb-box"> </span><span class="orb-box"> </span></span><span style="margin:0 8px;font-weight:700;">4s:</span><span class="orb-box pair">↑↓</span><span style="margin-left:10px;font-size:15px;color:var(--crimson);">违反“先分占不同轨道、自旋平行再成对”</span></div>
+              </div>
+              <div class="panel reveal" data-step-min="3" style="padding:12px 20px;background:var(--teal);color:#fdf6e3;border-color:var(--teal);text-align:center;font-size:19px;font-weight:700;">
+                通关口诀：L 看箭头夹角 · S 数单电子×1/2 · 2S+1 数站姿 · J 两磁铁耦合 · 跃迁查四定则
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="subtitle-bar" id="subtitle-bar">
+          <div class="subtitle-box" id="subtitle-text">点击下方「播放」开始动态精讲</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapters chrome-only" id="chapters" aria-label="分镜章节导航"></div>
+
+    <div class="controls chrome-only">
+      <div class="scrubber-row">
+        <label for="scrubber" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);">播放进度</label>
+        <span class="time-label" id="time-now">00:00</span>
+        <input type="range" class="scrubber" id="scrubber" min="0" max="100" step="0.1" value="0" aria-valuetext="00:00 / 00:00">
+        <span class="time-label" id="time-total">00:00</span>
+      </div>
+      <div class="ctrl-btns">
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" id="btn-play">▶ 播放</button>
+          <button type="button" class="btn" id="btn-prev">⏮ 上一节</button>
+          <button type="button" class="btn" id="btn-next">⏭ 下一节</button>
+          <button type="button" class="btn" id="btn-restart">↺ 重播</button>
+        </div>
+        <div class="btn-group">
+          <label for="speed-sel" style="font-size:0.84rem;color:var(--ink-soft);font-weight:700;">倍速</label>
+          <select id="speed-sel" class="btn"><option value="0.75">0.75×</option><option value="1" selected>1.0×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>
+          <button type="button" class="btn" id="btn-sub">字幕：开</button>
+          <button type="button" class="btn" id="btn-mute">🔊 声音：开</button>
+          <a class="btn btn-rust" href="exams.html#ch3">去刷 Ch3 原卷 →</a>
+        </div>
+      </div>
+    </div>
+
+        <nav class="episode-nav chrome-only" aria-label="微课剧集导航" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 6px;">
+      <a class="btn" href="lesson-ch02-optics.html">← 上一集：Ch2 光谱导论</a>
+      <a class="btn" href="index.html#micro-lessons">☰ 全部微课目录</a>
+      <a class="btn" href="lesson-aes-instrument.html">下一集：Ch3B 强度自吸与 ICP →</a>
+    </nav>
+    <div class="source-note chrome-only" id="source-note"></div>
+  </div>
+
+  <audio id="lesson-audio" preload="auto"></audio>
+  <script src="assets/lessons/spectral-term/timeline-data.js"></script>
+  <script src="assets/lessons/player.js"></script>
+</body>
+</html>

@@ -30,10 +30,15 @@
     <div class="tldr">
       <strong>一句话主线：</strong>IR 占期末<strong>30 分图谱解析</strong>的半壁江山！背熟：<span class="kp">红外活性条件（ν<sub>L</sub>=Δnν 且 Δμ≠0）</span>、<span class="kp">自由度 3n−6 / 3n−5</span>、<span class="kp">Hooke 公式 σ = 1302√(k/μ′)</span>、<span class="kp">官能团特征波数（O-H/N-H/C-H/C≡C/C=O/芳环）</span>、<span class="kp">FTIR 优势</span>，以及高频简答<span class="kp">IR 与拉曼光谱异同对比表</span>。
     </div>
+    <div class="tldr no-print" style="background:#eff6ff;border-left-color:#1d4ed8;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+      <div><strong>Ch7 动态微课（首轮初学 · SVG 矢量 + edge-tts）：</strong>把 CO₂ 四振型仅出两峰、4000→400 cm⁻¹ 五大特征区、原课件三道读谱真题与 IR/拉曼互斥一次看通！</div>
+      <a class="btn btn-teal" href="lesson-ch07-ir.html">🎬 打开 Ch7 动态精讲</a>
+    </div>
 
     <h2>7.1 产生条件、振动自由度与基频/泛频 <span class="tag-must">必考</span></h2>
     <p><span class="kp">红外分区：</span><span class="exp">近红外 NIR (0.78～2.5 μm，倍频合频)、<strong>中红外 MIR (2.5～25 μm，4000～400 cm<sup>−1</sup>，最常用基频区)</strong>、远红外 FIR (25～1000 μm，400～10 cm<sup>−1</sup>，转动与重原子振动)。</span></p>
     <p><span class="kp">产生红外吸收的两个必要条件：</span><span class="exp">① 辐射频率与振动能级跃迁匹配（ν<sub>L</sub> = Δn·ν）；② 振动必须伴随<strong>偶极矩变化（Δμ ≠ 0，即红外活性）</strong>。</span></p>
+    <p><span class="kp">影响红外吸收强度的两大因素：</span><span class="exp">① 振动中<strong>偶极矩变化率 (∂μ/∂q)<sup>2</sup></strong> 越大吸收越强（极性键如 C=O、O–H 极强，非极性键弱）；② <strong>振动能级跃迁概率</strong>越大吸收越强（基频峰 ≫ 倍频/合频峰）。</span></p>
     <div class="formula-box">
       <div class="f-eq">基本振动数（自由度）：非线型分子 = 3n − 6　｜　线型分子 = 3n − 5</div>
       <div class="f-note">例：H<sub>2</sub>O（非线型，n=3）→ 3×3−6 = 3 种；CO<sub>2</sub>（线型，n=3）→ 3×3−5 = 4 种。<strong>实际峰数常少于理论数的 4 原因：</strong>① 非红外活性（如 CO<sub>2</sub> 对称伸缩 Δμ=0）；② <strong>简并</strong>（同频重叠，如 CO<sub>2</sub> 面内/面外弯曲）；③ 强度弱或分辨率不足；④ 波数落在中红外以外。</div>
@@ -45,6 +50,12 @@
       <div class="f-eq">σ = 1302 √(k / μ′)　　（k：键力常数 N/cm；μ′ = m<sub>1</sub>m<sub>2</sub>/(m<sub>1</sub>+m<sub>2</sub>) 折合相对原子质量）</div>
       <div class="f-note">单键 k≈5、双键 k≈10、叁键 k≈15 N/cm。<strong>规律：键强 k 越大、原子越轻 μ′ 越小 → 波数 σ 越高。</strong>例：C≡C(2222) &gt; C=C(1667) &gt; C–C(1429 cm<sup>−1</sup>)；O–H(&gt;3200) &gt; C–H(~2900) &gt; C–O(~1100)。</div>
     </div>
+    <details class="checkpoint"><summary>Hooke 定律数值算例（原课件）· 估算 C=O 与 C–H 伸缩波数</summary>
+      <div class="cp-answer">
+        ① <strong>C=O 键</strong>（k = 12.1 N/cm）：折合质量 μ′ = (12×16)/(12+16) = 6.86 → σ = 1302 × √(12.1 / 6.86) = <strong>1727 cm<sup>−1</sup></strong>（实测醛酮 ~1715～1725，计算值略大因忽略邻近基团耦合与非谐性）。<br>
+        ② <strong>C–H 键</strong>（k = 5.03 N/cm）：μ′ = (12.01×1.008)/(12.01+1.008) = 0.930 → σ = 1302 × √(5.03 / 0.930) ≈ <strong>3030 cm<sup>−1</sup></strong>。
+      </div>
+    </details>
     <table>
       <thead>
         <tr><th>因素类别</th><th>名称</th><th>波数变化规律与经典实例</th></tr>
@@ -55,8 +66,7 @@
         <tr><td>内部 3</td><td><span class="kp">振动耦合</span></td><td>相邻相近基团共振裂分为高/低双峰：酸酐 ν<sub>as</sub> ≈ 1820、ν<sub>s</sub> ≈ 1760 cm<sup>−1</sup>（间隔 ~70 cm<sup>−1</sup>）</td></tr>
         <tr><td>内部 4</td><td><span class="kp">费米共振</span></td><td>倍频与基频接近 (2ν<sub>A</sub>≈ν<sub>B</sub>) 发生强裂分：脂肪醛 <strong>—CHO 2820 / 2720 cm<sup>−1</sup> 双峰</strong></td></tr>
         <tr><td>内部 5</td><td><span class="kp">氢键效应</span></td><td>缔合使 X–H 伸缩键力减弱 → <strong>σ↓（低波数）、峰形显著变宽、强度 ↑</strong>（乙醇游离 3640 → 多聚体 3350 cm<sup>−1</sup>）。<strong>分子内氢键与浓度无关</strong>，分子间氢键受浓度影响！</td></tr>
-        <tr><td>外部 1</td><td><span class="kp">物态效应</span></td><td>气态 → 液态 → 固态，分子间作用力增强 → <strong>σ↓（低波数）且峰形变宽</strong>（固态还可能出现晶格分裂峰）</td></tr>
-        <tr><td>外部 2</td><td><span class="kp">溶剂效应</span></td><td>极性溶剂易与溶质成氢键或偶极作用 → <strong>C=O、O–H 等 σ↓</strong> 且精细结构模糊，故测 IR 优先选非极性低吸收溶剂（CCl<sub>4</sub>、CS<sub>2</sub>）</td></tr>
+        <tr><td>外部 1/2</td><td><span class="kp">物态与溶剂效应</span></td><td>气→液→固分子作用增强 → σ↓ 峰变宽；极性溶剂易成氢键 → σ↓，故优先用非极性溶剂</td></tr>
       </tbody>
     </table>
 
@@ -70,7 +80,7 @@
         <tr><td><span class="kp">烷烃 C–H</span></td><td>2962/2872 (CH<sub>3</sub>)；2926/2853 (CH<sub>2</sub>)<br>δ<sub>s</sub>CH<sub>3</sub> 1375；δCH<sub>2</sub> 1465</td><td><strong>&lt; 3000 cm<sup>−1</sup></strong>；异丙基 1385/1365 <strong>等强双峰</strong>；叔丁基 1395/1365 不等强双峰；直链 (CH<sub>2</sub>)<sub>n</sub> n≥4 → <strong>720 cm<sup>−1</sup></strong></td></tr>
         <tr><td><span class="kp">烯烃 C=C / =C–H</span></td><td>ν<sub>=CH</sub> &gt;3000；ν<sub>C=C</sub> 1667～1640；γ<sub>=CH</sub> 1010～650</td><td>端烯 CH<sub>2</sub>=CH–：<strong>990 + 910 cm<sup>−1</sup></strong> 双特征峰；对称反式烯 ν<sub>C=C</sub> 可消失</td></tr>
         <tr><td><span class="kp">炔烃 C≡C / ≡C–H</span></td><td>ν<sub>≡CH</sub> ~3300（尖锐强）；ν<sub>C≡C</sub> 2300～2100</td><td>比 O–H/N–H 窄得多；端炔另有 γ<sub>≡CH</sub> ~630 cm<sup>−1</sup></td></tr>
-        <tr><td><span class="kp">芳烃（苯环）</span></td><td>ν<sub>=CH</sub> ~3050；骨架 <strong>1600 / 1580 / 1500 / 1450</strong><br>γ<sub>=CH</sub> 910～665；泛频 2000～1660</td><td>1600 与 1500 最关键；γ<sub>=CH</sub> 定取代位置（如单取代 ~750+690，对取代 ~820）</td></tr>
+        <tr><td><span class="kp">芳烃（苯环）</span></td><td>ν<sub>=CH</sub> ~3050；骨架 <strong>1600 / 1580 / 1500 / 1450</strong><br>γ<sub>=CH</sub> 910～665；泛频 2000～1660</td><td>1600 与 1500 最关键；<strong>与 π 体系共轭时 1600 裂分为 1600 + 1580 双峰</strong>。γ<sub>=CH</sub> 定取代位：<strong>单取代 750+690</strong>、<strong>邻二取代 770～735（1 峰）</strong>、<strong>间二取代 810～750 + 710～690（2 峰）</strong>、<strong>对二取代 860～800（~820，1 峰）</strong></td></tr>
         <tr><td><span class="kp">醇 / 酚 / 醚</span></td><td>ν<sub>OH</sub> 3600～3200（缔合宽强）<br>ν<sub>C–O</sub>：伯醇 ~1050、仲 ~1100、叔 ~1150；酚 1250～1170</td><td>醚 ν<sub>as</sub>(C–O–C) 1150～1070 强；芳醚/烯醚共轭出现 <strong>~1250 + ~1050</strong> 双强峰</td></tr>
         <tr><td><span class="kp">醛 (—CHO)</span></td><td>ν<sub>C=O</sub> ~1725；<strong>ν<sub>CH</sub> 2820 / 2720</strong></td><td><strong>2720 cm<sup>−1</sup> 费米共振特征峰</strong>是认醛金标准</td></tr>
         <tr><td><span class="kp">酮 (R<sub>2</sub>C=O)</span></td><td>饱和脂肪酮 ~1715</td><td>共轭降波数（芳酮 ~1685）；小环酮张力升波数（1815～1715）</td></tr>
@@ -82,7 +92,7 @@
 
     <h2>7.4 仪器（色散型 vs FTIR）、制样与未知物解析步骤 <span class="tag-freq">高频</span></h2>
     <ul>
-      <li><span class="kp">色散型 IR：</span><span class="exp">硅碳棒/能斯特灯 → 样品池（<strong>NaCl/KBr 盐窗，严禁测水溶液</strong>）→ 闪耀光栅（置于<strong>样品池之后</strong>防热分解）→ 真空热电偶检测器。</span></li>
+      <li><span class="kp">色散型 IR 与光路思考题（p.37–39）：</span><span class="exp">硅碳棒/能斯特灯 → 样品池（<strong>NaCl/KBr 盐窗，严禁测水溶液</strong>）→ 闪耀光栅（置于<strong>样品池之后</strong>）→ 真空热电偶检测器。<strong>① 紫外为何先分光、红外为何后分光？</strong>紫外高能复合光直接照样会引起光解及 π→π* 荧光干扰吸收测定；红外光能量低无荧光，后分光可防止样品池与周围热辐射杂散光进入检测器。<strong>② 为何 IR 定量远不如 UV-Vis？</strong>红外 ε 小（10～100 vs 10<sup>4</sup>）灵敏低；谱带极窄，仪器通带易引起非单色光偏离；盐窗液池极薄（0.01～1 mm）及 KBr 压片光程难以精确重现且峰重叠重。</span></li>
       <li><span class="kp">FTIR（傅里叶变换红外）：</span><span class="exp">核心是 <strong>Michelson 干涉仪</strong>（定镜 M<sub>1</sub> + 动镜 M<sub>2</sub> + 分束器 BS），测得时域干涉图经 FT 变为频域谱图。检测器：室温 <strong>TGS</strong>（便宜）、液氮冷却 <strong>MCT</strong>（高敏一个数量级）。<strong>三大优势：</strong>① 无狭缝光栅，光通量大、<strong>灵敏度高</strong>；② 激光定程差，波数精度 ±0.1 cm<sup>−1</sup>、<strong>分辨率高</strong>；③ 整谱扫描 &lt;1 s、<strong>速度快</strong>（可联 GC-IR）。</span></li>
       <li><span class="kp">制样要求：</span><span class="exp">纯度 &gt;98%、<strong>无水</strong>、最强峰透光率 1%～5%。固体：<strong>KBr 压片法</strong>（KBr∶样 ≈ 100∶1，&lt;2 μm，12~15 MPa）、调糊法、薄膜法；液体：液膜法、液体池（CS<sub>2</sub>/CCl<sub>4</sub>/CHCl<sub>3</sub> 溶剂）；气体：抽真空玻璃气槽。</span></li>
       <li><span class="kp">特殊拓展：</span><span class="exp"><strong>NIR</strong>（倍频合频、穿透强、无损直接测、需化学计量学 PLS）、<strong>ATR 衰减全反射</strong>（穿透 ~5 μm，测橡胶/涂层/织物等不溶不透明样）、<strong>IR-PAS 光声光谱</strong>（深色/催化剂表面）。</span></li>
@@ -95,6 +105,16 @@
       <a class="btn" href="https://webbook.nist.gov/chemistry/" target="_blank" rel="noopener">🌐 NIST Chemistry WebBook</a>
       <a class="btn" href="https://sdbs.db.aist.go.jp/" target="_blank" rel="noopener">🌐 SDBS 有机化合物谱库（AIST）</a>
     </p>
+    <details class="checkpoint"><summary>原课件实战合集（p.47–52）· 六道经典 IR 未知物读谱母题（点击展开逐题拆解）</summary>
+      <div class="cp-answer">
+        <p style="margin:4px 0;"><strong>例 1 · C<sub>12</sub>H<sub>24</sub>（U=1）：</strong>3070（ν<sub>=CH</sub>）+ 1640（ν<sub>C=C</sub>）+ 2920/2850（强 CH<sub>2</sub> 远多于 CH<sub>3</sub>）+ 1460/1380 + <strong>980/915（端烯特征双峰）</strong> → <strong>1-十二碳烯 CH<sub>3</sub>(CH<sub>2</sub>)<sub>9</sub>CH=CH<sub>2</sub></strong>。</p>
+        <p style="margin:6px 0;"><strong>例 2 · C<sub>12</sub>H<sub>24</sub>O<sub>2</sub>（U=1）：</strong>1700 强 C=O + <strong>3300～2500 极宽钝羧酸 O–H</strong> + 2920/2850 强 CH<sub>2</sub> + <strong>720（(CH<sub>2</sub>)<sub>n≥4</sub> 摇摆）</strong> + 939 宽 γ<sub>OH</sub> + 1280/1220 C–O → <strong>十二烷酸（月桂酸）CH<sub>3</sub>(CH<sub>2</sub>)<sub>10</sub>COOH</strong>。</p>
+        <p style="margin:6px 0;"><strong>例 3 · C<sub>9</sub>H<sub>10</sub>O（U=5）：</strong>1700 无羰基；3400 宽 O–H + <strong>1050 伯醇 C–O</strong>；苯环 1600/1580 共轭裂分 + 1500/1450 + 单取代 <strong>750/700</strong>；无 1380 甲基 → <strong>肉桂醇 Ph–CH=CH–CH<sub>2</sub>OH</strong>。</p>
+        <p style="margin:6px 0;"><strong>例 4 · C<sub>4</sub>H<sub>10</sub>O（U=0）：</strong>3360 宽 O–H + <strong>1195 叔醇 C–O</strong> + <strong>1395/1363 不等强双峰（叔丁基指纹）</strong> → <strong>叔丁醇 (CH<sub>3</sub>)<sub>3</sub>COH</strong>。</p>
+        <p style="margin:6px 0;"><strong>例 5 · C<sub>10</sub>H<sub>10</sub>O<sub>4</sub>（U=6）：</strong>无 O–H；苯环 <strong>1597/1581 共轭裂分</strong> + 1489 + <strong>邻二取代单峰 748</strong>；酯 1728 C=O + 1288/1126 C–O–C；甲基 2954/2847/1435 → <strong>邻苯二甲酸二甲酯 o-C<sub>6</sub>H<sub>4</sub>(COOCH<sub>3</sub>)<sub>2</sub></strong>。</p>
+        <p style="margin:6px 0 0;"><strong>例 6 · C<sub>7</sub>H<sub>9</sub>N（U=4）：</strong>伯胺双峰 <strong>3430/3300（谱标 3520/3430）</strong> + 1622 δ<sub>NH2</sub> + 1303/1268 ν<sub>C–N</sub>；苯环 3030/1588/1494/1442 + <strong>邻二取代单峰 748</strong>；甲基 2925/1471/1380 → <strong>邻甲基苯胺 o-CH<sub>3</sub>–C<sub>6</sub>H<sub>4</sub>–NH<sub>2</sub></strong>。</p>
+      </div>
+    </details>
 
     <h2>7.5 拉曼光谱法与 IR vs 拉曼终极对比表 <span class="tag-must">必考简答</span></h2>
     <p><span class="kp">拉曼原理：</span><span class="exp">可见/近红外单色激光照样品 → 弹性<strong>瑞利散射</strong>（频率不变）+ 非弹性<strong>拉曼散射</strong>：<strong>斯托克斯线</strong> (ν<sub>0</sub>−ν<sub>1</sub>，常温强) 与反斯托克斯线 (ν<sub>0</sub>+ν<sub>1</sub>，弱)。拉曼位移 Δν 与入射光频率无关，等于对应化学键振动频率。强度 <strong>I ∝ I<sub>0</sub>(ν<sub>0</sub>−ν)<sup>4</sup>(dα/dr)<sup>2</sup>c</strong>（线性正比定量）。去偏振度 ρ = I<sub>⊥</sub>/I<sub>∥</sub>（越小对称性越高，球形分子 ρ=0）。前沿：<strong>RRS 共振拉曼</strong>（增强 10<sup>2</sup>~10<sup>6</sup>）、<strong>SERS 表面增强拉曼</strong>（金银纳米粗面增强 10<sup>3</sup>~10<sup>6</sup>，联用可达单分子检测）。</span></p>
@@ -151,7 +171,7 @@
       <div><strong>下一步：</strong>趁热打铁攻克三大谱图第二大将——Ch8 核磁共振波谱！</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <a class="btn btn-teal" href="ch08.html">下一章：Ch8 核磁共振 NMR（30 分核心）→</a>
-        <a class="btn" href="spectra-lab.html">📊 三大谱图解析馆</a>
+        <a class="btn" href="spectra-lab.html">📊 三大谱图解析馆（Stage 2B 预告）</a>
       </div>
     </div>
   </main>

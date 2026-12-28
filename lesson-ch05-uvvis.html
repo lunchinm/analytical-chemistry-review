@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ch5 动态精讲：共轭红移、四类跃迁、溶剂相反效应、误差谷底与 PDA 光路 · 分析化学 I-2</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fdf6e3' stroke='%237c4d35' stroke-width='4'/%3E%3Cpolygon points='25,18 47,32 25,46' fill='%230f766e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/lessons/player.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar chrome-only">
+      <div class="topbar-left">
+        <a href="ch05.html">← 返回 Ch5 讲义</a>
+        <span>/</span>
+        <strong>Ch5 · 紫外-可见吸收光谱法（UV-Vis）动态精讲</strong>
+        <span class="topbar-badge">SVG 矢量 · 互补色轮 &amp; 溶剂能级 &amp; U 型误差曲线</span>
+      </div>
+      <div class="topbar-left">
+        <a class="btn" href="formulas.html">📐 速查表</a>
+        <a class="btn btn-rust" href="exams.html#ch5">📝 刷 Ch5 原卷 →</a>
+      </div>
+    </header>
+
+    <div class="stage-viewport" id="stage-viewport">
+      <div class="stage-canvas" id="stage-canvas" role="region" aria-label="Ch5 紫外可见光谱动态讲解画面">
+        <div class="stage-head">
+          <div>
+            <span class="chapter-pill" id="stage-chapter">01 · 盒子变宽与互补色轮</span>
+            <span class="stage-title" id="stage-title">共轭越长颜色越深？「盒子变宽」直觉与互补色轮</span>
+          </div>
+          <div class="stage-page" id="stage-page">1 / 5</div>
+        </div>
+
+        <div class="stage-body">
+          <!-- u1: Particle-in-a-box redshift & Complementary color wheel -->
+          <section class="scene active" data-scene="u1_box_color">
+            <div class="grid-asym">
+              <!-- 左：盒子变宽 → 共轭红移阶梯 -->
+              <div class="panel" style="display:flex;flex-direction:column;justify-content:center;gap:10px;padding:12px 18px;">
+                <div class="reveal on" data-step-min="0" data-focus-id="box">
+                  <div style="font-size:18px;font-weight:800;color:var(--teal);margin-bottom:4px;">直觉：共轭 π 电子 = 势箱里的弹珠（ΔE ∝ 1/L²）</div>
+                  <svg viewBox="0 0 530 220" width="530" height="220" style="max-width:100%;">
+                    <defs>
+                      <marker id="u1-up" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker>
+                      <marker id="u1-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker>
+                    </defs>
+                    <!-- 盒子 1：短（乙烯） -->
+                    <g transform="translate(14,12)">
+                      <rect x="0" y="0" width="128" height="192" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+                      <text x="64" y="22" font-size="14" font-weight="800" fill="#334155" text-anchor="middle">C=C（短盒）</text>
+                      <line x1="18" y1="44" x2="110" y2="44" stroke="#b91c1c" stroke-width="3"/>
+                      <line x1="18" y1="154" x2="110" y2="154" stroke="#1d4ed8" stroke-width="3"/>
+                      <line x1="36" y1="150" x2="36" y2="50" stroke="#b91c1c" stroke-width="3" marker-end="url(#u1-up)"/>
+                      <text x="48" y="106" font-size="13.5" font-weight="800" fill="#b91c1c">ΔE 很大</text>
+                      <text x="64" y="178" font-size="14" font-weight="800" fill="#475569" text-anchor="middle">165 nm (无色)</text>
+                    </g>
+                    <!-- 盒子 2：中（共轭二烯/三烯） -->
+                    <g transform="translate(162,12)">
+                      <rect x="0" y="0" width="154" height="192" rx="10" fill="#e6f6f3" stroke="#0f766e" stroke-width="2"/>
+                      <text x="77" y="22" font-size="14" font-weight="800" fill="#0f766e" text-anchor="middle">共轭 2–3 双键</text>
+                      <line x1="18" y1="68" x2="136" y2="68" stroke="#b91c1c" stroke-width="3"/>
+                      <line x1="18" y1="138" x2="136" y2="138" stroke="#1d4ed8" stroke-width="3"/>
+                      <line x1="46" y1="134" x2="46" y2="74" stroke="#b91c1c" stroke-width="3" marker-end="url(#u1-up)"/>
+                      <text x="58" y="109" font-size="13.5" font-weight="800" fill="#b91c1c">ΔE 变窄</text>
+                      <text x="77" y="164" font-size="13.5" font-weight="800" fill="#0f766e" text-anchor="middle">217 → 258 nm</text>
+                      <text x="77" y="182" font-size="12.5" fill="#134e4a" text-anchor="middle">红移 + 增色 (ε↑)</text>
+                    </g>
+                    <!-- 盒子 3：长（多环共轭显色） -->
+                    <g transform="translate(336,12)">
+                      <rect x="0" y="0" width="184" height="192" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>
+                      <text x="92" y="22" font-size="14" font-weight="800" fill="#92400e" text-anchor="middle">长共轭（超宽盒！）</text>
+                      <line x1="14" y1="90" x2="170" y2="90" stroke="#b91c1c" stroke-width="3"/>
+                      <line x1="14" y1="130" x2="170" y2="130" stroke="#1d4ed8" stroke-width="3"/>
+                      <line x1="92" y1="126" x2="92" y2="96" stroke="#b91c1c" stroke-width="3" marker-end="url(#u1-up)"/>
+                      <text x="92" y="76" font-size="13.5" font-weight="800" fill="#b45309" text-anchor="middle">ΔE 掉进可见光区！</text>
+                      <text x="92" y="158" font-size="13.5" font-weight="800" fill="#ea580c" text-anchor="middle">并四苯 460 nm (橙)</text>
+                      <text x="92" y="179" font-size="13.5" font-weight="800" fill="#7e22ce" text-anchor="middle">并五苯 580 nm (紫)</text>
+                    </g>
+                  </svg>
+                </div>
+                <div class="reveal" data-step-min="1" data-focus-id="chain" style="background:var(--teal-soft);border:1.5px solid var(--teal);border-radius:10px;padding:10px 14px;font-size:15px;color:#134e4a;">
+                  <strong>分子带谱量级：</strong>ΔE<sub>电子</sub> (1–20 eV, UV-Vis) ≫ ΔE<sub>振动</sub> (0.05–1 eV, IR) ≫ ΔE<sub>转动</sub> (&lt;0.05 eV)；共轭越长，λ<sub>max</sub> <strong>红移</strong>、ε<sub>max</sub> <strong>增色</strong>！
+                </div>
+              </div>
+
+              <!-- 右：互补色轮 SVG -->
+              <div class="panel reveal" data-step-min="2" data-focus-id="wheel" style="display:flex;flex-direction:column;justify-content:center;align-items:center;padding:12px 14px;">
+                <div style="font-size:17.5px;font-weight:800;color:var(--rust);margin-bottom:2px;">互补色轮：吸收光 ↔ 对面显色</div>
+                <svg viewBox="0 0 430 278" width="430" height="278" style="max-width:100%;">
+                  <!-- 6 个 60° 扇环，圆心 (215, 118), R=94, r=38 -->
+                  <!-- 1. 紫 (-90° to -30°): top-right -->
+                  <path d="M 215 24 A 94 94 0 0 1 296.4 71 L 247.9 99 A 38 38 0 0 0 215 80 Z" fill="#7e22ce" stroke="#fffaf0" stroke-width="2.5"/>
+                  <!-- 2. 蓝 (-30° to 30°): right -->
+                  <path d="M 296.4 71 A 94 94 0 0 1 296.4 165 L 247.9 137 A 38 38 0 0 0 247.9 99 Z" fill="#2563eb" stroke="#fffaf0" stroke-width="2.5"/>
+                  <!-- 3. 绿 (30° to 90°): bottom-right -->
+                  <path d="M 296.4 165 A 94 94 0 0 1 215 212 L 215 156 A 38 38 0 0 0 247.9 137 Z" fill="#16a34a" stroke="#fffaf0" stroke-width="2.5"/>
+                  <!-- 4. 黄绿 (90° to 150°): bottom-left -->
+                  <path d="M 215 212 A 94 94 0 0 1 133.6 165 L 182.1 137 A 38 38 0 0 0 215 156 Z" fill="#a3e635" stroke="#fffaf0" stroke-width="2.5"/>
+                  <!-- 5. 黄 (150° to 210°): left -->
+                  <path d="M 133.6 165 A 94 94 0 0 1 133.6 71 L 182.1 99 A 38 38 0 0 0 182.1 137 Z" fill="#facc15" stroke="#fffaf0" stroke-width="2.5"/>
+                  <!-- 6. 紫红/红 (210° to 270°): top-left -->
+                  <path d="M 133.6 71 A 94 94 0 0 1 215 24 L 215 80 A 38 38 0 0 0 182.1 99 Z" fill="#dc2626" stroke="#fffaf0" stroke-width="2.5"/>
+                  <circle cx="215" cy="118" r="36" fill="#fffaf0" stroke="#d6c8a8" stroke-width="2"/>
+                  <text x="215" y="114" font-size="13.5" font-weight="800" fill="#7c4d35" text-anchor="middle">对角线</text>
+                  <text x="215" y="132" font-size="13.5" font-weight="800" fill="#7c4d35" text-anchor="middle">互补色</text>
+
+                  <!-- 外圈清晰标签 -->
+                  <text x="282" y="34" font-size="13.5" font-weight="800" fill="#6b21a8">紫 400–450</text>
+                  <text x="316" y="122" font-size="13.5" font-weight="800" fill="#1d4ed8">蓝 450–480</text>
+                  <text x="282" y="206" font-size="13.5" font-weight="800" fill="#15803d">绿 500–560</text>
+                  <text x="148" y="206" font-size="13.5" font-weight="800" fill="#4d7c0f" text-anchor="end">黄绿 560–580</text>
+                  <text x="114" y="122" font-size="13.5" font-weight="800" fill="#a16207" text-anchor="end">黄 580–600</text>
+                  <text x="148" y="34" font-size="13.5" font-weight="800" fill="#b91c1c" text-anchor="end">紫红 / 红 650</text>
+
+                  <!-- 下方两个经典盐类实例 -->
+                  <rect x="8" y="226" width="202" height="44" rx="8" fill="#e8efff" stroke="#2563eb" stroke-width="1.5"/>
+                  <text x="109" y="245" font-size="13.5" font-weight="800" fill="#1e40af" text-anchor="middle">CuSO₄ 溶液：吸黄光</text>
+                  <text x="109" y="263" font-size="13" font-weight="700" fill="#2563eb" text-anchor="middle">→ 呈现互补色「蓝色」</text>
+
+                  <rect x="220" y="226" width="202" height="44" rx="8" fill="#fae8ff" stroke="#a21caf" stroke-width="1.5"/>
+                  <text x="321" y="245" font-size="13.5" font-weight="800" fill="#86198f" text-anchor="middle">KMnO₄ 溶液：吸绿光</text>
+                  <text x="321" y="263" font-size="13" font-weight="700" fill="#a21caf" text-anchor="middle">→ 呈现互补色「紫红」</text>
+                </svg>
+              </div>
+            </div>
+          </section>
+
+          <!-- u2: 4 Electronic Transitions & R/K/B/E bands -->
+          <section class="scene" data-scene="u2_transitions_bands">
+            <div style="display:flex;flex-direction:column;gap:11px;height:100%;justify-content:center;">
+              <div class="grid-asym" style="flex:1;min-height:0;">
+                <!-- 左：分子轨道能级阶梯 + 4 类跃迁箭头 -->
+                <div class="panel reveal on" data-step-min="0" data-focus-id="mo_diagram" style="display:flex;flex-direction:column;justify-content:center;padding:10px 16px;">
+                  <div style="font-size:17px;font-weight:800;color:var(--blue);margin-bottom:2px;">有机 4 类价电子跃迁能量阶梯（σ &lt; π &lt; n &lt; π* &lt; σ*）</div>
+                  <svg viewBox="0 0 530 264" width="530" height="264" style="max-width:100%;">
+                    <defs>
+                      <marker id="mo-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7e22ce"/></marker>
+                      <marker id="mo-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker>
+                      <marker id="mo-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker>
+                      <marker id="mo-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker>
+                    </defs>
+                    <!-- 5 条轨道横线 -->
+                    <line x1="56" y1="24" x2="496" y2="24" stroke="#7e22ce" stroke-width="3" stroke-dasharray="7 4"/>
+                    <text x="48" y="29" font-size="16" font-weight="800" fill="#7e22ce" text-anchor="end">σ*</text>
+
+                    <line x1="56" y1="72" x2="496" y2="72" stroke="#b91c1c" stroke-width="3" stroke-dasharray="7 4"/>
+                    <text x="48" y="77" font-size="16" font-weight="800" fill="#b91c1c" text-anchor="end">π*</text>
+
+                    <line x1="56" y1="128" x2="496" y2="128" stroke="#b45309" stroke-width="3"/>
+                    <text x="48" y="133" font-size="16" font-weight="800" fill="#b45309" text-anchor="end">n</text>
+
+                    <line x1="56" y1="172" x2="496" y2="172" stroke="#0f766e" stroke-width="3.5"/>
+                    <text x="48" y="177" font-size="16" font-weight="800" fill="#0f766e" text-anchor="end">π</text>
+
+                    <line x1="56" y1="218" x2="496" y2="218" stroke="#27221f" stroke-width="3.5"/>
+                    <text x="48" y="223" font-size="16" font-weight="800" fill="#27221f" text-anchor="end">σ</text>
+
+                    <!-- 4 条向上跃迁箭头（双行底部标注，间距宽松） -->
+                    <line x1="108" y1="216" x2="108" y2="30" stroke="#7e22ce" stroke-width="3.5" marker-end="url(#mo-p)"/>
+                    <text x="108" y="238" font-size="14" font-weight="800" fill="#7e22ce" text-anchor="middle">σ → σ*</text>
+                    <text x="108" y="256" font-size="12.5" font-weight="700" fill="#7e22ce" text-anchor="middle">&lt;170 nm</text>
+
+                    <line x1="224" y1="126" x2="224" y2="30" stroke="#1d4ed8" stroke-width="3.5" marker-end="url(#mo-b)"/>
+                    <text x="224" y="238" font-size="14" font-weight="800" fill="#1d4ed8" text-anchor="middle">n → σ*</text>
+                    <text x="224" y="256" font-size="12.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">150–250 nm</text>
+
+                    <line x1="340" y1="170" x2="340" y2="78" stroke="#0f766e" stroke-width="4" marker-end="url(#mo-t)"/>
+                    <text x="340" y="238" font-size="14" font-weight="800" fill="#0f766e" text-anchor="middle">π → π*</text>
+                    <text x="340" y="256" font-size="12.5" font-weight="700" fill="#0f766e" text-anchor="middle">强带 ε≈10⁴</text>
+
+                    <line x1="452" y1="126" x2="452" y2="78" stroke="#b91c1c" stroke-width="3.5" marker-end="url(#mo-r)"/>
+                    <text x="452" y="238" font-size="14" font-weight="800" fill="#b91c1c" text-anchor="middle">n → π*</text>
+                    <text x="452" y="256" font-size="12.5" font-weight="700" fill="#b91c1c" text-anchor="middle">弱带 ε&lt;100</text>
+
+                    <!-- 右上区域提示框 -->
+                    <rect x="294" y="32" width="198" height="32" rx="6" fill="#e6f6f3" stroke="#0f766e" stroke-width="1.5"/>
+                    <text x="393" y="53" font-size="13" font-weight="800" fill="#0f766e" text-anchor="middle">UV-Vis 分析主战场 (&gt;200 nm)</text>
+                  </svg>
+                </div>
+
+                <!-- 右：R / K / B / E 四带速辨卡 -->
+                <div class="panel reveal" data-step-min="1" data-focus-id="rkbe" style="display:flex;flex-direction:column;justify-content:center;gap:8px;padding:12px 16px;">
+                  <div style="font-size:17.5px;font-weight:800;color:var(--rust);">四大特征吸收带（R / K / B / E）</div>
+                  <div class="eq-line" style="font-size:15px;margin:0;background:var(--crimson-soft);border-color:#fca5a5;"><span class="eq-tag" style="background:var(--crimson);">R 带</span><span><strong>n→π*</strong>（杂原子不饱和基）· 200–400 nm · <strong>弱 ε&lt;10²</strong>（丙酮 279）</span></div>
+                  <div class="eq-line" style="font-size:15px;margin:0;background:var(--teal-soft);border-color:var(--teal);"><span class="eq-tag" style="background:var(--teal);">K 带</span><span><strong>共轭 π→π*</strong> · 217–280 nm · <strong>强 ε&gt;10⁴</strong>（定量应用最广）</span></div>
+                  <div class="eq-line" style="font-size:15px;margin:0;background:var(--blue-soft);border-color:#93c5fd;"><span class="eq-tag" style="background:var(--blue);">B 带</span><span><strong>苯环 π→π*</strong> · 230–270 nm · ε≈200 · <strong>锯齿精细振动结构</strong></span></div>
+                  <div class="eq-line" style="font-size:15px;margin:0;background:var(--amber-soft);border-color:#fcd34d;"><span class="eq-tag" style="background:var(--amber);">E 带</span><span><strong>苯环 π→π*</strong> · E<sub>1</sub> ~180 nm (4.7×10<sup>4</sup>)；E<sub>2</sub> ~200 nm (7000)</span></div>
+                </div>
+              </div>
+
+              <!-- 底部 3 个常考题眼 -->
+              <div class="panel reveal" data-step-min="2" data-focus-id="traps" style="display:grid;grid-template-columns:repeat(3,1fr);gap:11px;padding:10px 16px;font-size:14.5px;">
+                <div style="background:var(--teal-soft);border:1.5px solid #5eead4;border-radius:8px;padding:7px 11px;"><strong style="color:#0f766e;">助色团（—OH / —NH₂）：</strong>自身无强吸收，接生色团成 p-π 共轭 → <strong>红移 + 增色</strong>！</div>
+                <div style="background:var(--crimson-soft);border:1.5px solid #fca5a5;border-radius:8px;padding:7px 11px;"><strong style="color:#991b1b;">紫外溶剂选型坑：</strong>环己烷/甲醇/醚 (&lt;200 nm) 可用；<strong>苯不宜作紫外溶剂</strong>！</div>
+                <div style="background:var(--amber-soft);border:1.5px solid #fcd34d;border-radius:8px;padding:7px 11px;"><strong style="color:#92400e;">无机两类跃迁：</strong><strong>CT 电荷转移</strong> (ε&gt;10⁴ 定量首选) vs <strong>d-d 跃迁</strong> (ε&lt;100，Cu<sup>2+</sup> 换 NH₃ 蓝移)！</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- u3: Polar solvent opposite shifts (pi->pi* red vs n->pi* blue) & Steric hindrance -->
+          <section class="scene" data-scene="u3_solvent_steric">
+            <div style="display:flex;flex-direction:column;gap:12px;height:100%;justify-content:center;">
+              <div class="grid-2" style="flex:1;min-height:0;">
+                <!-- 左：π→π* 极性溶剂红移 -->
+                <div class="panel reveal on" data-step-min="0" data-focus-id="pi_shift" style="display:flex;flex-direction:column;justify-content:center;padding:10px 16px;border-color:var(--crimson);">
+                  <div style="font-size:17.5px;font-weight:800;color:var(--crimson);margin-bottom:2px;">① 极性溶剂 ↑ → π→π*（K 带）「红移」！</div>
+                  <svg viewBox="0 0 500 228" width="500" height="228" style="max-width:100%;">
+                    <defs>
+                      <marker id="s3-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker>
+                      <marker id="s3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5c534a"/></marker>
+                    </defs>
+                    <text x="115" y="22" font-size="14.5" font-weight="800" fill="#5c534a" text-anchor="middle">非极性溶剂 (己烷)</text>
+                    <text x="360" y="22" font-size="14.5" font-weight="800" fill="#b91c1c" text-anchor="middle">强极性溶剂 (水/乙醇)</text>
+                    <!-- 非极性态 -->
+                    <line x1="48" y1="54" x2="182" y2="54" stroke="#b91c1c" stroke-width="3.5" stroke-dasharray="6 4"/>
+                    <text x="40" y="59" font-size="15" font-weight="800" fill="#b91c1c" text-anchor="end">π*</text>
+                    <line x1="48" y1="186" x2="182" y2="186" stroke="#27221f" stroke-width="3.5"/>
+                    <text x="40" y="191" font-size="15" font-weight="800" fill="#27221f" text-anchor="end">π</text>
+                    <line x1="115" y1="182" x2="115" y2="60" stroke="#5c534a" stroke-width="3" marker-end="url(#s3-g)"/>
+                    <text x="128" y="126" font-size="14.5" font-weight="800" fill="#5c534a">ΔE₁</text>
+                    <!-- 下降虚线 -->
+                    <line x1="182" y1="54" x2="292" y2="106" stroke="#b91c1c" stroke-width="2" stroke-dasharray="4 4"/>
+                    <line x1="182" y1="186" x2="292" y2="202" stroke="#5c534a" stroke-width="2" stroke-dasharray="4 4"/>
+                    <!-- 极性态：π* 降得多，π 降得少 -->
+                    <line x1="292" y1="106" x2="428" y2="106" stroke="#b91c1c" stroke-width="3.5" stroke-dasharray="6 4"/>
+                    <text x="436" y="102" font-size="13.5" font-weight="800" fill="#b91c1c">π* 极性大</text>
+                    <text x="436" y="120" font-size="13" font-weight="700" fill="#b91c1c">猛降稳住!</text>
+                    <line x1="292" y1="202" x2="428" y2="202" stroke="#27221f" stroke-width="3.5"/>
+                    <text x="436" y="206" font-size="13" fill="#5c534a">π 略降</text>
+                    <line x1="360" y1="198" x2="360" y2="112" stroke="#b91c1c" stroke-width="4" marker-end="url(#s3-r)"/>
+                    <text x="372" y="158" font-size="15" font-weight="800" fill="#b91c1c">ΔE₂ 变小!</text>
+                    <text x="250" y="222" font-size="14" font-weight="800" fill="#991b1b" text-anchor="middle">激发态更受极性溶剂稳定 → ΔE ↓ → λmax 红移！</text>
+                  </svg>
+                </div>
+
+                <!-- 右：n→π* 极性溶剂蓝移 -->
+                <div class="panel reveal" data-step-min="1" data-focus-id="n_shift" style="display:flex;flex-direction:column;justify-content:center;padding:10px 16px;border-color:var(--blue);">
+                  <div style="font-size:17.5px;font-weight:800;color:var(--blue);margin-bottom:2px;">② 极性溶剂 ↑ → n→π*（R 带）「蓝移」！</div>
+                  <svg viewBox="0 0 500 228" width="500" height="228" style="max-width:100%;">
+                    <defs>
+                      <marker id="s3-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker>
+                    </defs>
+                    <text x="115" y="22" font-size="14.5" font-weight="800" fill="#5c534a" text-anchor="middle">非极性溶剂 (己烷)</text>
+                    <text x="360" y="22" font-size="14.5" font-weight="800" fill="#1d4ed8" text-anchor="middle">强极性溶剂 (水/乙醇)</text>
+                    <!-- 非极性态 -->
+                    <line x1="48" y1="54" x2="182" y2="54" stroke="#1d4ed8" stroke-width="3.5" stroke-dasharray="6 4"/>
+                    <text x="40" y="59" font-size="15" font-weight="800" fill="#1d4ed8" text-anchor="end">π*</text>
+                    <line x1="48" y1="142" x2="182" y2="142" stroke="#b45309" stroke-width="3.5"/>
+                    <text x="40" y="147" font-size="15" font-weight="800" fill="#b45309" text-anchor="end">n</text>
+                    <line x1="115" y1="138" x2="115" y2="60" stroke="#5c534a" stroke-width="3" marker-end="url(#s3-g)"/>
+                    <text x="128" y="102" font-size="14.5" font-weight="800" fill="#5c534a">ΔE₁</text>
+                    <!-- 下降虚线 -->
+                    <line x1="182" y1="54" x2="292" y2="68" stroke="#5c534a" stroke-width="2" stroke-dasharray="4 4"/>
+                    <line x1="182" y1="142" x2="292" y2="198" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="4 4"/>
+                    <!-- 极性态：n 孤对形成氢键暴降！ -->
+                    <line x1="292" y1="68" x2="428" y2="68" stroke="#1d4ed8" stroke-width="3.5" stroke-dasharray="6 4"/>
+                    <text x="436" y="72" font-size="13" fill="#5c534a">π* 略降</text>
+                    <line x1="292" y1="198" x2="428" y2="198" stroke="#b45309" stroke-width="3.5"/>
+                    <text x="436" y="190" font-size="13.5" font-weight="800" fill="#1d4ed8">n 成氢键</text>
+                    <text x="436" y="207" font-size="13" font-weight="700" fill="#1d4ed8">狠拽暴降!</text>
+                    <line x1="360" y1="194" x2="360" y2="74" stroke="#1d4ed8" stroke-width="4" marker-end="url(#s3-b)"/>
+                    <text x="372" y="138" font-size="15" font-weight="800" fill="#1d4ed8">ΔE₂ 变大!</text>
+                    <text x="250" y="222" font-size="14" font-weight="800" fill="#1e40af" text-anchor="middle">丙酮：己烷 279 nm → 水中蓝移，且精细结构消失！</text>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- 底部：空间位阻扭转减色 -->
+              <div class="panel reveal" data-step-min="2" data-focus-id="steric" style="display:grid;grid-template-columns:1.15fr 0.85fr;gap:16px;padding:12px 18px;align-items:center;background:#fff7ed;border-color:#fdba74;">
+                <div style="font-size:15.5px;color:#9a3412;">
+                  <strong>空间位阻效应（p.32）：</strong>邻位大基团或<strong>顺式异构体</strong>互相顶撞，把共轭双键/苯环<strong>拧歪失去共平面性</strong> → 有效共轭断裂 → <strong>蓝移 + 减色</strong>！（反式共平面更好，λ<sub>max</sub> 更长、ε 更大）
+                </div>
+                <div style="background:#fff;border:1.5px solid #fdba74;border-radius:8px;padding:8px 12px;font-size:14.5px;color:var(--ink);text-align:center;">
+                  记忆口诀：<strong>「派大星红了 (π→π* 极性红移)，n 氢键蓝了，位阻拧歪蓝又暗！」</strong>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- u4: Beer-Lambert deviations & U-shaped relative error curve (A=0.434, 0.2-0.7) -->
+          <section class="scene" data-scene="u4_beer_error">
+            <div class="grid-asym">
+              <!-- 左：U 型误差曲线 -->
+              <div class="panel reveal" data-step-min="2" data-focus-id="u_curve" style="display:flex;flex-direction:column;justify-content:center;align-items:center;padding:12px 14px;">
+                <div style="font-size:17.5px;font-weight:800;color:var(--teal);margin-bottom:2px;">U 型相对误差曲线：Δc/c = 0.434 ΔT / (T lg T)</div>
+                <svg viewBox="0 0 520 332" width="520" height="332" style="max-width:100%;">
+                  <defs>
+                    <marker id="u4-ax" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5c534a"/></marker>
+                  </defs>
+                  <!-- 安全谷底绿色高亮区 A = 0.2 to 0.7 (x: 112 to 232) -->
+                  <rect x="112" y="34" width="120" height="248" fill="#dcfce7" opacity="0.72"/>
+                  <text x="172" y="150" font-size="14" font-weight="800" fill="#15803d" text-anchor="middle">黄金安全区</text>
+                  <text x="172" y="170" font-size="13.5" font-weight="800" fill="#166534" text-anchor="middle">A = 0.2–0.7</text>
+
+                  <!-- 坐标轴 -->
+                  <line x1="64" y1="282" x2="474" y2="282" stroke="#5c534a" stroke-width="2.5" marker-end="url(#u4-ax)"/>
+                  <line x1="64" y1="282" x2="64" y2="24" stroke="#5c534a" stroke-width="2.5" marker-end="url(#u4-ax)"/>
+                  <text x="480" y="287" font-size="15" font-weight="800" fill="#5c534a">A</text>
+                  <text x="54" y="34" font-size="14" font-weight="800" fill="#5c534a" text-anchor="end">Δc/c</text>
+
+                  <!-- X 轴刻度：0 → 64, 0.2 → 112, 0.434 → 168, 0.7 → 232, 1.0 → 304, 1.5 → 424 -->
+                  <text x="64" y="302" font-size="13" fill="#5c534a" text-anchor="middle">0</text>
+                  <text x="112" y="302" font-size="13" font-weight="800" fill="#15803d" text-anchor="middle">0.2</text>
+                  <text x="168" y="302" font-size="13.5" font-weight="800" fill="#0f766e" text-anchor="middle">0.434</text>
+                  <text x="232" y="302" font-size="13" font-weight="800" fill="#15803d" text-anchor="middle">0.7</text>
+                  <text x="304" y="302" font-size="13" fill="#5c534a" text-anchor="middle">1.0</text>
+                  <text x="424" y="302" font-size="13" fill="#5c534a" text-anchor="middle">1.5</text>
+
+                  <!-- U 型曲线（真实走势：x=76 极陡，x=112 中低，x=168 最低谷 y=224，x=232 缓升，x=304 上扬，x=420 急升） -->
+                  <path d="M 76 46 C 84 146, 96 196, 112 211 C 132 223, 152 226, 168 226 C 192 226, 214 221, 232 213 C 272 195, 326 152, 418 52" fill="none" stroke="#1d4ed8" stroke-width="4.5" stroke-linecap="round"/>
+
+                  <!-- 理论极小点标注 -->
+                  <line x1="168" y1="226" x2="168" y2="282" stroke="#0f766e" stroke-width="2" stroke-dasharray="4 4"/>
+                  <circle cx="168" cy="226" r="6.5" fill="#0f766e" stroke="#fff" stroke-width="2"/>
+                  <text x="168" y="254" font-size="13" font-weight="800" fill="#0f766e" text-anchor="middle">T = 36.8%</text>
+
+                  <!-- 左右悬崖警示 -->
+                  <text x="92" y="54" font-size="13" font-weight="800" fill="#b91c1c">过稀 (T→1)</text>
+                  <text x="92" y="72" font-size="12" fill="#991b1b">lg T→0 放大抖动</text>
+                  <text x="348" y="158" font-size="13.5" font-weight="800" fill="#b91c1c">过浓 (T→0)</text>
+                  <text x="348" y="176" font-size="12.5" fill="#991b1b">透光极弱淹没在</text>
+                  <text x="348" y="193" font-size="12.5" fill="#991b1b">暗噪声与杂散光中!</text>
+                  <text x="260" y="324" font-size="13.5" font-weight="700" fill="#5c534a" text-anchor="middle">求导极小点：ln T = −1 → T = 1/e = 0.368，A = 0.434</text>
+                </svg>
+              </div>
+
+              <!-- 右：朗伯比尔公式 + 透光率平方坑 + 偏离三因 -->
+              <div class="panel" style="display:flex;flex-direction:column;justify-content:center;gap:12px;padding:14px 18px;">
+                <div class="reveal on" data-step-min="0" data-focus-id="beer_calc" style="background:var(--teal-soft);border:2px solid var(--teal);border-radius:10px;padding:11px 14px;">
+                  <div class="mono" style="font-size:24px;font-weight:800;color:#134e4a;text-align:center;">
+                    A = −lg T = ε b c　｜　ε = (M/10)·E<sup>1%</sup><sub>1cm</sub>
+                  </div>
+                  <div style="font-size:15px;color:#0f766e;margin-top:6px;">
+                    <strong>p.41 透光率平方秒杀坑：</strong>c 或 b 翻倍 → A 变 2A → <strong>T 变 T<sup>2</sup></strong>！<br>
+                    例：吸光 40%（T=0.6）浓度加倍 → T' = 0.6<sup>2</sup> = <strong>36%</strong>！
+                  </div>
+                </div>
+
+                <div class="reveal" data-step-min="1" data-focus-id="deviations" style="display:flex;flex-direction:column;gap:8px;">
+                  <div style="font-size:17px;font-weight:800;color:var(--crimson);">偏离朗伯-比尔定律三大元凶</div>
+                  <div class="eq-line" style="font-size:15px;margin:0;background:var(--crimson-soft);border-color:#fca5a5;"><span class="eq-tag" style="background:var(--crimson);">非单色光</span><span>最常见！ε<sub>1</sub>≠ε<sub>2</sub> 数学必<strong>负偏离</strong>下弯 → 必选 <strong>λ<sub>max</sub> 平顶 + 窄缝</strong></span></div>
+                  <div class="eq-line" style="font-size:15px;margin:0;background:var(--amber-soft);border-color:#fcd34d;"><span class="eq-tag" style="background:var(--amber);">化学因素</span><span>离解 (Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> 水解) / 缔合 (亚甲基蓝二聚) → <strong>正或负偏离</strong></span></div>
+                  <div class="eq-line" style="font-size:15px;margin:0;background:var(--blue-soft);border-color:#93c5fd;"><span class="eq-tag" style="background:var(--blue);">光学杂散</span><span>杂散光致高 A 负偏离；微粒散射 <strong>∝ 1/λ<sup>4</sup></strong>（紫外区影响更大）</span></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- u5: pKa methyl orange, Mn/Cr simultaneous, Dual-wavelength & PDA optics -->
+          <section class="scene" data-scene="u5_apps_instruments">
+            <div style="display:flex;flex-direction:column;gap:12px;height:100%;justify-content:center;">
+              <div class="grid-2" style="flex:0.95;min-height:0;">
+                <!-- 左上：甲基橙 pKa 实题 (p.68) -->
+                <div class="panel reveal on" data-step-min="0" data-focus-id="pka" style="display:flex;flex-direction:column;justify-content:center;gap:6px;padding:12px 16px;background:var(--blue-soft);border-color:var(--blue);">
+                  <div style="font-size:16.5px;font-weight:800;color:#1e40af;">① 测弱酸 pK<sub>a</sub>（原课件 p.68 甲基橙实题）</div>
+                  <div class="mono" style="background:#fff;border:1.5px solid #93c5fd;border-radius:8px;padding:6px 10px;text-align:center;font-size:18px;font-weight:800;color:#1e3a8a;">
+                    pK<sub>a</sub> = pH + lg [ (A − A<sub>A⁻</sub>) / (A<sub>HA</sub> − A) ]
+                  </div>
+                  <div style="font-size:14.5px;color:var(--ink);">
+                    酸平台 A<sub>HA</sub> = <strong>0.890</strong>，碱平台 A<sub>A⁻</sub> = <strong>0.260</strong>；pH=3.41 时 A = <strong>0.552</strong><br>
+                    → pK<sub>a</sub> = 3.41 + lg(0.292 / 0.338) = <strong>3.35</strong>！
+                  </div>
+                </div>
+
+                <!-- 右上：Mn/Cr 多组分联立 (p.71-72) -->
+                <div class="panel reveal" data-step-min="1" data-focus-id="multi" style="display:flex;flex-direction:column;justify-content:center;gap:6px;padding:12px 16px;background:var(--amber-soft);border-color:var(--amber);">
+                  <div style="font-size:16.5px;font-weight:800;color:#92400e;">② 多组分联立（p.71 钢样 Mn / Cr 同时定量）</div>
+                  <div class="mono" style="background:#fff;border:1.5px solid #fcd34d;border-radius:8px;padding:6px 10px;font-size:15px;font-weight:700;color:#78350f;">
+                    A<sub>440</sub> = 95.0 c<sub>Mn</sub> + 369.0 c<sub>Cr</sub> = 0.204<br>
+                    A<sub>545</sub> = 2350 c<sub>Mn</sub> + 11.0 c<sub>Cr</sub> = 0.860
+                  </div>
+                  <div style="font-size:14.5px;color:#78350f;">
+                    解得 c<sub>Mn</sub>=3.64×10<sup>−4</sup> M (<strong>0.10%</strong>)，c<sub>Cr</sub>=4.59×10<sup>−4</sup> M (<strong>0.24%</strong>)<br>
+                    <strong style="color:var(--crimson);">易忘坑：</strong>Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> 含 <strong>2 个 Cr</strong>，算 ω(Cr) 必乘 2！
+                  </div>
+                </div>
+              </div>
+
+              <!-- 下半：双波长 & PDA 先过样再分光 SVG -->
+              <div class="panel reveal" data-step-min="2" data-focus-id="pda_dual" style="padding:10px 16px;">
+                <svg viewBox="0 0 1120 182" width="1120" height="182" style="max-width:100%;display:block;margin:0 auto;">
+                  <defs>
+                    <marker id="u5-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker>
+                  </defs>
+                  <!-- 左：双波长光路 -->
+                  <rect x="6" y="6" width="490" height="170" rx="10" fill="#fffaf0" stroke="#7c4d35" stroke-width="2"/>
+                  <text x="20" y="30" font-size="15.5" font-weight="800" fill="#7c4d35">③ 双波长光度计（扣浑浊背景 / 消共存干扰）</text>
+                  <rect x="22" y="46" width="84" height="34" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+                  <text x="64" y="68" font-size="13.5" font-weight="800" fill="#92400e" text-anchor="middle">λ₁ + λ₂</text>
+                  <line x1="106" y1="63" x2="138" y2="63" stroke="#0f766e" stroke-width="2.5" marker-end="url(#u5-arr)"/>
+                  <rect x="142" y="46" width="82" height="34" rx="6" fill="#e8efff" stroke="#1d4ed8" stroke-width="1.5"/>
+                  <text x="183" y="68" font-size="13.5" font-weight="800" fill="#1e40af" text-anchor="middle">斩光器</text>
+                  <line x1="224" y1="63" x2="256" y2="63" stroke="#0f766e" stroke-width="2.5" marker-end="url(#u5-arr)"/>
+                  <rect x="260" y="46" width="96" height="34" rx="6" fill="#e6f6f3" stroke="#0f766e" stroke-width="2"/>
+                  <text x="308" y="68" font-size="13.5" font-weight="800" fill="#134e4a" text-anchor="middle">单样品池</text>
+                  <line x1="356" y1="63" x2="388" y2="63" stroke="#0f766e" stroke-width="2.5" marker-end="url(#u5-arr)"/>
+                  <rect x="392" y="46" width="88" height="34" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+                  <text x="436" y="68" font-size="13.5" font-weight="800" fill="#334155" text-anchor="middle">PMT</text>
+                  <text x="251" y="114" font-size="17.5" font-weight="800" fill="#0f766e" text-anchor="middle">ΔA = A(λ₁) − A(λ₂) = (ε₁ − ε₂) b c</text>
+                  <text x="251" y="142" font-size="13.5" fill="#5c534a" text-anchor="middle">同池交替测两波长：扣浑浊散射；选干扰物等吸收点实现零干扰！</text>
+                  <text x="251" y="164" font-size="13.5" font-weight="800" fill="#b91c1c" text-anchor="middle">比色皿必记：&lt; 320 nm 紫外必用「熔融石英池」，玻璃会挡光！</text>
+
+                  <!-- 右：PDA 光路（先过样再分光 p.49 思考题） -->
+                  <rect x="514" y="6" width="600" height="170" rx="10" fill="#e6f6f3" stroke="#0f766e" stroke-width="2.5"/>
+                  <text x="530" y="30" font-size="15.5" font-weight="800" fill="#134e4a">④ 二极管阵列 PDA（p.49 思考题：为何「先过样、再分光」？）</text>
+                  <rect x="532" y="46" width="90" height="34" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+                  <text x="577" y="68" font-size="13.5" font-weight="800" fill="#92400e" text-anchor="middle">复合光源</text>
+                  <line x1="622" y1="63" x2="656" y2="63" stroke="#0f766e" stroke-width="2.5" marker-end="url(#u5-arr)"/>
+                  <rect x="660" y="46" width="108" height="34" rx="6" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2"/>
+                  <text x="714" y="68" font-size="13.5" font-weight="800" fill="#fff" text-anchor="middle">先过样品池!</text>
+                  <line x1="768" y1="63" x2="802" y2="63" stroke="#0f766e" stroke-width="2.5" marker-end="url(#u5-arr)"/>
+                  <rect x="806" y="46" width="108" height="34" rx="6" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2"/>
+                  <text x="860" y="68" font-size="13.5" font-weight="800" fill="#fff" text-anchor="middle">全息光栅分光</text>
+                  <line x1="914" y1="63" x2="948" y2="63" stroke="#0f766e" stroke-width="2.5" marker-end="url(#u5-arr)"/>
+                  <rect x="952" y="46" width="144" height="34" rx="6" fill="#0f766e" stroke="#115e59" stroke-width="2"/>
+                  <text x="1024" y="68" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">1024 二极管阵列</text>
+
+                  <text x="532" y="114" font-size="14.5" font-weight="800" fill="#134e4a">答案：① 需 0.1 s (100 ms) 一次性同时拍完 190–900 nm 全谱（适动力学 / HPLC）</text>
+                  <text x="532" y="140" font-size="14.5" font-weight="800" fill="#0f766e">② 复合光照射时间极短（仅 0.1 s），根本来不及引起样品光化学分解！</text>
+                  <text x="532" y="164" font-size="13.5" fill="#5c534a">校准三件套：波长用镨钕/钬玻璃 · 吸光度用 K₂Cr₂O₇/CuSO₄ · 比色皿配对差 &lt;1%</text>
+                </svg>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="subtitle-bar" id="subtitle-bar">
+          <div class="subtitle-box" id="subtitle-text">点击下方「播放」开始动态精讲</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapters chrome-only" id="chapters" aria-label="分镜章节导航"></div>
+
+    <div class="controls chrome-only">
+      <div class="scrubber-row">
+        <label for="scrubber" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);">播放进度</label>
+        <span class="time-label" id="time-now">00:00</span>
+        <input type="range" class="scrubber" id="scrubber" min="0" max="100" step="0.1" value="0" aria-valuetext="00:00 / 00:00">
+        <span class="time-label" id="time-total">00:00</span>
+      </div>
+      <div class="ctrl-btns">
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" id="btn-play">▶ 播放</button>
+          <button type="button" class="btn" id="btn-prev">⏮ 上一节</button>
+          <button type="button" class="btn" id="btn-next">⏭ 下一节</button>
+          <button type="button" class="btn" id="btn-restart">↺ 重播</button>
+        </div>
+        <div class="btn-group">
+          <label for="speed-sel" style="font-size:0.84rem;color:var(--ink-soft);font-weight:700;">倍速</label>
+          <select id="speed-sel" class="btn"><option value="0.75">0.75×</option><option value="1" selected>1.0×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>
+          <button type="button" class="btn" id="btn-sub">字幕：开</button>
+          <button type="button" class="btn" id="btn-mute">🔊 声音：开</button>
+          <a class="btn btn-rust" href="exams.html#ch5">去刷 Ch5 原卷 →</a>
+        </div>
+      </div>
+    </div>
+
+        <nav class="episode-nav chrome-only" aria-label="微课剧集导航" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 6px;">
+      <a class="btn" href="lesson-ch04-aas.html">← 上一集：Ch4 原子吸收 AAS</a>
+      <a class="btn" href="index.html#micro-lessons">☰ 全部微课目录</a>
+      <a class="btn" href="lesson-ch06-luminescence.html">下一集：Ch6 分子发光 →</a>
+    </nav>
+    <div class="source-note chrome-only" id="source-note"></div>
+  </div>
+
+  <audio id="lesson-audio" preload="auto"></audio>
+  <script src="assets/lessons/ch05-uvvis/timeline-data.js"></script>
+  <script src="assets/lessons/player.js"></script>
+</body>
+</html>

@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ch9–10 动态精讲：电分析导论与电位分析法 · 分析化学 I-2</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fdf6e3' stroke='%237c4d35' stroke-width='4'/%3E%3Cpolygon points='25,18 47,32 25,46' fill='%230f766e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/lessons/player.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar chrome-only">
+      <div class="topbar-left">
+        <a href="ch09.html">← Ch9 讲义</a>
+        <span>/</span>
+        <a href="ch10.html">Ch10 讲义</a>
+        <span>/</span>
+        <strong>Ch9–10 · 电分析导论与电位分析精讲</strong>
+        <span class="topbar-badge">SVG 矢量 · ISE 剖面 &amp; 0.258 V 勘误</span>
+      </div>
+      <div class="topbar-left">
+        <a class="btn" href="chrom-calc.html">🧮 计算专项馆</a>
+        <a class="btn" href="formulas.html">📐 公式速查</a>
+      </div>
+    </header>
+
+    <div class="stage-viewport" id="stage-viewport">
+      <div class="stage-canvas" id="stage-canvas" role="region" aria-label="Ch9-10 电分析与电位分析动态讲解画面">
+        <div class="stage-head">
+          <div>
+            <span class="chapter-pill" id="stage-chapter">01 · 电子滑梯与盐桥消液接</span>
+            <span class="stage-title" id="stage-title">原电池 vs 电解池阴阳转换 &amp; 盐桥怎样抹平液接电位？</span>
+          </div>
+          <div class="stage-page" id="stage-page">1 / 5</div>
+        </div>
+
+        <div class="stage-body">
+          <!-- Scene 1: Galvanic vs Electrolytic & Salt Bridge -->
+          <section class="scene active" data-scene="e1_cell_saltbridge">
+            <div class="grid-asym">
+              <div class="panel" style="display:flex;flex-direction:column;justify-content:center;align-items:center;padding:12px 14px;">
+                <div style="font-size:17px;font-weight:800;margin-bottom:4px;">电子落差滑梯（原电池）与饱和 KCl 盐桥抹平液接电位</div>
+                <svg viewBox="0 0 560 365" width="560" height="365" style="max-width:100%;">
+                  <defs>
+                    <marker id="ec-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker>
+                    <marker id="ec-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker>
+                    <marker id="ec-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker>
+                    <marker id="ec-amb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b45309"/></marker>
+                  </defs>
+
+                  <!-- Top: Galvanic Cell + Salt Bridge -->
+                  <g class="reveal on" data-step-min="0" data-focus-id="galvanic">
+                    <rect x="6" y="4" width="548" height="230" rx="11" fill="#fdf6e3" stroke="#d6c8a8" stroke-width="1.6"/>
+                    <text x="20" y="25" font-size="14" font-weight="800" fill="#0f766e">自发原电池 (E &gt; 0)：电子顺外电路滑向正极</text>
+
+                    <!-- External wire & electron slide -->
+                    <polyline points="114,96 114,44 446,44 446,96" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+                    <rect x="234" y="30" width="92" height="26" rx="13" fill="#e8efff" stroke="#1d4ed8" stroke-width="2"/>
+                    <text x="280" y="48" font-size="13.5" font-weight="800" fill="#1e40af" text-anchor="middle">e⁻ 滑梯 →</text>
+                    <line x1="150" y1="44" x2="215" y2="44" stroke="#1d4ed8" stroke-width="3" marker-end="url(#ec-blue)"/>
+                    <line x1="342" y1="44" x2="410" y2="44" stroke="#1d4ed8" stroke-width="3" marker-end="url(#ec-blue)"/>
+
+                    <!-- Left beaker (Zn anode) -->
+                    <rect x="42" y="108" width="166" height="114" rx="8" fill="#e8efff" fill-opacity="0.55" stroke="#5c534a" stroke-width="2.2"/>
+                    <rect x="102" y="88" width="24" height="110" rx="3" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+                    <rect x="64" y="61" width="100" height="20" rx="5" fill="#fffaf0" stroke="#fca5a5" stroke-width="1"/>
+                    <text x="114" y="75" font-size="12.5" font-weight="800" fill="#b91c1c" text-anchor="middle">Zn (− 阳极)</text>
+                    <text x="124" y="213" font-size="12.5" font-weight="800" fill="#1e40af" text-anchor="middle">Zn → Zn²⁺ + 2e⁻ (氧化)</text>
+
+                    <!-- Right beaker (Cu cathode) -->
+                    <rect x="352" y="108" width="166" height="114" rx="8" fill="#ccfbf1" fill-opacity="0.55" stroke="#5c534a" stroke-width="2.2"/>
+                    <rect x="434" y="88" width="24" height="110" rx="3" fill="#d97706" stroke="#7c2d12" stroke-width="2"/>
+                    <rect x="396" y="61" width="100" height="20" rx="5" fill="#fffaf0" stroke="#99f6e4" stroke-width="1"/>
+                    <text x="446" y="75" font-size="12.5" font-weight="800" fill="#0f766e" text-anchor="middle">Cu (+ 阴极)</text>
+                    <text x="436" y="213" font-size="12.5" font-weight="800" fill="#0f766e" text-anchor="middle">Cu²⁺ + 2e⁻ → Cu (还原)</text>
+                  </g>
+
+                  <!-- U-tube Salt Bridge -->
+                  <g class="reveal" data-step-min="2" data-focus-id="saltbridge">
+                    <path d="M 182 178 L 182 96 Q 182 78 202 78 L 358 78 Q 378 78 378 96 L 378 178" fill="none" stroke="#b45309" stroke-width="24" stroke-linecap="round"/>
+                    <path d="M 182 178 L 182 96 Q 182 78 202 78 L 358 78 Q 378 78 378 96 L 378 178" fill="none" stroke="#fef3c7" stroke-width="18" stroke-linecap="round"/>
+                    <rect x="190" y="65" width="180" height="24" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+                    <text x="280" y="82" font-size="11.5" font-weight="800" fill="#92400e" text-anchor="middle">饱和 KCl 盐桥 (φ液接 ≈ 1–2 mV)</text>
+                    <line x1="258" y1="108" x2="210" y2="108" stroke="#b91c1c" stroke-width="2.4" marker-end="url(#ec-red)"/>
+                    <text x="234" y="124" font-size="12" font-weight="800" fill="#b91c1c" text-anchor="middle">← Cl⁻</text>
+                    <line x1="302" y1="108" x2="350" y2="108" stroke="#0f766e" stroke-width="2.4" marker-end="url(#ec-teal)"/>
+                    <text x="326" y="124" font-size="12" font-weight="800" fill="#0f766e" text-anchor="middle">K⁺ →</text>
+                    <text x="280" y="154" font-size="12" font-weight="800" fill="#7c4d35" text-anchor="middle">K⁺ 与 Cl⁻ 迁移数 ≈ 0.5</text>
+                    <text x="280" y="172" font-size="11.5" font-weight="700" fill="#5c534a" text-anchor="middle">齐步中和电荷，抹平液接！</text>
+                  </g>
+
+                  <!-- Bottom: Polarity Flip Rule Card -->
+                  <g class="reveal" data-step-min="1" data-focus-id="electrolytic">
+                    <rect x="6" y="244" width="548" height="114" rx="11" fill="#fee2e2" fill-opacity="0.45" stroke="#fca5a5" stroke-width="1.8"/>
+                    <text x="280" y="268" font-size="15" font-weight="800" fill="#991b1b" text-anchor="middle">⚡ 原电池 vs 电解池：正负极反转，阴阳极定义永不变！</text>
+                    <rect x="20" y="278" width="250" height="70" rx="8" fill="#fffaf0" stroke="#0f766e" stroke-width="1.6"/>
+                    <text x="145" y="299" font-size="13.5" font-weight="800" fill="#0f766e" text-anchor="middle">原电池（自发 E &gt; 0）</text>
+                    <text x="145" y="320" font-size="13" font-weight="700" fill="#27221f" text-anchor="middle">阳极(氧化) = 负极(−)</text>
+                    <text x="145" y="339" font-size="13" font-weight="700" fill="#27221f" text-anchor="middle">阴极(还原) = 正极(+)</text>
+
+                    <rect x="290" y="278" width="250" height="70" rx="8" fill="#fffaf0" stroke="#b91c1c" stroke-width="1.6"/>
+                    <text x="415" y="299" font-size="13.5" font-weight="800" fill="#b91c1c" text-anchor="middle">电解池（外加电源 E &lt; 0）</text>
+                    <text x="415" y="320" font-size="13" font-weight="700" fill="#27221f" text-anchor="middle">阳极(氧化) = 正极(+) ← 反转!</text>
+                    <text x="415" y="339" font-size="13" font-weight="700" fill="#27221f" text-anchor="middle">阴极(还原) = 负极(−) ← 反转!</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="panel" style="display:flex;flex-direction:column;justify-content:center;gap:12px;padding:16px 18px;">
+                <div class="panel reveal on" data-step-min="0" style="background:var(--teal-soft);border:2px solid var(--teal);padding:12px 15px;">
+                  <div style="font-size:16.5px;font-weight:800;color:#0f766e;">电池图解规则与电动势通式</div>
+                  <div class="mono" style="font-size:16px;font-weight:800;color:#134e4a;background:#fff;border-radius:8px;padding:7px 9px;margin:6px 0;border:1.5px solid var(--teal);text-align:center;">
+                    (−) Zn | ZnSO<sub>4</sub>(a<sub>1</sub>) ‖ CuSO<sub>4</sub>(a<sub>2</sub>) | Cu (+)
+                  </div>
+                  <div style="font-size:15px;color:#134e4a;">
+                    <strong>E<sub>电池</sub> = φ<sub>右</sub> − φ<sub>左</sub> + φ<sub>液接</sub></strong>（左阳右阴，加盐桥后 φ<sub>液接</sub> ≈ 0）
+                  </div>
+                </div>
+
+                <div class="panel reveal" data-step-min="1" style="background:#f8f1e0;border-color:var(--line);padding:11px 15px;font-size:15px;line-height:1.5;">
+                  <div style="font-weight:800;color:var(--rust);font-size:16px;">秒判口诀：氧化总在阳极，还原总在阴极</div>
+                  <div>• 看到 <strong>E &gt; 0</strong> → 自发原电池（左负右正）</div>
+                  <div>• 看到 <strong>E &lt; 0</strong> → 非自发电解池（阳正阴负）</div>
+                </div>
+
+                <div class="panel reveal" data-step-min="2" style="background:var(--amber-soft);border:2px solid var(--amber);padding:12px 15px;font-size:14.8px;color:#78350f;line-height:1.52;">
+                  <div style="font-weight:800;color:#92400e;font-size:16px;">盐桥三条件（必背！）</div>
+                  <div>① <strong>不含待测离子</strong>且不与试液反应；</div>
+                  <div>② 正负离子<strong>迁移数相近（≈0.5）</strong>：KCl、KNO<sub>3</sub>、NH<sub>4</sub>Cl；</div>
+                  <div>③ 盐桥离子强度为试液 <strong>5–10 倍以上</strong>！</div>
+                  <div style="margin-top:4px;color:#b91c1c;font-weight:800;">⚠️ 测 Cl<sup>−</sup> / Ag<sup>+</sup> 换双液接盐桥（外填 NaNO<sub>3</sub> / LiAc）</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Scene 2: Three-electrode circuit, Reference electrodes & Nernst fix -->
+          <section class="scene" data-scene="e2_three_elec_nernst">
+            <div class="grid-asym">
+              <div class="panel" style="display:flex;flex-direction:column;justify-content:center;align-items:center;padding:12px 14px;">
+                <div style="font-size:17px;font-weight:800;margin-bottom:4px;">三电极分流防极化电路（电流路 vs 零电流电位路）</div>
+                <svg viewBox="0 0 560 365" width="560" height="365" style="max-width:100%;">
+                  <defs>
+                    <marker id="te-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker>
+                    <marker id="te-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker>
+                  </defs>
+
+                  <!-- Top circuit: Three-electrode cell -->
+                  <g class="reveal on" data-step-min="0" data-focus-id="three_elec">
+                    <!-- Current loop (WE <-> CE) -->
+                    <polyline points="120,165 120,32 456,32 456,165" fill="none" stroke="#b91c1c" stroke-width="3.2"/>
+                    <rect x="218" y="16" width="138" height="32" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+                    <text x="287" y="37" font-size="13.5" font-weight="800" fill="#991b1b" text-anchor="middle">大电流回路 (A)</text>
+                    <line x1="150" y1="32" x2="206" y2="32" stroke="#b91c1c" stroke-width="3.2" marker-end="url(#te-red)"/>
+                    <line x1="366" y1="32" x2="424" y2="32" stroke="#b91c1c" stroke-width="3.2" marker-end="url(#te-red)"/>
+
+                    <!-- Potential loop (WE <-> RE) -->
+                    <polyline points="120,110 294,110 294,165" fill="none" stroke="#0f766e" stroke-width="3" stroke-dasharray="7 4"/>
+                    <rect x="148" y="92" width="124" height="34" rx="8" fill="#e6f6f3" stroke="#0f766e" stroke-width="2"/>
+                    <text x="210" y="114" font-size="13" font-weight="800" fill="#0f766e" text-anchor="middle">高阻电压表 i ≈ 0</text>
+
+                    <!-- Cell vessel -->
+                    <rect x="46" y="156" width="468" height="106" rx="10" fill="#e8efff" fill-opacity="0.48" stroke="#5c534a" stroke-width="2.2"/>
+                    <!-- WE -->
+                    <rect x="106" y="146" width="28" height="90" rx="4" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2"/>
+                    <text x="120" y="253" font-size="13" font-weight="800" fill="#1e40af" text-anchor="middle">工作电极 WE</text>
+                    <!-- RE -->
+                    <rect x="280" y="146" width="28" height="90" rx="4" fill="#0f766e" stroke="#134e4a" stroke-width="2"/>
+                    <text x="294" y="253" font-size="13" font-weight="800" fill="#0f766e" text-anchor="middle">参比 RE (不极化!)</text>
+                    <!-- CE -->
+                    <rect x="442" y="146" width="28" height="90" rx="4" fill="#b45309" stroke="#78350f" stroke-width="2"/>
+                    <text x="456" y="253" font-size="13" font-weight="800" fill="#92400e" text-anchor="middle">辅助电极 Pt</text>
+                  </g>
+
+                  <!-- Bottom: Reference potential scale -->
+                  <g class="reveal" data-step-min="1" data-focus-id="ref_table">
+                    <rect x="12" y="274" width="536" height="84" rx="10" fill="#fffaf0" stroke="#d6c8a8" stroke-width="1.8"/>
+                    <text x="24" y="295" font-size="14" font-weight="800" fill="#7c4d35">25℃ 常用参比电位标尺 (vs SHE = 0.0000 V)</text>
+                    <line x1="36" y1="322" x2="524" y2="322" stroke="#5c534a" stroke-width="2.2"/>
+                    <!-- Ticks -->
+                    <circle cx="56" cy="322" r="5" fill="#475569"/><text x="56" y="312" font-size="11.5" font-weight="800" fill="#475569" text-anchor="middle">SHE</text><text x="56" y="344" font-size="11.5" fill="#475569" text-anchor="middle">0.000 V</text>
+                    <circle cx="218" cy="322" r="6" fill="#0f766e"/><text x="218" y="311" font-size="11.5" font-weight="800" fill="#0f766e" text-anchor="middle">饱和 Ag/AgCl</text><text x="218" y="344" font-size="11.5" font-weight="800" fill="#0f766e" text-anchor="middle">+0.199 V</text>
+                    <circle cx="310" cy="322" r="6" fill="#b91c1c"/><text x="310" y="311" font-size="11.5" font-weight="800" fill="#b91c1c" text-anchor="middle">φθ(AgCl/Ag)</text><text x="310" y="344" font-size="11.5" font-weight="800" fill="#b91c1c" text-anchor="middle">+0.2223 V</text>
+                    <circle cx="404" cy="322" r="6" fill="#1d4ed8"/><text x="404" y="311" font-size="11.5" font-weight="800" fill="#1e40af" text-anchor="middle">饱和 SCE</text><text x="404" y="344" font-size="11.5" font-weight="800" fill="#1e40af" text-anchor="middle">+0.2438 V</text>
+                    <circle cx="496" cy="322" r="5" fill="#b45309"/><text x="496" y="311" font-size="11.5" font-weight="800" fill="#92400e" text-anchor="middle">0.1M 甘汞</text><text x="496" y="344" font-size="11.5" fill="#92400e" text-anchor="middle">+0.3337 V</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="panel" style="display:flex;flex-direction:column;justify-content:center;gap:11px;padding:14px 16px;">
+                <div class="panel reveal" data-step-min="1" style="background:var(--teal-soft);border:1.8px solid var(--teal);padding:10px 13px;font-size:14.2px;">
+                  <div style="font-weight:800;color:#0f766e;font-size:15.5px;margin-bottom:4px;">甘汞 SCE vs Ag/AgCl 必考差异</div>
+                  <table class="stage-table" style="font-size:13.5px;">
+                    <thead><tr><th>参比电极</th><th>0.1M / 1.0M / 饱和</th><th>温度与介质特点</th></tr></thead>
+                    <tbody>
+                      <tr><td><strong>甘汞电极</strong></td><td>0.3337 / 0.2801 / <strong>0.2438 V</strong></td><td style="color:var(--crimson);font-weight:700;">忌 &gt;60℃（歧化分解）</td></tr>
+                      <tr><td><strong>Ag/AgCl</strong></td><td>0.2881 / ~0.235 / <strong>0.199 V</strong><br>（<strong>φ<sup>θ</sup> = +0.2223 V</strong>）</td><td style="color:var(--green);font-weight:700;">可耐 &gt;60℃ 高温 &amp; 非水介质！</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="panel reveal" data-step-min="2" data-focus-id="nernst_fix" style="background:var(--crimson-soft);border:2px solid var(--crimson);padding:11px 14px;font-size:14.5px;line-height:1.5;">
+                  <div style="font-weight:800;color:#991b1b;font-size:16px;">⚠️ 能斯特方程防错（课件 p.11 正负号勘误！）</div>
+                  <div class="mono" style="background:#fff;border-radius:7px;padding:6px 8px;margin:5px 0;font-weight:800;color:#1e3a8a;text-align:center;font-size:15.5px;">
+                    单电极：φ = φ<sup>θ</sup> + (0.0592/n) lg(a<sub>Ox</sub>/a<sub>Red</sub>)<br>
+                    完整电池：E = E<sup>θ</sup> <span style="color:#b91c1c;text-decoration:underline;">−</span> (0.0592/n) lg Q
+                  </div>
+                  <div style="color:#7f1d1d;">原课件 p.11 误印为 <code>+ lg(产物/反应物)</code>！严格必为<strong>减号</strong>；平衡时 E=0 → <strong>E<sup>θ</sup> = +(0.0592/n) lg K<sup>θ</sup></strong>。</div>
+                </div>
+
+                <div class="panel reveal" data-step-min="2" style="background:#f8f1e0;border-color:var(--line);padding:9px 13px;font-size:14.2px;">
+                  <strong>半反应组合（按 n 加权，绝不直加）：</strong><br>
+                  φ<sup>θ</sup>(Fe<sup>3+</sup>/Fe) = [1×(+0.771) + 2×(−0.447)] / (1+2) = <strong style="color:var(--blue);">−0.041 V</strong>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Scene 3: pH Glass & LaF3 Dual Cross-Section SVG -->
+          <section class="scene" data-scene="e3_ise_ph_f">
+            <div style="display:flex;flex-direction:column;gap:10px;height:100%;justify-content:center;">
+              <div class="grid-2" style="height:auto;flex:1;">
+                <!-- Left: pH Glass Electrode -->
+                <div class="panel" style="display:flex;flex-direction:column;justify-content:space-between;padding:12px 14px;">
+                  <div class="reveal on" data-step-min="0" data-focus-id="ph_glass">
+                    <div style="font-size:17px;font-weight:800;color:var(--blue);margin-bottom:2px;">① pH 玻璃电极（非晶体刚性基质膜）</div>
+                    <svg viewBox="0 0 530 226" width="530" height="226" style="max-width:100%;">
+                      <defs>
+                        <marker id="ph-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker>
+                        <marker id="ph-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b45309"/></marker>
+                      </defs>
+                      <!-- Outer test solution -->
+                      <rect x="6" y="6" width="236" height="214" rx="10" fill="#e8efff" fill-opacity="0.5" stroke="#93c5fd" stroke-width="1.6"/>
+                      <text x="124" y="25" font-size="13" font-weight="800" fill="#1e40af" text-anchor="middle">外待测液 (aH⁺ 未知)</text>
+                      <!-- Glass stem & bulb -->
+                      <path d="M 94 34 L 94 114 A 46 46 0 1 0 154 114 L 154 34" fill="#fef3c7" stroke="#0f766e" stroke-width="6"/>
+                      <path d="M 94 34 L 94 114 A 46 46 0 1 0 154 114 L 154 34" fill="none" stroke="#99f6e4" stroke-width="2" stroke-dasharray="4 3"/>
+                      <!-- Internal Ag/AgCl wire -->
+                      <line x1="124" y1="32" x2="124" y2="148" stroke="#334155" stroke-width="3.5"/>
+                      <rect x="119" y="110" width="10" height="36" rx="2" fill="#475569"/>
+                      <text x="124" y="176" font-size="11.5" font-weight="800" fill="#92400e" text-anchor="middle">0.1M HCl</text>
+                      <rect x="98" y="74" width="52" height="18" rx="4" fill="#fef3c7" opacity="0.92"/>
+                      <text x="124" y="88" font-size="10.5" font-weight="800" fill="#334155" text-anchor="middle">Ag/AgCl</text>
+
+                      <!-- Zoomed hydrated gel layer diagram on right -->
+                      <rect x="254" y="6" width="270" height="214" rx="10" fill="#fffaf0" stroke="#d6c8a8" stroke-width="1.6"/>
+                      <text x="389" y="25" font-size="13.5" font-weight="800" fill="#0f766e" text-anchor="middle">薄玻璃膜 (~0.1 mm) 水化层剖面</text>
+                      <rect x="330" y="38" width="26" height="122" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.6"/>
+                      <rect x="356" y="38" width="66" height="122" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+                      <rect x="422" y="38" width="26" height="122" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.6"/>
+                      <text x="389" y="96" font-size="12" font-weight="800" fill="#92400e" text-anchor="middle">干玻璃</text>
+                      <text x="389" y="114" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">Na₂O-CaO</text>
+                      <text x="389" y="128" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">-SiO₂</text>
+                      <text x="292" y="64" font-size="12" font-weight="800" fill="#1e40af" text-anchor="middle">外液 H⁺</text>
+                      <line x1="274" y1="80" x2="326" y2="80" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#ph-b)"/>
+                      <line x1="326" y1="102" x2="274" y2="102" stroke="#b45309" stroke-width="2.2" marker-end="url(#ph-a)"/>
+                      <text x="292" y="120" font-size="12" font-weight="800" fill="#b45309" text-anchor="middle">Na⁺ 交换</text>
+                      <text x="486" y="96" font-size="12" font-weight="800" fill="#0f766e" text-anchor="middle">内液 H⁺</text>
+                      <text x="486" y="114" font-size="11" fill="#475569" text-anchor="middle">(恒定)</text>
+                      <text x="389" y="182" font-size="13" font-weight="800" fill="#134e4a" text-anchor="middle">φ膜 = K′ − 0.0592 pH (25℃)</text>
+                      <text x="389" y="204" font-size="12" font-weight="700" fill="#5c534a" text-anchor="middle">实用式：pHx = pHs + (Es − Ex) / 0.0592</text>
+                    </svg>
+                  </div>
+
+                  <div class="panel reveal" data-step-min="1" data-focus-id="ph_traps" style="background:var(--crimson-soft);border:1.8px solid var(--crimson);padding:10px 13px;font-size:14px;line-height:1.48;color:#7f1d1d;">
+                    <div><strong>① 碱差/钠差（pH &gt; 9–10）</strong>：响应 Na<sup>+</sup> → 测值<strong>偏低</strong>（换锂玻璃电极）</div>
+                    <div><strong>② 酸差（pH &lt; 1）</strong>：水活度下降 → 测值<strong>偏高</strong>；<strong>不对称电位</strong>靠标液定位消除</div>
+                    <div style="font-weight:800;color:#b91c1c;margin-top:2px;">⛔ 严禁测酸性氟化物溶液（HF 直接腐蚀 SiO<sub>2</sub> 玻璃膜！）</div>
+                  </div>
+                </div>
+
+                <!-- Right: LaF3 Fluoride Electrode -->
+                <div class="panel reveal" data-step-min="2" data-focus-id="laf3_elec" style="display:flex;flex-direction:column;justify-content:space-between;padding:12px 14px;">
+                  <div>
+                    <div style="font-size:17px;font-weight:800;color:var(--teal);margin-bottom:2px;">② 氟离子选择性电极（LaF<sub>3</sub> 均相单晶膜）</div>
+                    <svg viewBox="0 0 530 226" width="530" height="226" style="max-width:100%;">
+                      <defs>
+                        <marker id="fl-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker>
+                      </defs>
+                      <!-- Electrode body -->
+                      <rect x="10" y="6" width="222" height="214" rx="10" fill="#e6f6f3" fill-opacity="0.45" stroke="#99f6e4" stroke-width="1.6"/>
+                      <rect x="64" y="24" width="114" height="122" rx="4" fill="#fffaf0" stroke="#475569" stroke-width="2.5"/>
+                      <line x1="121" y1="24" x2="121" y2="110" stroke="#334155" stroke-width="3.2"/>
+                      <text x="121" y="66" font-size="11.5" font-weight="800" fill="#334155" text-anchor="middle">Ag/AgCl 内参</text>
+                      <text x="121" y="130" font-size="11.5" font-weight="800" fill="#0f766e" text-anchor="middle">NaF + NaCl 内液</text>
+                      <!-- LaF3 crystal disk -->
+                      <rect x="64" y="146" width="114" height="26" rx="3" fill="#0f766e" stroke="#134e4a" stroke-width="2"/>
+                      <text x="121" y="164" font-size="12.5" font-weight="800" fill="#fff" text-anchor="middle">LaF₃ (掺 EuF₂)</text>
+                      <!-- F- hopping arrow -->
+                      <line x1="121" y1="204" x2="121" y2="175" stroke="#0f766e" stroke-width="2.8" marker-end="url(#fl-t)"/>
+                      <text x="121" y="216" font-size="12" font-weight="800" fill="#134e4a" text-anchor="middle">仅 F⁻ 嵌入晶格空穴迁移！</text>
+
+                      <!-- Right: pH 5-7 Safe Window bar -->
+                      <rect x="244" y="6" width="280" height="214" rx="10" fill="#fffaf0" stroke="#d6c8a8" stroke-width="1.6"/>
+                      <text x="384" y="26" font-size="12.8" font-weight="800" fill="#7c4d35" text-anchor="middle">氟电极 pH 安全窗（5–7；TISAB 控 5–6）</text>
+
+                      <!-- Acid zone -->
+                      <rect x="256" y="42" width="76" height="58" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+                      <text x="294" y="62" font-size="12.5" font-weight="800" fill="#991b1b" text-anchor="middle">pH &lt; 5</text>
+                      <text x="294" y="80" font-size="11" font-weight="700" fill="#991b1b" text-anchor="middle">生 HF/HF₂⁻</text>
+                      <text x="294" y="94" font-size="11.5" font-weight="800" fill="#b91c1c" text-anchor="middle">测值偏低 ↓</text>
+
+                      <!-- Safe zone -->
+                      <rect x="338" y="38" width="90" height="66" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="2.4"/>
+                      <text x="383" y="62" font-size="13.5" font-weight="800" fill="#15803d" text-anchor="middle">pH 5–7</text>
+                      <text x="383" y="82" font-size="12" font-weight="800" fill="#166534" text-anchor="middle">✓ 黄金窗</text>
+                      <text x="383" y="98" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">TISAB 稳控</text>
+
+                      <!-- Base zone -->
+                      <rect x="434" y="42" width="78" height="58" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+                      <text x="473" y="62" font-size="12.5" font-weight="800" fill="#92400e" text-anchor="middle">pH &gt; 7</text>
+                      <text x="473" y="80" font-size="10.5" font-weight="700" fill="#92400e" text-anchor="middle">OH⁻ 顶出 F⁻</text>
+                      <text x="473" y="94" font-size="11.5" font-weight="800" fill="#b45309" text-anchor="middle">测值偏高 ↑</text>
+
+                      <rect x="256" y="114" width="256" height="44" rx="7" fill="#fef3c7" fill-opacity="0.7" stroke="#fcd34d" stroke-width="1.4"/>
+                      <text x="384" y="133" font-size="12" font-weight="800" fill="#92400e" text-anchor="middle">碱干扰反应：LaF₃ + 3OH⁻ ⇌ La(OH)₃ + 3F⁻</text>
+                      <text x="384" y="151" font-size="11.5" font-weight="700" fill="#78350f" text-anchor="middle">阳离子 Be²⁺/Al³⁺/Fe³⁺ 络合 F⁻ → 须加掩蔽剂</text>
+
+                      <text x="384" y="184" font-size="13" font-weight="800" fill="#0f766e" text-anchor="middle">φ膜 = K′ − 0.0592 lg aF⁻ (阴离子取负号!)</text>
+                      <text x="384" y="206" font-size="12" font-weight="700" fill="#134e4a" text-anchor="middle">K = 0.10（主要干扰离子：OH⁻）</text>
+                    </svg>
+                  </div>
+
+                  <div class="panel" style="background:var(--teal-soft);border:1.8px solid var(--teal);padding:10px 13px;font-size:14px;line-height:1.48;color:#134e4a;">
+                    <strong>TISAB 总离子强度调节缓冲液三大作用（必背）：</strong><br>
+                    ① <strong>恒定总离子强度</strong>（活度系数 γ 恒定 → 以 c 代 a）；② <strong>缓冲 pH 在 5–6</strong>；③ <strong>柠檬酸钠/EDTA 掩蔽 Al<sup>3+</sup>/Fe<sup>3+</sup></strong>！
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Scene 4: Two Must-Know Error Formulas & 0.258 V Correction -->
+          <section class="scene" data-scene="e4_error_kij">
+            <div class="grid-2">
+              <div class="panel" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:14px 16px;">
+                <!-- Formula 1: EMF error + visual bar SVG -->
+                <div class="panel reveal on" data-step-min="0" data-focus-id="emf_err" style="background:var(--amber-soft);border:2px solid var(--amber);padding:11px 14px;">
+                  <div style="font-size:16px;font-weight:800;color:#92400e;">① 电动势测量误差（25℃, 课件 p.42）</div>
+                  <div class="mono" style="font-size:20px;font-weight:800;color:#b91c1c;background:#fff;border-radius:8px;padding:6px;margin:5px 0;text-align:center;border:1.5px solid #fca5a5;">
+                    ΔC/C × 100% ≈ ± 3.9 · n · ΔE(mV) %
+                  </div>
+                  <svg viewBox="0 0 490 92" width="490" height="92" style="max-width:100%;">
+                    <text x="8" y="16" font-size="12.5" font-weight="800" fill="#78350f">仅 ΔE = 1 mV 误差造成的浓度相对误差：</text>
+                    <text x="8" y="45" font-size="13" font-weight="800" fill="#1e40af">一价离子 (n=1)</text>
+                    <rect x="122" y="31" width="145" height="20" rx="5" fill="#1d4ed8"/>
+                    <text x="275" y="46" font-size="13.5" font-weight="800" fill="#1e40af">±3.9% (~4%)</text>
+                    <text x="8" y="77" font-size="13" font-weight="800" fill="#b91c1c">二价离子 (n=2)</text>
+                    <rect x="122" y="63" width="290" height="20" rx="5" fill="#b91c1c"/>
+                    <text x="420" y="78" font-size="13.5" font-weight="800" fill="#b91c1c">±7.8%</text>
+                  </svg>
+                  <div style="font-size:13.5px;color:#78350f;">→ 故直接电位法<strong>仅适微量分析</strong>，电位计精度须达 <strong>0.1 mV</strong>！</div>
+                </div>
+
+                <!-- Formula 2: Selectivity error -->
+                <div class="panel reveal" data-step-min="1" data-focus-id="kij_err" style="background:var(--blue-soft);border:2px solid var(--blue);padding:11px 14px;">
+                  <div style="font-size:16px;font-weight:800;color:#1e40af;">② 异价选择性干扰误差通式（Nicolsky-Eisenman）</div>
+                  <div class="mono" style="font-size:18.5px;font-weight:800;color:#134e4a;background:#fff;border-radius:8px;padding:7px;margin:5px 0;text-align:center;border:1.5px solid #93c5fd;">
+                    ΔC/C × 100% = [ K<sub>ij</sub> · a<sub>j</sub><sup>(n<sub>i</sub>/n<sub>j</sub>)</sup> / a<sub>i</sub> ] × 100%
+                  </div>
+                  <div style="font-size:14px;color:#1e3a8a;line-height:1.45;">
+                    • <strong>K<sub>ij</sub> 越小，选择性越好！</strong>指数 = <strong>待测电荷 n<sub>i</sub> ÷ 干扰电荷 n<sub>j</sub></strong><br>
+                    • p.42 速算：K<sub>F⁻,OH⁻</sub>=0.10，c<sub>F⁻</sub>=10<sup>−2</sup>，误差 ≤5% → c<sub>OH⁻</sub> ≤ <strong>5×10<sup>−3</sup> mol/L</strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: 0.258 V Correction Case -->
+              <div class="panel reveal" data-step-min="2" data-focus-id="k_correction" style="display:flex;flex-direction:column;justify-content:center;gap:11px;padding:16px 18px;background:#fffaf0;border:2.5px solid var(--crimson);">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <div style="font-size:18px;font-weight:800;color:var(--crimson);">🚨 Ch10 p.30 K<sup>+</sup> 电极勘误拆弹！</div>
+                  <span class="badge-ok">正解：0.258 V</span>
+                </div>
+                <div style="font-size:14.2px;background:#f8f1e0;border-radius:8px;padding:8px 11px;border:1px solid var(--line);">
+                  <strong>题干：</strong>K<sup>+</sup> 电极（内参 Ag/AgCl φ<sup>θ</sup>=0.222 V，内液 <strong>0.01 M KCl</strong>，K<sub>K⁺,NH₄⁺</sub>=0.02）浸入 <strong>0.01 M (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub></strong>，求电极总电位 φ<sub>ISE</sub>。
+                </div>
+
+                <div style="background:var(--crimson-soft);border:1.6px solid #fca5a5;border-radius:9px;padding:9px 12px;font-size:14px;color:#991b1b;">
+                  <strong>❌ 常见踩坑误算（旧指导错值 0.139 V）：</strong><br>
+                  直接拿 φ<sup>θ</sup>=0.222 V − 0.0828 V = 0.139 V → <strong>漏算了内参比液 [Cl<sup>−</sup>]=0.01 M 的能斯特修正项！</strong>
+                </div>
+
+                <div style="background:var(--green-soft);border:2px solid var(--green);border-radius:9px;padding:10px 13px;font-size:14.5px;color:#14532d;line-height:1.58;">
+                  <div style="font-weight:800;font-size:15.5px;margin-bottom:3px;">✅ 严格满分三步法：</div>
+                  <div><strong>① 算内参比实际电位：</strong>φ<sub>内参</sub> = 0.222 − 0.0592 lg(0.01) = <strong>+0.3404 V</strong></div>
+                  <div><strong>② 算膜电位：</strong>[NH<sub>4</sub><sup>+</sup>] = 2×0.01 = 0.02 M → 等效 a<sub>外</sub> = 0.02×0.02 = 4×10<sup>−4</sup><br>
+                  φ<sub>膜</sub> = +0.0592 lg(4×10<sup>−4</sup> / 0.01) = <strong>−0.0828 V</strong></div>
+                  <div style="margin-top:4px;font-size:16px;"><strong>③ 电极总电位：</strong>φ<sub>ISE</sub> = 0.3404 − 0.0828 = <strong style="color:#b91c1c;font-size:19px;">0.258 V</strong></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Scene 5: Standard Addition Polarity & 3-Curve Titration Alignment -->
+          <section class="scene" data-scene="e5_stdadd_titration">
+            <div class="grid-asym">
+              <div class="panel" style="display:flex;flex-direction:column;justify-content:center;gap:11px;padding:14px 16px;">
+                <div class="panel reveal on" data-step-min="0" data-focus-id="stdadd" style="background:var(--teal-soft);border:2px solid var(--teal);padding:11px 14px;">
+                  <div style="font-size:16px;font-weight:800;color:#0f766e;">一次标准加入法（复杂基体必考）</div>
+                  <div class="mono" style="font-size:16.5px;font-weight:800;color:#134e4a;background:#fff;border-radius:7px;padding:6px 8px;margin:5px 0;text-align:center;border:1.5px solid var(--teal);">
+                    忽略稀释：c<sub>x</sub> = Δc / (10<sup>ΔE/S</sup> − 1)<br>
+                    严格含稀释：c′ = (V<sub>x</sub>c<sub>x</sub> + V<sub>s</sub>c<sub>s</sub>)/(V<sub>x</sub>+V<sub>s</sub>)，|ΔE| = S lg(c′/c<sub>x</sub>)
+                  </div>
+                  <div style="font-size:13.8px;color:#134e4a;">习题 8（含定容 25→50 mL）：先算测液 c<sub>x</sub>=1.59×10<sup>−5</sup> → <strong>×2 折回原水样 3.18×10<sup>−5</sup> M</strong>！</div>
+                </div>
+
+                <div class="panel reveal" data-step-min="1" data-focus-id="polarity_trap" style="background:var(--crimson-soft);border:2px solid var(--crimson);padding:10px 14px;font-size:14.2px;color:#7f1d1d;line-height:1.48;">
+                  <div style="font-weight:800;color:#b91c1c;font-size:15.5px;">⚠️ 正负极反转防错（学习指导习题 9）</div>
+                  <div><strong>参比电极作正极</strong>测 Ca<sup>2+</sup>：E = φ<sub>参</sub> − φ<sub>ISE</sub> = K′ <strong>− S lg a</strong>！</div>
+                  <div>加标后浓度 ↑、E 反降（<strong>0.4695 → 0.4117 V</strong>），n=2 取 S=0.0296 V → c<sub>x</sub> = <strong>2.36×10<sup>−5</sup> M</strong>。算成负浓度立刻回头查正负极！</div>
+                </div>
+
+                <div class="panel reveal" data-step-min="2" style="background:var(--amber-soft);border:1.8px solid var(--amber);padding:9px 13px;font-size:14px;color:#78350f;">
+                  <strong>p.46 电位滴定选电极冷门必考：</strong><br>
+                  • 酸碱（HCl 滴吡啶）→ pH 玻璃　• 氧化还原 → Pt<br>
+                  • <strong style="color:#b91c1c;">EDTA 滴 Fe<sup>3+</sup> → Pt 电极 + 少量 Fe<sup>2+</sup></strong>（借 Fe<sup>3+</sup>/Fe<sup>2+</sup> 电对响应！）
+                </div>
+              </div>
+
+              <!-- Right: 3 Vertically Aligned Titration Curves SVG -->
+              <div class="panel reveal" data-step-min="2" data-focus-id="titration_curves" style="display:flex;flex-direction:column;justify-content:center;align-items:center;padding:12px 14px;">
+                <div style="font-size:16.5px;font-weight:800;margin-bottom:4px;">电位滴定三曲线垂直对齐（同享终点体积 Vep）</div>
+                <svg viewBox="0 0 510 365" width="510" height="365" style="max-width:100%;">
+                  <defs>
+                    <marker id="tt-ax" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5c534a"/></marker>
+                  </defs>
+
+                  <!-- Shared vertical dashed line at x = 250 (Vep) -->
+                  <line x1="250" y1="16" x2="250" y2="338" stroke="#b91c1c" stroke-width="2.2" stroke-dasharray="6 4"/>
+                  <rect x="206" y="339" width="88" height="22" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+                  <text x="250" y="355" font-size="13" font-weight="800" fill="#991b1b" text-anchor="middle">终点 Vep</text>
+
+                  <!-- Plot 1: E vs V -->
+                  <line x1="58" y1="106" x2="462" y2="106" stroke="#5c534a" stroke-width="2" marker-end="url(#tt-ax)"/>
+                  <line x1="58" y1="106" x2="58" y2="18" stroke="#5c534a" stroke-width="2" marker-end="url(#tt-ax)"/>
+                  <text x="48" y="30" font-size="13.5" font-weight="800" fill="#1e40af" text-anchor="end">E</text>
+                  <text x="470" y="110" font-size="13" font-weight="800" fill="#5c534a">V</text>
+                  <path d="M 76 96 C 175 94, 232 90, 250 60 C 268 30, 325 26, 442 24" fill="none" stroke="#1d4ed8" stroke-width="3.6" stroke-linecap="round"/>
+                  <circle cx="250" cy="60" r="5.5" fill="#b91c1c"/>
+                  <text x="266" y="64" font-size="13" font-weight="800" fill="#1e40af">① E–V：S 形拐点（较粗略）</text>
+
+                  <!-- Plot 2: dE/dV vs V -->
+                  <line x1="58" y1="216" x2="462" y2="216" stroke="#5c534a" stroke-width="2" marker-end="url(#tt-ax)"/>
+                  <line x1="58" y1="216" x2="58" y2="128" stroke="#5c534a" stroke-width="2" marker-end="url(#tt-ax)"/>
+                  <text x="48" y="142" font-size="12.5" font-weight="800" fill="#0f766e" text-anchor="end">ΔE/ΔV</text>
+                  <text x="470" y="220" font-size="13" font-weight="800" fill="#5c534a">V̄</text>
+                  <path d="M 76 212 C 180 211, 224 206, 238 174 C 244 150, 247 136, 250 136 C 253 136, 256 150, 262 174 C 276 206, 320 211, 442 212" fill="none" stroke="#0f766e" stroke-width="3.6" stroke-linecap="round"/>
+                  <circle cx="250" cy="136" r="5.5" fill="#b91c1c"/>
+                  <text x="266" y="150" font-size="13" font-weight="800" fill="#0f766e">② 一阶微商：尖峰最高点</text>
+
+                  <!-- Plot 3: d2E/dV2 vs V -->
+                  <line x1="58" y1="286" x2="462" y2="286" stroke="#5c534a" stroke-width="2" marker-end="url(#tt-ax)"/>
+                  <line x1="58" y1="334" x2="58" y2="236" stroke="#5c534a" stroke-width="2" marker-end="url(#tt-ax)"/>
+                  <text x="48" y="250" font-size="12" font-weight="800" fill="#b91c1c" text-anchor="end">Δ²E/ΔV²</text>
+                  <text x="470" y="290" font-size="13" font-weight="800" fill="#5c534a">V</text>
+                  <text x="48" y="290" font-size="12" font-weight="800" fill="#5c534a" text-anchor="end">0</text>
+                  <path d="M 76 286 C 175 286, 218 282, 232 246 C 238 234, 244 260, 250 286 C 256 312, 262 334, 268 326 C 282 292, 325 286, 442 286" fill="none" stroke="#b91c1c" stroke-width="3.6" stroke-linecap="round"/>
+                  <circle cx="250" cy="286" r="6" fill="#15803d" stroke="#fff" stroke-width="1.8"/>
+                  <text x="268" y="264" font-size="13.5" font-weight="800" fill="#15803d">③ 二阶微商过零 (= 0) ★最准</text>
+                  <text x="284" y="318" font-size="11.5" font-weight="700" fill="#991b1b">可由正负相邻两点线性内插！</text>
+                </svg>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="subtitle-bar" id="subtitle-bar">
+          <div class="subtitle-box" id="subtitle-text">点击下方「播放」开始动态精讲</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapters chrome-only" id="chapters" aria-label="分镜章节导航"></div>
+
+    <div class="controls chrome-only">
+      <div class="scrubber-row">
+        <label for="scrubber" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);">播放进度</label>
+        <span class="time-label" id="time-now">00:00</span>
+        <input type="range" class="scrubber" id="scrubber" min="0" max="100" step="0.1" value="0" aria-valuetext="00:00 / 00:00">
+        <span class="time-label" id="time-total">00:00</span>
+      </div>
+      <div class="ctrl-btns">
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" id="btn-play">▶ 播放</button>
+          <button type="button" class="btn" id="btn-prev">⏮ 上一节</button>
+          <button type="button" class="btn" id="btn-next">⏭ 下一节</button>
+          <button type="button" class="btn" id="btn-restart">↺ 重播</button>
+        </div>
+        <div class="btn-group">
+          <label for="speed-sel" style="font-size:0.84rem;color:var(--ink-soft);font-weight:700;">倍速</label>
+          <select id="speed-sel" class="btn"><option value="0.75">0.75×</option><option value="1" selected>1.0×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>
+          <button type="button" class="btn" id="btn-sub">字幕：开</button>
+          <button type="button" class="btn" id="btn-mute">🔊 声音：开</button>
+          <a class="btn btn-rust" href="chrom-calc.html">去做电位计算题 →</a>
+        </div>
+      </div>
+    </div>
+
+        <nav class="episode-nav chrome-only" aria-label="微课剧集导航" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 6px;">
+      <a class="btn" href="lesson-ch08-nmr.html">← 上一集：Ch8 核磁共振 NMR</a>
+      <a class="btn" href="index.html#micro-lessons">☰ 全部微课目录</a>
+      <a class="btn" href="lesson-ch13-chrom.html">下一集：Ch13 色谱导论 →</a>
+    </nav>
+    <div class="source-note chrome-only" id="source-note"></div>
+  </div>
+
+  <audio id="lesson-audio" preload="auto"></audio>
+  <script src="assets/lessons/ch09-10-echem/timeline-data.js"></script>
+  <script src="assets/lessons/player.js"></script>
+</body>
+</html>

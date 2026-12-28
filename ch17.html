@@ -30,6 +30,10 @@
     <div class="tldr">
       <strong>一句话主线：</strong>质谱不是光谱（无电磁吸收/发射），而是把分子离子化后在电场/磁场中按<span class="kp">质荷比 m/z</span> 分离称重！必拿分六大件：<span class="kp">硬/软离子源与分析器</span>、<span class="kp">氮规则</span>、<span class="kp">Cl/Br 同位素峰比 (a+b)<sup>n</sup></span>、<span class="kp">亚稳离子 m*=m<sub>2</sub><sup>2</sup>/m<sub>1</sub></span>、<span class="kp">麦氏重排与 α/β 裂解特征峰</span>。
     </div>
+    <div class="tldr no-print" style="background:#eff6ff;border-left-color:#1d4ed8;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+      <div><strong>Ch17 动态微课（SVG 矢量 + edge-tts）：</strong>动画拆解 EI/ESI 离子源、四极杆/TOF、Cl/Br 同位素指纹、麦氏重排与丙酸乙酯裂解树！</div>
+      <a class="btn btn-teal" href="lesson-ch17-ms.html">🎬 打开 Ch17 质谱精讲</a>
+    </div>
 
     <h2>17.1 仪器五大系统、高真空与分辨率 <span class="tag-must">必考</span></h2>
     <p><span class="kp">五大系统：</span><span class="exp">进样系统 → <strong>离子源</strong> → <strong>质量分析器</strong> → 离子检测器（Faraday 杯 / 电子倍增器 / 微通道板）→ 数据系统 + <strong>高真空系统</strong>（离子源 10<sup>−3</sup>~10<sup>−5</sup> Pa，分析器 10<sup>−6</sup> Pa）。<strong>为何需高真空？</strong>防 O<sub>2</sub> 烧断灯丝、防高压放电、降本底、避额外的离子-分子碰撞改变裂解模型。</span></p>
@@ -41,43 +45,54 @@
     <h2>17.2 五大离子源与五大质量分析器对比 <span class="tag-must">必考</span></h2>
     <table>
       <thead>
-        <tr><th>离子源</th><th>硬/软</th><th>核心优点</th><th>主要缺点 / 局限与适用</th></tr>
+        <tr><th>离子源</th><th>硬/软</th><th>原理特点与适用范围</th></tr>
       </thead>
       <tbody>
-        <tr><td><span class="kp">EI（电子轰击）</span></td><td><strong>硬电离</strong>（70 eV）</td><td>碎片极其丰富、重现性好、<strong>有成熟标准质谱库</strong></td><td>易碎到<strong>无 M<sup>+·</sup> 峰</strong>；须加热气化，不适热敏/难挥发大分子</td></tr>
-        <tr><td><span class="kp">CI（化学电离）</span></td><td>软电离</td><td>CH<sub>4</sub> 等反应气质子化得 <strong>[M+H]<sup>+</sup> 准分子离子</strong>，易定分子量</td><td>碎片信息少，无通用谱库；同样需样品可气化</td></tr>
-        <tr><td><span class="kp">ESI（电喷雾）</span></td><td>软电离</td><td>产生<strong>多电荷离子</strong>（拓宽表观 m/z 范围），常温直连 LC-MS</td><td><strong>耐盐差</strong>、易受基质抑制；适强极性/热不稳定大分子（蛋白/肽）</td></tr>
-        <tr><td><span class="kp">APCI（大气压化学）</span></td><td>软电离</td><td>电晕放电电离溶剂，抗基质抑制优于 ESI，直连 LC-MS</td><td>不适合超高分子量蛋白；主攻<strong>中/低极性小分子</strong></td></tr>
-        <tr><td><span class="kp">MALDI（基质辅助激光）</span></td><td>软电离</td><td><strong>耐盐耐杂质</strong>、可测 <strong>&gt;40 万 Da</strong>，配 <strong>TOF</strong></td><td>需与基质共结晶、低质量区基质峰干扰大、定量重现性一般</td></tr>
+        <tr><td><span class="kp">EI（电子轰击）</span></td><td><strong>硬电离</strong></td><td><strong>70 eV</strong> 电子束轰击气态样；<strong>碎片极其丰富、有标准谱库、重现好</strong>，但易碎到无 M<sup>+·</sup>，不适热敏/难挥发大分子</td></tr>
+        <tr><td><span class="kp">CI（化学电离）</span></td><td>软电离</td><td>充 1000 倍 CH<sub>4</sub> 等反应气，经质子转移生 <strong>[M+H]<sup>+</sup> 准分子离子</strong>，碎片少易定分子量</td></tr>
+        <tr><td><span class="kp">ESI（电喷雾）</span></td><td>软电离</td><td>高压毛细管雾化带电液滴蒸发；<strong>产生多电荷离子</strong>，专治<strong>强极性生物大分子（蛋白/肽/糖）</strong>，LC-MS 首选</td></tr>
+        <tr><td><span class="kp">APCI（大气压化学）</span></td><td>软电离</td><td>电晕放电离子化溶剂再转移电荷；适合<strong>中/低极性小分子</strong>的 LC-MS 联用</td></tr>
+        <tr><td><span class="kp">MALDI（基质辅助激光）</span></td><td>软电离</td><td>激光轰击样品+基质共结晶；耐杂质、可测 <strong>&gt;40 万 Da</strong>，<strong>常与 TOF 联用</strong></td></tr>
       </tbody>
     </table>
     <table>
       <thead>
-        <tr><th>质量分析器</th><th>核心方程 / 机理</th><th>核心优点</th><th>主要缺点 / 局限与联用</th></tr>
+        <tr><th>质量分析器</th><th>核心方程 / 机理</th><th>突出特点与联用</th></tr>
       </thead>
       <tbody>
-        <tr><td><span class="kp">磁式（双聚焦）</span></td><td>m/z = B<sup>2</sup>R<sup>2</sup> / (2V)（配静电扇）</td><td><strong>分辨率极高</strong>（可达 160 000），精准测元素组成</td><td>体积庞大、昂贵、磁场滞后致<strong>扫描慢</strong></td></tr>
-        <tr><td><span class="kp">四极杆 (Q)</span></td><td>直流+射频电压比 U/V 筛轨</td><td>扫描快（&lt;1 s）、体积小成本低、<strong>GC-MS 主力</strong></td><td><strong>分辨率低</strong>（单位质量）、m/z 上限小（≤1000～4000）</td></tr>
-        <tr><td><span class="kp">离子阱 (Ion Trap)</span></td><td>三维电场贮存后逐个甩出</td><td>小巧便宜、灵敏高、<strong>天然支持 MS<sup>n</sup></strong> 多级解析</td><td><strong>空间电荷效应</strong>影响容量、定量线性不如三重四极杆</td></tr>
-        <tr><td><span class="kp">飞行时间 (TOF)</span></td><td>t = L √(m / 2zV)（轻先到）</td><td><strong>m/z 理论无上限</strong>、超快（10<sup>−5</sup> s）、配 <strong>MALDI</strong></td><td>须脉冲/正交采样，初始动能分散需反射器改善分辨率</td></tr>
-        <tr><td><span class="kp">FT-ICR</span></td><td>超导磁场回旋频率仅与 B 和 m/z 相关</td><td><strong>超高分辨与超高精度</strong>（HRMS 巅峰）</td><td>需液氦超导磁体，造价与运维成本极高、扫描相对慢</td></tr>
+        <tr><td><span class="kp">磁式（双聚焦）</span></td><td>m/z = B<sup>2</sup>R<sup>2</sup> / (2V)（加静电扇消除能量色散）</td><td>分辨率极高（可达 160 000），精准测元素组成</td></tr>
+        <tr><td><span class="kp">四极杆 (Q)</span></td><td>直流+射频电压比 U/V 筛选稳定轨迹</td><td>扫描快（&lt;1 s）、成本适中，m/z ≤1000，<strong>GC-MS 最常用</strong></td></tr>
+        <tr><td><span class="kp">离子阱 (Ion Trap)</span></td><td>三维电场贮存离子，调压逐个甩出</td><td>小巧便宜，<strong>天然支持多级质谱 MS<sup>n</sup></strong> 解析结构</td></tr>
+        <tr><td><span class="kp">飞行时间 (TOF)</span></td><td>t = L √(m / 2zV)（轻先到、重后到）</td><td><strong>m/z 理论无上限！</strong>超快（10<sup>−5</sup> s）、高敏，配 <strong>MALDI</strong> 测蛋白</td></tr>
+        <tr><td><span class="kp">FT-ICR</span></td><td>超导磁场回旋频率仅与 B 和 m/z 相关</td><td>超高分辨与超高精度</td></tr>
       </tbody>
     </table>
 
     <h2>17.3 氮规则、同位素峰强比与亚稳离子 <span class="tag-must">必考</span></h2>
     <div class="formula-box">
-      <div class="f-eq">氮规则：含 <strong>偶数个 N（含 0）</strong> → M 为<strong>偶数</strong>　｜　含 <strong>奇数个 N</strong> → M 为<strong>奇数</strong></div>
-      <div class="f-note">例如 C, H, O 化合物的分子离子质量数必为<strong>偶数</strong>；若 HRMS/MS 发现明显奇数 M<sup>+·</sup>，直接高度怀疑分子含奇数个 N！分子离子峰强弱顺序：<strong>芳环 &gt; 共轭烯 &gt; 烯 &gt; 酮 &gt; 醇/胺/酯/醚</strong>（支链烷最弱）。</div>
+      <div class="f-eq">氮规则：含 <strong>偶数个 N（含 0）</strong> → M 为<strong>偶数</strong>　｜　含 <strong>奇数个 N</strong> → M 为<strong>奇数</strong>　｜　<strong>禁区：Δm = 4～14</strong></div>
+      <div class="f-note"><strong>分子离子峰强弱顺序（严格按课件 p.26）：芳环 &gt; 共轭烯 &gt; 烯 &gt; 酮 &gt; 不分支烃 &gt; 醚 &gt; 酯 &gt; 胺 &gt; 酸 &gt; 醇 &gt; 高分支烃</strong>（醇与高分支烃最弱，常不出 M<sup>+·</sup>！）。<br><strong>丢失质量差禁区（M−4 ～ M−14，p.57）：</strong>化学上不可能从分子离子直接丢失 4～14 个质量单位（不能失 4～14 个 H 或半个 C）！若最高质荷比峰与相邻峰差 4～14，则该峰<strong>绝非分子离子峰</strong>（例：不含 N 化合物见 m/z 57、56、45…，57 违氮律、56 与 45 差 11 落禁区 → 无分子离子峰）。</div>
     </div>
     <div class="formula-box">
       <div class="f-eq">同位素峰强比：(a + b)<sup>n</sup>　｜　亚稳离子表观质荷比：m* = m<sub>2</sub><sup>2</sup> / m<sub>1</sub></div>
-      <div class="f-note"><strong>必背比例：</strong>1 个 Cl → M : M+2 ≈ <strong>3 : 1</strong>；2 个 Cl → <strong>9 : 6 : 1</strong>；3 个 Cl → 27:27:9:1；1 个 Br → <strong>1 : 1</strong>；1 Cl + 1 Br → (3+1)(1+1) = <strong>3 : 4 : 1</strong>。<br>含 C/H/O 估算：<code>(M+1)% ≈ 1.1 n<sub>C</sub></code>，<code>(M+2)% ≈ 0.006 n<sub>C</sub><sup>2</sup> + 0.20 n<sub>O</sub></code>（若含 S，+4.44 n<sub>S</sub>）。<br><strong>亚稳离子 m*：</strong>离开离子源后飞行途中裂解产生，<strong>峰弱、峰钝、常非整数，且 &lt; m<sub>2</sub></strong>；出现 m* 铁证 m<sub>1</sub><sup>+</sup> → m<sub>2</sub><sup>+</sup> 母子亲缘关系！（例：105 → 77 + CO 时 m* = 77<sup>2</sup>/105 = 56.47）。</div>
+      <div class="f-eq" style="margin-top:6px;">Beynon 精确式（C<sub>w</sub>H<sub>x</sub>N<sub>y</sub>O<sub>z</sub>）：(I<sub>M+1</sub>/I<sub>M</sub>)×100% = 1.08w + 0.016x + 0.37y + 0.04z</div>
+      <div class="f-note"><strong>Beynon (M+2)%：</strong><code>(I<sub>M+2</sub>/I<sub>M</sub>)×100% = (1.08w + 0.02x)<sup>2</sup>/200 + 0.20z</code>（含 S 再加 4.44 n<sub>S</sub>）。<br><strong>必背卤素比：</strong>1 Cl → <strong>3 : 1</strong>；2 Cl → <strong>9 : 6 : 1</strong>；3 Cl → 27:27:9:1；1 Br → <strong>1 : 1</strong>；1 Cl + 1 Br → (3+1)(1+1) = <strong>3 : 4 : 1</strong>。<br><strong>亚稳离子 m*：</strong>离开离子源后飞行途中裂解产生，<strong>峰弱、峰钝、常非整数，且 &lt; m<sub>2</sub></strong>；出现 m* 铁证 m<sub>1</sub><sup>+</sup> → m<sub>2</sub><sup>+</sup> 母子亲缘关系！（例：105 → 77 + CO 时 m* = 77<sup>2</sup>/105 = 56.47）。</div>
     </div>
+    <details class="checkpoint"><summary>原卷 Q10 / 课件 p.59 必考算例 · Beynon 同位素公式区分 N<sub>2</sub>H<sub>4</sub> 与 CH<sub>4</sub>O（m/z = 32）</summary>
+      <div class="cp-answer">
+        <strong>题干：</strong>某未知物分子离子 m/z = 32，实测 (M+1)% = <strong>0.85%</strong>，判断是 CH<sub>4</sub>O 还是 N<sub>2</sub>H<sub>4</sub>？<br>
+        <strong>解：</strong>代入 Beynon 精确公式 <code>(M+1)% = 1.08w + 0.016x + 0.37y + 0.04z</code>：<br>
+        ① <strong>CH<sub>4</sub>O</strong>（w=1, x=4, y=0, z=1）：1.08×1 + 0.016×4 + 0.04×1 = <strong>1.18%</strong>；<br>
+        ② <strong>N<sub>2</sub>H<sub>4</sub></strong>（w=0, x=4, y=2, z=0）：0.016×4 + 0.37×2 = <strong>0.80%</strong>。<br>
+        0.80% 与实测 0.85% 高度吻合 → 确认为 <strong>N<sub>2</sub>H<sub>4</sub></strong>（分子质谱原卷单选 Q10 选 B！）。
+      </div>
+    </details>
 
-    <h2>17.4 裂解类型、麦氏重排与高频特征碎片 <span class="tag-must">30分实战</span></h2>
+    <h2>17.4 裂解类型、麦氏/RDA 重排与高频特征碎片 <span class="tag-must">30分实战</span></h2>
     <ul>
-      <li><span class="kp">麦氏重排（McLafferty 重排）：</span><span class="exp">含不饱和 <strong>C=X（X=O/N/S/C）且具备 γ-H</strong> 的分子，经六元环过渡态将 γ-H 转移到 X 上、同时发生 <strong>β 键断裂</strong>失去一个中性烯烃分子，生成<strong>偶数质量数</strong>重排离子！代表：脂肪醛 → <strong>m/z 44</strong>、甲基脂肪酮 → <strong>m/z 58</strong>、脂肪羧酸 → <strong>m/z 60</strong>、甲酯 → <strong>m/z 74</strong>。</span></li>
-      <li><span class="kp">α-断裂 / β-断裂 / σ-断裂：</span><span class="exp">① <strong>脂肪伯醇 α-断裂</strong>失最大烷基 → <strong>m/z 31（CH<sub>2</sub>=OH<sup>+</sup>）</strong>（伴 M−18 脱水峰）；② <strong>脂肪胺 α-断裂</strong> → <strong>m/z 30（14n+30 系列）</strong>；③ <strong>烯烃 β-断裂</strong> → m/z 41（烯丙基）；④ <strong>烷基苯 β-断裂</strong> → 极稳定<strong>卓鎓（苄基）离子 m/z 91</strong>（常为基峰，伴 65/39）；⑤ <strong>直链烷烃 σ-断裂</strong> → 15/29/<strong>43/57</strong>/71（相差 14，基峰常 43 或 57）；⑥ <strong>苯甲酰/乙酰</strong> → m/z 105→77→51 / m/z 43（CH<sub>3</sub>CO<sup>+</sup>）。</span></li>
+      <li><span class="kp">电离难易顺序：</span><span class="exp">分子失去电子的优先顺序为 <strong>n（杂原子孤对电子）&gt; π（不饱和键电子）&gt; σ（饱和单键电子）</strong>，决定了正电荷中心与后续 α/i 裂解走向。</span></li>
+      <li><span class="kp">麦氏重排（McLafferty）与 RDA 重排：</span><span class="exp">① <strong>麦氏重排：</strong>含不饱和 <strong>C=X（X=O/N/S/C）且具 γ-H</strong> 经六元环过渡态转移 γ-H、β 键断裂失中性烯烃，生成<strong>偶数质量</strong>重排离子：脂肪醛 → <strong>44</strong>、甲基脂肪酮 → <strong>58</strong>、脂肪羧酸 → <strong>60</strong>、甲酯 → <strong>74</strong>、<strong>侧链 R≥C<sub>3</sub> 直链烷基苯 → m/z 92</strong>、<strong>苯乙醚等具 γ-H 芳醚 → m/z 94（苯酚基峰！）</strong>。② <strong>RDA 重排（逆狄尔斯-阿尔德反应）：</strong>环己烯及其衍生物协同环裂，生成一个共轭二烯和一个中性烯烃碎片（偶数质量离子）。</span></li>
+      <li><span class="kp">α-断裂 / β-断裂 / i-断裂 / σ-断裂高频指纹：</span><span class="exp">① <strong>脂肪醇 α-断裂</strong>失最大烷基 → <strong>伯醇 m/z 31、仲醇 m/z 45、叔醇 m/z 59</strong>（伴 M−18 脱水）；② <strong>i-断裂（诱导断裂）：</strong>电负性杂原子吸电子诱导引发异裂将电荷转给烷基得 <strong>R<sup>+</sup></strong>（如卤代烃/醚/醛失酰基得 M−29 等）；③ <strong>脂肪胺 α-断裂</strong> → <strong>m/z 30（14n+30）</strong>；<strong>芳胺</strong>分子离子常为基峰，特征裂解丢失中性 <strong>HCN（27）</strong>（如苯胺 93 → 66）；④ <strong>醛类</strong>特征失醛氢得 <strong>M−1</strong>（酰基离子）；⑤ <strong>环己烷</strong>失乙烯 → <strong>m/z 56（M−28，基峰）</strong>；⑥ <strong>烷基苯 β-断裂</strong> → <strong>卓鎓离子 m/z 91</strong>（常基峰，伴 65/39）；⑦ <strong>直链烷烃 σ-断裂</strong> → 15/29/<strong>43/57</strong>/71（差 14）；⑧ <strong>苯甲酰 / 乙酰</strong> → 105→77→51 / 43（CH<sub>3</sub>CO<sup>+</sup>）。</span></li>
     </ul>
 
     <h2>17.5 课件 p71–73 经典例题拆解与 Checkpoint</h2>
@@ -91,10 +106,19 @@
         U = 1+8−8/2 = 5（苯环+羰基）。<strong>m/z 136 → 121 (M−15, 失 CH<sub>3</sub>·) → 93 (121−28, 失 CO 得 HO–C<sub>6</sub>H<sub>4</sub><sup>+</sup>) → 65 (93−28, 失 CO 得 C<sub>5</sub>H<sub>5</sub><sup>+</sup>)</strong>；另 m/z 43 为 CH<sub>3</sub>CO<sup>+</sup>、76 为 C<sub>6</sub>H<sub>4</sub><sup>+·</sup>。结构：<strong>羟基苯乙酮 HO–C<sub>6</sub>H<sub>4</sub>–COCH<sub>3</sub></strong>（取代位仅凭 MS 不能唯一确定）。
       </div>
     </details>
-    <details class="checkpoint" open><summary>课件练习 3（p72–73）· C<sub>5</sub>H<sub>10</sub>O<sub>2</sub> 酯类裂解（m/z 87、57、41、29）</summary>
+    <details class="checkpoint" open><summary>课件练习 3（p72–73 · 重要勘误！）· C<sub>5</sub>H<sub>10</sub>O<sub>2</sub> 酯类实为丙酸乙酯（m/z 102、87、57、29）</summary>
       <div class="cp-answer">
-        U = 1，M = 102；结构为异丁酸甲酯 <strong>(CH<sub>3</sub>)<sub>2</sub>CHCOOCH<sub>3</sub></strong>。主要特征碎片定论：<strong>m/z 87 = M−15</strong>（失 CH<sub>3</sub>· 得 CH<sub>3</sub>CH<sup>+</sup>COOCH<sub>3</sub>）、<strong>m/z 57 = C<sub>2</sub>H<sub>5</sub>CO<sup>+</sup>（M−45）</strong>、<strong>m/z 41 = C<sub>3</sub>H<sub>5</sub><sup>+</sup></strong>、<strong>m/z 29 = C<sub>2</sub>H<sub>5</sub><sup>+</sup></strong>。<br>
-        <span class="exp">备注：课件末页（p73 另一例）题干把分子式误印为 C<sub>6</sub>H<sub>10</sub>O，但所给结构 <code>CH<sub>3</sub>CH<sub>2</sub>OCH<sub>2</sub>CH(CH<sub>3</sub>)<sub>2</sub></code>（乙基异丁基醚）真实分子式应为 <strong>C<sub>6</sub>H<sub>14</sub>O</strong>（M=102，U=0，碎片 M−15=87、M−29=73、C<sub>4</sub>H<sub>9</sub><sup>+</sup>=57）。</span>
+        <strong>真实化学结构：丙酸乙酯 <code>CH<sub>3</sub>CH<sub>2</sub>COOCH<sub>2</sub>CH<sub>3</sub></code>（M = 102, U = 1）！</strong><br>
+        ① <strong>m/z 87</strong> = M−15（失 ·CH<sub>3</sub>）；<br>
+        ② <strong>m/z 57（基峰）</strong> = M−45（α-断裂失 ·OCH<sub>2</sub>CH<sub>3</sub> 得丙酰离子 <strong>CH<sub>3</sub>CH<sub>2</sub>CO<sup>+</sup></strong>）；<br>
+        ③ <strong>m/z 29</strong> = 57−28（再失中性 CO 得 <strong>CH<sub>3</sub>CH<sub>2</sub><sup>+</sup></strong>）。<br>
+        <span class="exp"><strong>⚠️ 原课件双重笔误勘误：</strong>① p.72–73 把本谱图错误配图为异丁酸甲酯 <code>(CH<sub>3</sub>)<sub>2</sub>CHCOOCH<sub>3</sub></code>（异丁酸甲酯 α-断裂应出 M−31 = 71 和 i-Pr<sup>+</sup> = 43，而非 M−45 = 57 与 29！）；② 同页末题把 <code>CH<sub>3</sub>CH<sub>2</sub>OCH<sub>2</sub>CH(CH<sub>3</sub>)<sub>2</sub></code>（乙基异丁基醚，M=102, 碎片 M−15=87, M−29=73, C<sub>4</sub>H<sub>9</sub><sup>+</sup>=57）的分子式误印为 C<sub>6</sub>H<sub>10</sub>O，正确分子式应为 <strong>C<sub>6</sub>H<sub>14</sub>O</strong>（U=0）。</span>
+      </div>
+    </details>
+    <details class="checkpoint"><summary>三谱联解母题（课件 p.64–66）· IR + <sup>1</sup>H NMR + MS 联合推断两道经典未知物</summary>
+      <div class="cp-answer">
+        <p style="margin:4px 0;"><strong>母题 A · C<sub>9</sub>H<sub>10</sub>O<sub>2</sub>（U=5）：</strong>① <strong>IR：</strong>3030、1600/1500（苯环）+ 750/700（单取代）；1750 C=O + 1225/1050 C–O–C（酯）；② <strong><sup>1</sup>H NMR：</strong>7.22 (5H, s, Ph–)、5.00 (2H, s, Ph–CH<sub>2</sub>–O–)、1.96 (3H, s, –COCH<sub>3</sub>)；③ <strong>MS 核实：</strong>m/z 108（M−42，失乙烯酮 CH<sub>2</sub>=C=O 重排）、<strong>91（卓鎓离子）</strong>、43（CH<sub>3</sub>CO<sup>+</sup>）→ <strong>乙酸苄酯 Ph–CH<sub>2</sub>–OCOCH<sub>3</sub></strong>。</p>
+        <p style="margin:6px 0 0;"><strong>母题 B · 含 C 49.40%, H 9.6%, N 19.1%，&gt;200 nm 无强吸收：</strong>① <strong>MS 定分子式：</strong>M = <strong>73（奇数 → 含奇数个 N！）</strong>，折算得 C<sub>3</sub>H<sub>7</sub>N 剩 16 为 O → <strong>C<sub>3</sub>H<sub>7</sub>NO（U=1）</strong>；② <strong>IR：</strong>3500 双峰（–NH<sub>2</sub>）+ 1680（酰胺Ⅰ带 C=O）；③ <strong><sup>1</sup>H NMR：</strong>1.2 (3H, t, –CH<sub>3</sub>)、2.2 (2H, q, –CH<sub>2</sub>–)、6.5 (2H, 宽峰, –CONH<sub>2</sub>)；④ <strong>MS 核实：</strong>m/z 57 (M−16, 失 ·NH<sub>2</sub>)、44 (NH<sub>2</sub>CO<sup>+</sup>)、29 (C<sub>2</sub>H<sub>5</sub><sup>+</sup>) → <strong>丙酰胺 CH<sub>3</sub>CH<sub>2</sub>CONH<sub>2</sub></strong>。</p>
       </div>
     </details>
     <details class="checkpoint"><summary>Checkpoint 4 · 为什么 100 分试卷中说“未见 m/z 91，所以失去 28 是 CO 而非 C<sub>2</sub>H<sub>4</sub>”？</summary>

@@ -30,6 +30,10 @@
     <div class="tldr">
       <strong>一句话主线：</strong>电化学导论为第 10 章电位分析搭骨架——牢记<span class="kp">电池图解与 E<sub>电池</sub> = φ<sub>右</sub> − φ<sub>左</sub> + φ<sub>液接</sub></span>、<span class="kp">盐桥消除液接电位的原理</span>、<span class="kp">能斯特方程（25℃ 为 0.0592/n）</span>以及<span class="kp">参比电极 vs 四类金属指示电极</span>。
     </div>
+    <div class="tldr no-print" style="background:#eff6ff;border-left-color:#1d4ed8;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+      <div><strong>Ch9–Ch10 合集动态微课（SVG 矢量 + edge-tts）：</strong>一集贯通原电池与盐桥、能斯特符号口诀、pH/LaF₃ 膜电位、K<sub>ij</sub> 误差与电位滴定终点！</div>
+      <a class="btn btn-teal" href="lesson-ch09-10-echem.html">🎬 打开 Ch9–10 电化学精讲</a>
+    </div>
 
     <h2>9.1 化学电池、电池图解与液接电位 <span class="tag-must">必考</span></h2>
     <ul>
@@ -40,7 +44,16 @@
       <div class="f-eq">E<sub>电池</sub> = φ<sub>阴</sub> − φ<sub>阳</sub> + φ<sub>液接</sub> = φ<sub>右</sub> − φ<sub>左</sub> + φ<sub>液接</sub></div>
       <div class="f-note">E &gt; 0 为原电池自发反应；E &lt; 0 为电解池。用盐桥后 φ<sub>液接</sub> ≈ 0，即可简写 E = φ<sub>右</sub> − φ<sub>左</sub>。</div>
     </div>
-    <p><span class="kp">液接电位（φ<sub>液接</sub>）与盐桥作用：</span><span class="exp">两种不同组成或浓度的溶液接触界面上，因正负离子扩散速率不同（如 H<sup>+</sup> 远快于 Cl<sup>−</sup>）形成电荷分离与电位差，是电位法误差的主要来源。<strong>盐桥（U 形管 + 琼脂 + 饱和 KCl）：</strong>① 沟通内电路；② <strong>K<sup>+</sup> 与 Cl<sup>−</sup> 扩散速率相近</strong>（迁移数 ≈ 0.5），且高浓度饱和 KCl 主导界面扩散，使 φ<sub>液接</sub> 降至 ~1–2 mV 以内。若 K<sup>+</sup>/Cl<sup>−</sup> 干扰待测离子（如测 Cl<sup>−</sup> 或 Ag<sup>+</sup>），改用<strong>双液接盐桥</strong>（外套管填 NaNO<sub>3</sub> 或 LiAc）。</span></p>
+    <table>
+      <thead>
+        <tr><th>电池类型</th><th>能量转换与电动势</th><th>阳极（氧化反应，失电子）</th><th>阴极（还原反应，得电子）</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="kp">原电池</span>（Galvanic）</td><td>化学能 → 电能（自发，<strong>E &gt; 0</strong>）</td><td><strong>负极（−）</strong>，习惯写左侧</td><td><strong>正极（+）</strong>，习惯写右侧</td></tr>
+        <tr><td><span class="kp">电解池</span>（Electrolytic）</td><td>电能 → 化学能（外加电源，<strong>E &lt; 0</strong>）</td><td><strong>正极（+）</strong>（接电源正极）</td><td><strong>负极（−）</strong>（接电源负极）</td></tr>
+      </tbody>
+    </table>
+    <p><span class="kp">液接电位（φ<sub>液接</sub>）与盐桥三条件：</span><span class="exp">两种不同组成或浓度的溶液接触界面上，因正负离子扩散速率不同（如 H<sup>+</sup> 远快于 Cl<sup>−</sup>）形成电荷分离与电位差，是电位法误差的主要来源。<strong>盐桥（U 形管 + 琼脂 + 饱和 KCl）须满足三条件：</strong>① 电解质<strong>不含待测离子</strong>且不与试液反应；② 正负离子<strong>迁移速率（迁移数）相近</strong>（≈ 0.5，如 KCl、NH<sub>4</sub>Cl、KNO<sub>3</sub>）；③ 盐桥内离子强度须为待测溶液的 <strong>5～10 倍以上</strong>，使界面扩散由盐桥主导（φ<sub>液接</sub> 降至 ~1–2 mV）。若 K<sup>+</sup>/Cl<sup>−</sup> 干扰待测离子（如测 Cl<sup>−</sup> 或 Ag<sup>+</sup>），改用<strong>双液接盐桥</strong>（外套管填 NaNO<sub>3</sub> 或 LiAc）。</span></p>
 
     <h2>9.2 双电层、标准/条件电位与能斯特方程 <span class="tag-must">必考</span></h2>
     <p><span class="kp">双电层与两类电流：</span><span class="exp">电极插入溶液在 Å 级界面形成双电层（电容行为，产生<strong>非法拉第充电电流</strong>）；电极上发生电子交换氧化还原产生<strong>法拉第电流</strong>。</span></p>
@@ -50,8 +63,16 @@
     </ul>
     <div class="formula-box">
       <div class="f-eq">φ = φ<sup>θ</sup> + (RT / nF) ln(a<sub>Ox</sub> / a<sub>Red</sub>)　　<u>25℃：</u> φ = φ<sup>θ</sup> + (0.0592 / n) lg(a<sub>Ox</sub> / a<sub>Red</sub>)</div>
-      <div class="f-note">完整电池：E = E<sup>θ</sup> − (0.0592/n) lg Q；平衡时 E=0 → <strong>E<sup>θ</sup> = (0.0592/n) lg K<sup>θ</sup></strong>。组合半反应：φ<sup>θ</sup><sub>A,C</sub> = (n<sub>1</sub>φ<sup>θ</sup><sub>A,B</sub> + n<sub>2</sub>φ<sup>θ</sup><sub>B,C</sub>)/(n<sub>1</sub> + n<sub>2</sub>)。</div>
+      <div class="f-note">完整电池 aA + bB ⇌ cC + dD：<strong>E = E<sup>θ</sup> − (0.0592/n) lg Q</strong>（Q = a<sub>C</sub><sup>c</sup>a<sub>D</sub><sup>d</sup> / a<sub>A</sub><sup>a</sup>a<sub>B</sub><sup>b</sup>）；平衡时 E=0 → <strong>E<sup>θ</sup> = +(0.0592/n) lg K<sup>θ</sup></strong>。组合半反应：φ<sup>θ</sup><sub>A,C</sub> = (n<sub>1</sub>φ<sup>θ</sup><sub>A,B</sub> + n<sub>2</sub>φ<sup>θ</sup><sub>B,C</sub>)/(n<sub>1</sub> + n<sub>2</sub>)。</div>
     </div>
+    <blockquote>课件 p.11 正负号勘误提醒：原课件第 11 页将完整电池方程排版误印为 <code>E = E<sup>θ</sup> + (0.0592/n) lg(产物/反应物)</code>！严格热力学写法应为<strong>减号（− lg Q）</strong>，只有写成 <code>lg(反应物/产物)</code> 才取加号，切勿被误导！</blockquote>
+    <details class="checkpoint"><summary>半反应组合计算例题 · 已知 Fe<sup>3+</sup>/Fe<sup>2+</sup> 与 Fe<sup>2+</sup>/Fe 标准电位，求 φ<sup>θ</sup>(Fe<sup>3+</sup>/Fe)</summary>
+      <div class="cp-answer">
+        已知 φ<sup>θ</sup><sub>1</sub>(Fe<sup>3+</sup>/Fe<sup>2+</sup>) = +0.771 V（n<sub>1</sub> = 1），φ<sup>θ</sup><sub>2</sub>(Fe<sup>2+</sup>/Fe) = −0.447 V（n<sub>2</sub> = 2）。<br>
+        因电位是强度性质不能直接相加，须按 ΔG<sup>θ</sup> = −nFφ<sup>θ</sup> 加和：<br>
+        φ<sup>θ</sup>(Fe<sup>3+</sup>/Fe) = [1 × (+0.771) + 2 × (−0.447)] / (1 + 2) = −0.123 / 3 = <strong>−0.041 V</strong>。
+      </div>
+    </details>
 
     <h2>9.3 传质方式、电极极化与两/三电极系统 <span class="tag-freq">高频</span></h2>
     <table>
@@ -73,8 +94,8 @@
         <tr><th>电极类别</th><th>典型代表</th><th>电位表达式 / 适用场景（25℃）</th></tr>
       </thead>
       <tbody>
-        <tr><td>参比电极</td><td><span class="kp">SCE（饱和甘汞）</span></td><td><code>Hg|Hg<sub>2</sub>Cl<sub>2</sub>(s)|饱和 KCl</code>，φ = <strong>+0.2438 V</strong>（常用近似 0.242 V）</td></tr>
-        <tr><td>参比电极</td><td><span class="kp">饱和 Ag/AgCl</span></td><td><code>Ag|AgCl(s)|饱和 KCl</code>，φ = <strong>+0.2000 V</strong>（常用近似 0.199 V），更耐高温环保</td></tr>
+        <tr><td>参比电极</td><td><span class="kp">甘汞电极</span><br><code>Hg|Hg<sub>2</sub>Cl<sub>2</sub>|KCl(xM)</code></td><td>25℃ vs SHE：0.1 M → <strong>+0.3337 V</strong>；1.0 M → <strong>+0.2801 V</strong>；<strong>饱和 SCE → +0.2438 V</strong>（常用 0.242 V）；忌 &gt;60℃（歧化分解）</td></tr>
+        <tr><td>参比电极</td><td><span class="kp">Ag/AgCl 电极</span><br><code>Ag|AgCl|KCl(xM)</code></td><td><strong>φ<sup>θ</sup>(AgCl/Ag) = +0.2223 V</strong>；0.1 M → <strong>+0.2881 V</strong>；1.0 M 实测约 +0.235 V；<strong>饱和 → +0.199～0.200 V</strong>。<strong>优势：可用在 &gt;60℃ 高温及非水介质中！</strong></td></tr>
         <tr><td>第一类金属电极</td><td>Ag|Ag<sup>+</sup>、Zn|Zn<sup>2+</sup></td><td>φ = φ<sup>θ</sup> + (0.0592/n) lg a<sub>M<sup>n+</sup></sub>，直接响应金属阳离子</td></tr>
         <tr><td>第二类金属电极</td><td>Ag|AgCl,Cl<sup>−</sup>、SCE</td><td>φ = φ<sup>θ</sup> − (0.0592/n) lg a<sub>X<sup>n−</sup></sub>，间接测阴离子（亦作参比电极）</td></tr>
         <tr><td>第三类金属电极</td><td>Ag|Ag<sub>2</sub>C<sub>2</sub>O<sub>4</sub>,CaC<sub>2</sub>O<sub>4</sub>,Ca<sup>2+</sup></td><td>经两种同阴离子难溶盐测 Ca<sup>2+</sup> 等；另 Hg/Hg-EDTA 电极</td></tr>

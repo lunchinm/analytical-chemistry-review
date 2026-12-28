@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ch13 动态精讲：色谱法导论（10 分计算核心）· 分析化学 I-2</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fdf6e3' stroke='%237c4d35' stroke-width='4'/%3E%3Cpolygon points='25,18 47,32 25,46' fill='%230f766e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/lessons/player.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar chrome-only">
+      <div class="topbar-left">
+        <a href="ch13.html">← 返回 Ch13 讲义</a>
+        <span>/</span>
+        <strong>Ch13 · 色谱法导论动态精讲</strong>
+        <span class="topbar-badge">SVG 矢量 · Van Deemter &amp; 10 分计算</span>
+      </div>
+      <div class="topbar-left">
+        <a class="btn" href="chrom-calc.html">🧮 色谱计算专项馆</a>
+        <a class="btn" href="formulas.html">📐 公式速查</a>
+      </div>
+    </header>
+
+    <div class="stage-viewport" id="stage-viewport">
+      <div class="stage-canvas" id="stage-canvas" role="region" aria-label="Ch13 色谱导论动态讲解画面">
+        <div class="stage-head">
+          <div>
+            <span class="chapter-pill" id="stage-chapter">01 · 粘性赛道与色谱峰解剖</span>
+            <span class="stage-title" id="stage-title">一眼看穿 t_M、t_R、t'_R、W_1/2 与相比 β 符号防坑</span>
+          </div>
+          <div class="stage-page" id="stage-page">1 / 5</div>
+        </div>
+
+        <div class="stage-body">
+          <!-- Scene 1: Sticky track intuition + Gaussian peak anatomy + beta conflict -->
+          <section class="scene active" data-scene="c13_s1_peak_anatomy">
+            <div class="grid-asym">
+              <div class="panel" style="display:flex;flex-direction:column;justify-content:center;align-items:center;padding:10px 14px;">
+                <div style="font-size:17px;font-weight:800;margin-bottom:3px;">百米粘性赛道直觉 + 标准高斯色谱峰解剖</div>
+                <svg viewBox="0 0 568 366" width="568" height="366" style="max-width:100%;">
+                  <defs>
+                    <marker id="c13-ax" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5c534a"/></marker>
+                    <marker id="c13-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker>
+                    <marker id="c13-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker>
+                  </defs>
+
+                  <!-- Top mini-bar: sticky track intuition -->
+                  <g class="reveal on" data-step-min="0" data-focus-id="track_peak">
+                    <rect x="8" y="4" width="552" height="70" rx="10" fill="#fef3c7" fill-opacity="0.65" stroke="#fcd34d" stroke-width="1.6"/>
+                    <text x="20" y="24" font-size="13.5" font-weight="800" fill="#92400e">粘性赛道直觉（柱长 L，流动相流速 u = L / t<tspan dy="3" font-size="72%">M</tspan><tspan dy="-3">）</tspan></text>
+                    <line x1="26" y1="50" x2="538" y2="50" stroke="#b45309" stroke-width="6" stroke-dasharray="10 6" opacity="0.4"/>
+                    <circle cx="468" cy="48" r="10" fill="#64748b"/><text x="468" y="52" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">空</text>
+                    <text x="504" y="53" font-size="12" font-weight="800" fill="#475569" text-anchor="middle">不滞留→t<tspan dy="3" font-size="72%">M</tspan></text>
+                    <circle cx="290" cy="48" r="10" fill="#0f766e"/><text x="290" y="52" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">A</text>
+                    <line x1="230" y1="48" x2="276" y2="48" stroke="#0f766e" stroke-width="2.5" marker-end="url(#c13-t)"/>
+                    <circle cx="150" cy="48" r="10" fill="#1d4ed8"/><text x="150" y="52" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">B</text>
+                    <text x="150" y="69" font-size="11.5" font-weight="800" fill="#1e40af" text-anchor="middle">粘得更牢→t<tspan dy="3" font-size="72%">R</tspan><tspan dy="-3"> 更大</tspan></text>
+
+                    <!-- Main chromatogram axes -->
+                    <line x1="48" y1="296" x2="544" y2="296" stroke="#5c534a" stroke-width="2.4" marker-end="url(#c13-ax)"/>
+                    <line x1="48" y1="296" x2="48" y2="92" stroke="#5c534a" stroke-width="2.4" marker-end="url(#c13-ax)"/>
+                    <text x="550" y="300" font-size="14" font-weight="800" fill="#5c534a">t</text>
+                    <text x="40" y="102" font-size="13" font-weight="800" fill="#5c534a" text-anchor="end">信号</text>
+                    <text x="48" y="314" font-size="12.5" font-weight="800" fill="#5c534a" text-anchor="middle">0</text>
+
+                    <!-- Air dead peak tM -->
+                    <path d="M 102 296 C 110 296, 114 238, 120 238 C 126 238, 130 296, 138 296" fill="#cbd5e1" fill-opacity="0.6" stroke="#475569" stroke-width="2.5"/>
+                    <line x1="120" y1="238" x2="120" y2="334" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 3"/>
+                    <text x="120" y="229" font-size="12.5" font-weight="800" fill="#475569" text-anchor="middle">空气峰</text>
+                    <text x="84" y="324" font-size="13" font-weight="800" fill="#475569" text-anchor="middle">t<tspan dy="3" font-size="72%">M</tspan></text>
+
+                    <!-- Main Gaussian Peak at x=350, height h=180 (y=116 to y=296) -->
+                    <path d="M 192 296 C 244 296, 266 258, 294 187 C 314 136, 330 116, 350 116 C 370 116, 386 136, 406 187 C 434 258, 456 296, 508 296" fill="#e6f6f3" fill-opacity="0.7" stroke="#0f766e" stroke-width="4"/>
+                    <!-- Centerline & tR / t'R brackets -->
+                    <line x1="350" y1="116" x2="350" y2="356" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="4 3"/>
+                    <line x1="122" y1="322" x2="348" y2="322" stroke="#0f766e" stroke-width="2.4"/>
+                    <text x="235" y="317" font-size="13.5" font-weight="800" fill="#0f766e" text-anchor="middle">t<tspan dy="3" font-size="72%">R</tspan><tspan dy="-3">′ = t</tspan><tspan dy="3" font-size="72%">R</tspan><tspan dy="-3"> − t</tspan><tspan dy="3" font-size="72%">M</tspan></text>
+                    <line x1="50" y1="348" x2="348" y2="348" stroke="#1d4ed8" stroke-width="2.4"/>
+                    <text x="199" y="343" font-size="13.5" font-weight="800" fill="#1e40af" text-anchor="middle">保留时间 t<tspan dy="3" font-size="72%">R</tspan></text>
+                  </g>
+
+                  <!-- Step 1: Peak widths (0.607h / sigma, W1/2, W=4sigma) -->
+                  <g class="reveal" data-step-min="1" data-focus-id="peak_width">
+                    <!-- Peak height h -->
+                    <line x1="350" y1="116" x2="528" y2="116" stroke="#7c4d35" stroke-width="1.3" stroke-dasharray="3 3"/>
+                    <text x="532" y="121" font-size="13" font-weight="800" fill="#7c4d35">h</text>
+
+                    <!-- 0.607h inflection line (y = 296 - 180*0.607 = 187) -->
+                    <line x1="294" y1="187" x2="406" y2="187" stroke="#b91c1c" stroke-width="2.6"/>
+                    <circle cx="294" cy="187" r="4" fill="#b91c1c"/><circle cx="406" cy="187" r="4" fill="#b91c1c"/>
+                    <text x="288" y="182" font-size="12.5" font-weight="800" fill="#b91c1c" text-anchor="end">0.607h (宽 2σ)</text>
+                    <text x="378" y="180" font-size="12.5" font-weight="800" fill="#b91c1c" text-anchor="middle">σ</text>
+
+                    <!-- 0.5h W1/2 line (y = 296 - 90 = 206) -->
+                    <line x1="284" y1="206" x2="416" y2="206" stroke="#1d4ed8" stroke-width="2.6"/>
+                    <text x="424" y="211" font-size="13" font-weight="800" fill="#1e40af">W<tspan dy="3" font-size="72%">1/2</tspan><tspan dy="-3"> = 2.354σ</tspan></text>
+
+                    <!-- Inflection tangents intersecting baseline at 350 +- 2*56 = 238 and 462 -->
+                    <line x1="334" y1="106" x2="238" y2="296" stroke="#b45309" stroke-width="2" stroke-dasharray="5 3"/>
+                    <line x1="366" y1="106" x2="462" y2="296" stroke="#b45309" stroke-width="2" stroke-dasharray="5 3"/>
+                    <line x1="238" y1="282" x2="462" y2="282" stroke="#b45309" stroke-width="2.8"/>
+                    <rect x="220" y="256" width="260" height="24" rx="6" fill="#fffaf0" stroke="#fcd34d" stroke-width="1.2"/>
+                    <text x="350" y="273" font-size="13" font-weight="800" fill="#92400e" text-anchor="middle">切线底宽 W = 4σ = 1.699 W<tspan dy="3" font-size="72%">1/2</tspan></text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="panel" style="display:flex;flex-direction:column;justify-content:center;gap:11px;padding:15px 17px;">
+                <div class="panel reveal on" data-step-min="0" style="background:var(--teal-soft);border:1.8px solid var(--teal);padding:11px 14px;font-size:15px;line-height:1.58;">
+                  <div style="font-size:16.5px;font-weight:800;color:#0f766e;">热力学核心定义公式（必背）</div>
+                  <div>• <strong>线速：</strong>u = L / t<sub>M</sub>　｜　<strong>比移值：</strong>R<sub>f</sub> = 1 / (1 + k)</div>
+                  <div>• <strong>容量因子：</strong>k = t<sub>R</sub>′ / t<sub>M</sub> = K · (V<sub>s</sub> / V<sub>M</sub>)（质量比 m<sub>s</sub>/m<sub>M</sub>）</div>
+                  <div>• <strong>选择性因子：</strong>α = K<sub>2</sub> / K<sub>1</sub> = k<sub>2</sub> / k<sub>1</sub> = t<sub>R2</sub>′ / t<sub>R1</sub>′（α &gt; 1）</div>
+                </div>
+
+                <div class="panel reveal" data-step-min="1" style="background:#f8f1e0;border-color:var(--line);padding:10px 14px;font-size:14.5px;line-height:1.52;">
+                  <div style="font-weight:800;color:var(--blue);font-size:15.5px;">高斯峰三宽换算（秒用！）</div>
+                  <div>• 拐点半宽 = <strong>σ</strong>（在 <strong>0.607 h</strong> 处）</div>
+                  <div>• 半峰宽 <strong>W<sub>1/2</sub> = 2.354 σ</strong>　｜　底宽 <strong>W = 4 σ = 1.699 W<sub>1/2</sub></strong></div>
+                </div>
+
+                <div class="panel reveal" data-step-min="2" data-focus-id="beta_trap" style="background:var(--crimson-soft);border:2.2px solid var(--crimson);padding:11px 14px;font-size:14.5px;color:#7f1d1d;line-height:1.52;">
+                  <div style="font-weight:800;color:#b91c1c;font-size:16px;">⚠️ 相比 β 定义冲突防坑（课件 p.10 vs 教材）</div>
+                  <div><strong>唯一不变物理本质：</strong><span style="font-weight:800;color:#1e40af;font-size:16px;">k = K · (V<sub>s</sub> / V<sub>M</sub>)</span></div>
+                  <div>• 主流教材记 <strong>β = V<sub>M</sub> / V<sub>s</sub></strong> → 写作 <code>k = K / β</code></div>
+                  <div>• <strong>原课件 p.10 记 β = V<sub>s</sub> / V<sub>M</sub></strong> → 写作 <code>k = K β</code></div>
+                  <div style="font-weight:800;margin-top:2px;">做题先看清题干给的是 V<sub>s</sub>/V<sub>M</sub> 还是 V<sub>M</sub>/V<sub>s</sub>，绝不背反！</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Scene 2: Four Separation Mechanisms (highlight SEC) & Plate Theory -->
+          <section class="scene" data-scene="c13_s2_four_mech">
+            <div style="display:flex;flex-direction:column;gap:12px;height:100%;justify-content:center;">
+              <!-- Top: 4 mechanism cards -->
+              <div class="reveal on" data-step-min="0" data-focus-id="four_cards" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;">
+                <div class="panel" style="padding:12px 13px;background:var(--blue-soft);border-color:#93c5fd;">
+                  <div style="font-size:16.5px;font-weight:800;color:#1e40af;">① 分配色谱</div>
+                  <div style="font-size:13.8px;margin-top:4px;line-height:1.45;">两相间<strong>溶解度差异</strong>（分配平衡）<br><span class="tiny-note">代表：气-液 GC、正/反相 HPLC</span></div>
+                </div>
+                <div class="panel" style="padding:12px 13px;background:var(--amber-soft);border-color:#fcd34d;">
+                  <div style="font-size:16.5px;font-weight:800;color:#92400e;">② 吸附色谱</div>
+                  <div style="font-size:13.8px;margin-top:4px;line-height:1.45;">溶质与流动相对固体活性中心<strong>竞争吸附</strong><br><span class="tiny-note">代表：硅胶/氧化铝（易拖尾）</span></div>
+                </div>
+                <div class="panel" style="padding:12px 13px;background:var(--teal-soft);border-color:#99f6e4;">
+                  <div style="font-size:16.5px;font-weight:800;color:#0f766e;">③ 离子交换色谱</div>
+                  <div style="font-size:13.8px;margin-top:4px;line-height:1.45;">离子与交换基团可逆<strong>电荷交换</strong><br><span class="tiny-note">代表：磺酸/季铵树脂、离子色谱 IC</span></div>
+                </div>
+                <div class="panel reveal" data-step-min="1" data-focus-id="sec_box" style="padding:12px 13px;background:var(--green-soft);border:2.2px solid var(--green);">
+                  <div style="font-size:16.5px;font-weight:800;color:#15803d;">④ 空间排阻 SEC ★</div>
+                  <div style="font-size:13.8px;margin-top:4px;line-height:1.45;">多孔凝胶按尺寸筛分：<strong style="color:#b91c1c;">大分子先出，小分子后出！</strong></div>
+                </div>
+              </div>
+
+              <!-- Middle: SEC visual SVG + Plate Theory Formulas -->
+              <div class="grid-asym" style="height:auto;flex:1;">
+                <div class="panel reveal" data-step-min="1" style="display:flex;flex-direction:column;justify-content:center;align-items:center;padding:10px 14px;">
+                  <div style="font-size:16px;font-weight:800;color:var(--green);margin-bottom:4px;">SEC / GPC 凝胶孔洞迷宫直觉：为什么大分子先冲线？</div>
+                  <svg viewBox="0 0 560 220" width="560" height="220" style="max-width:100%;">
+                    <defs>
+                      <marker id="sec-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker>
+                      <marker id="sec-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker>
+                    </defs>
+                    <!-- Column box -->
+                    <rect x="14" y="14" width="532" height="162" rx="14" fill="#fdf6e3" stroke="#7c4d35" stroke-width="2.5"/>
+                    <!-- Porous gel beads with internal tunnels -->
+                    <circle cx="150" cy="70" r="36" fill="#fef3c7" stroke="#b45309" stroke-width="2" stroke-dasharray="6 4"/>
+                    <circle cx="290" cy="126" r="36" fill="#fef3c7" stroke="#b45309" stroke-width="2" stroke-dasharray="6 4"/>
+                    <circle cx="426" cy="70" r="36" fill="#fef3c7" stroke="#b45309" stroke-width="2" stroke-dasharray="6 4"/>
+                    <text x="150" y="54" font-size="11.5" font-weight="700" fill="#92400e" text-anchor="middle">多孔凝胶</text>
+
+                    <!-- Large molecule fast path (straight through gaps) -->
+                    <path d="M 30 132 L 150 124 L 222 104 L 348 118 L 524 128" fill="none" stroke="#15803d" stroke-width="4" marker-end="url(#sec-g)"/>
+                    <circle cx="88" cy="128" r="14" fill="#15803d"/><text x="88" y="133" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">大</text>
+                    <circle cx="486" cy="126" r="14" fill="#15803d"/><text x="486" y="131" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">大</text>
+
+                    <!-- Small molecule slow detour inside pores -->
+                    <path d="M 30 62 L 118 62 C 132 96, 178 96, 172 64 C 166 44, 134 90, 198 110 C 248 128, 260 156, 294 148 C 328 140, 268 100, 314 114 C 362 126, 392 92, 418 76 C 454 54, 408 104, 456 62 L 520 60" fill="none" stroke="#b91c1c" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#sec-r)"/>
+                    <circle cx="150" cy="92" r="7" fill="#b91c1c"/>
+                    <circle cx="290" cy="130" r="7" fill="#b91c1c"/>
+                    <circle cx="426" cy="68" r="7" fill="#b91c1c"/>
+
+                    <text x="150" y="202" font-size="13.5" font-weight="800" fill="#15803d" text-anchor="middle">● 大分子进不去微孔 → 直通先出！</text>
+                    <text x="415" y="202" font-size="13.5" font-weight="800" fill="#b91c1c" text-anchor="middle">● 小分子钻孔绕远路 → 滞留后出！</text>
+                  </svg>
+                </div>
+
+                <div class="panel reveal" data-step-min="2" data-focus-id="plate_theory" style="display:flex;flex-direction:column;justify-content:center;gap:10px;padding:14px 16px;">
+                  <div style="font-size:17px;font-weight:800;color:var(--rust);">塔板理论（热力学柱效标尺）</div>
+                  <div class="mono" style="background:var(--teal-soft);border:1.8px solid var(--teal);border-radius:9px;padding:9px 11px;font-size:16.5px;font-weight:800;color:#134e4a;line-height:1.6;">
+                    N = 16 (t<sub>R</sub> / W)<sup>2</sup> = 5.54 (t<sub>R</sub> / W<sub>1/2</sub>)<sup>2</sup><br>
+                    N<sub>eff</sub> = 16 (t<sub>R</sub>′ / W)<sup>2</sup> = N · [k / (k + 1)]<sup>2</sup><br>
+                    H = L / N　（N ↑、H ↓ → 峰越窄越高！）
+                  </div>
+                  <div style="font-size:14px;background:#fff7ed;border:1.5px solid #fdba74;border-radius:8px;padding:9px 12px;color:#9a3412;line-height:1.48;">
+                    <strong>四假定局限：</strong>假定两相瞬时平衡、忽略纵向扩散 → <strong>不能解释板高 H 为何随流速 u 变化</strong>，也指不出降 H 的动力学方法！
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Scene 3: Van Deemter U-curve overlay SVG -->
+          <section class="scene" data-scene="c13_s3_vandeemter">
+            <div class="grid-asym">
+              <div class="panel" style="display:flex;flex-direction:column;justify-content:center;align-items:center;padding:10px 14px;">
+                <div style="font-size:17px;font-weight:800;margin-bottom:4px;">Van Deemter H–u 叠加曲线：填充 GC vs 毛细管 GC vs 键合相 HPLC</div>
+                <svg viewBox="0 0 568 365" width="568" height="365" style="max-width:100%;">
+                  <defs>
+                    <marker id="vd-ax" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5c534a"/></marker>
+                  </defs>
+
+                  <!-- Axes -->
+                  <line x1="60" y1="312" x2="532" y2="312" stroke="#5c534a" stroke-width="2.5" marker-end="url(#vd-ax)"/>
+                  <line x1="60" y1="312" x2="60" y2="24" stroke="#5c534a" stroke-width="2.5" marker-end="url(#vd-ax)"/>
+                  <text x="538" y="317" font-size="15" font-weight="800" fill="#5c534a">u</text>
+                  <text x="48" y="34" font-size="15" font-weight="800" fill="#5c534a" text-anchor="end">H</text>
+
+                  <!-- Step 0: Component dashed curves A, B/u, Cu + Packed GC U-curve -->
+                  <g class="reveal on" data-step-min="0" data-focus-id="vd_terms">
+                    <!-- A horizontal dashed line y=262 -->
+                    <line x1="60" y1="262" x2="516" y2="262" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4"/>
+                    <text x="520" y="258" font-size="13" font-weight="800" fill="#64748b" text-anchor="end">A (涡流扩散常数)</text>
+
+                    <!-- B/u hyperbolic dashed curve -->
+                    <path d="M 88 44 C 102 156, 148 258, 250 286 C 340 302, 430 306, 514 308" fill="none" stroke="#b45309" stroke-width="2.2" stroke-dasharray="6 4"/>
+                    <text x="114" y="66" font-size="13.5" font-weight="800" fill="#b45309">B / u (纵向扩散)</text>
+
+                    <!-- Cu sloped dashed line from origin (60,312) to (516,144) -->
+                    <line x1="60" y1="312" x2="516" y2="144" stroke="#7c4d35" stroke-width="2.2" stroke-dasharray="6 4"/>
+                    <text x="478" y="142" font-size="13.5" font-weight="800" fill="#7c4d35" text-anchor="end">C·u (传质阻力)</text>
+
+                    <!-- Packed GC total U-curve: H = A + B/u + Cu, min at x=210, y=156 -->
+                    <path d="M 96 34 C 122 114, 162 156, 210 156 C 272 156, 376 118, 512 64" fill="none" stroke="#1d4ed8" stroke-width="4.2" stroke-linecap="round"/>
+                    <text x="524" y="54" font-size="13.5" font-weight="800" fill="#1e40af" text-anchor="end">① 填充 GC：H = A + B/u + Cu</text>
+
+                    <!-- u_opt & H_min marker -->
+                    <circle cx="210" cy="156" r="6" fill="#1d4ed8" stroke="#fff" stroke-width="2"/>
+                    <line x1="210" y1="156" x2="210" y2="312" stroke="#1d4ed8" stroke-width="1.6" stroke-dasharray="4 3"/>
+                    <line x1="60" y1="156" x2="210" y2="156" stroke="#1d4ed8" stroke-width="1.6" stroke-dasharray="4 3"/>
+                    <text x="210" y="332" font-size="14" font-weight="800" fill="#1e40af" text-anchor="middle">u<tspan dy="3" font-size="72%">opt</tspan></text>
+                    <text x="54" y="160" font-size="13" font-weight="800" fill="#1e40af" text-anchor="end">H<tspan dy="3" font-size="72%">min</tspan></text>
+                    <text x="148" y="348" font-size="12" font-weight="700" fill="#b45309" text-anchor="middle">← B/u 主导</text>
+                    <text x="348" y="348" font-size="12" font-weight="700" fill="#7c4d35" text-anchor="middle">C·u 主导 →</text>
+                  </g>
+
+                  <!-- Step 1: Capillary GC (A=0) & Bonded HPLC (B/u=0, Cs=0) -->
+                  <g class="reveal" data-step-min="1" data-focus-id="vd_columns">
+                    <!-- Capillary GC (A=0) shifted down -->
+                    <path d="M 102 92 C 130 170, 174 214, 224 214 C 292 214, 392 182, 512 138" fill="none" stroke="#0f766e" stroke-width="3.8" stroke-linecap="round"/>
+                    <rect x="336" y="190" width="176" height="24" rx="6" fill="#fffaf0" opacity="0.94" stroke="#99f6e4" stroke-width="1"/>
+                    <text x="424" y="207" font-size="13" font-weight="800" fill="#0f766e" text-anchor="middle">② 毛细管 GC (A=0)</text>
+
+                    <!-- Bonded HPLC (B/u=0, Cs=0): nearly straight gentle slope -->
+                    <path d="M 76 286 C 140 280, 290 258, 512 222" fill="none" stroke="#b91c1c" stroke-width="3.8" stroke-linecap="round"/>
+                    <rect x="260" y="266" width="256" height="26" rx="6" fill="#fffaf0" opacity="0.94" stroke="#fca5a5" stroke-width="1"/>
+                    <text x="388" y="284" font-size="12.2" font-weight="800" fill="#b91c1c" text-anchor="middle">③ 键合相 HPLC：H = A + (C<tspan dy="3" font-size="70%">m</tspan><tspan dy="-3">+C</tspan><tspan dy="3" font-size="70%">sm</tspan><tspan dy="-3">)u</tspan></text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="panel" style="display:flex;flex-direction:column;justify-content:center;gap:11px;padding:14px 16px;">
+                <div class="panel reveal on" data-step-min="0" style="background:var(--blue-soft);border:1.8px solid var(--blue);padding:10px 14px;">
+                  <div style="font-size:15.5px;font-weight:800;color:#1e40af;">最佳流速与最小板高（求导必考）</div>
+                  <div class="mono" style="font-size:18.5px;font-weight:800;color:#134e4a;text-align:center;background:#fff;border-radius:7px;padding:6px;margin:5px 0;border:1.5px solid #93c5fd;">
+                    u<sub>opt</sub> = √(B / C)　｜　H<sub>min</sub> = A + 2√(BC)
+                  </div>
+                </div>
+
+                <div class="panel reveal" data-step-min="1" style="background:var(--teal-soft);border:1.8px solid var(--teal);padding:10px 14px;font-size:14px;color:#134e4a;line-height:1.5;">
+                  <div style="font-weight:800;color:#0f766e;font-size:15.5px;">三种柱型速记对比</div>
+                  <div>• <strong>填充 GC：</strong>H = A + B/u + (C<sub>s</sub> + C<sub>m</sub>) u</div>
+                  <div>• <strong>毛细管 GC (Golay)：</strong>无填料 → <strong>A = 0</strong></div>
+                  <div>• <strong>键合相 HPLC：</strong>液体 D<sub>m</sub> 小 10<sup>4</sup> 倍且单分子膜 → <strong>H = A + (C<sub>m</sub> + C<sub>sm</sub>) u</strong></div>
+                </div>
+
+                <div class="panel reveal" data-step-min="2" data-focus-id="vd_tuning" style="background:var(--amber-soft);border:1.8px solid var(--amber);padding:10px 14px;font-size:14px;color:#78350f;line-height:1.5;">
+                  <div style="font-weight:800;color:#92400e;font-size:15.5px;">降 H 提柱效对策 + 母题算例</div>
+                  <div>① <strong>降 A：</strong>细匀担体 / 换毛细管；② <strong>降 B/u：</strong>勿过低速 + 重载气 N<sub>2</sub>；③ <strong>降 Cu：</strong>减 d<sub>p</sub>、薄液膜 d<sub>f</sub>、低黏度。</div>
+                  <div style="margin-top:4px;font-weight:800;color:#b91c1c;">三组数据母题：解得 A=0.0605, B=0.68, C=0.0027 → u<sub>opt</sub>=15.9 cm/s, H<sub>min</sub>=0.146 cm</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Scene 4: Resolution Rs Three-Factor Tradeoff & Analysis Time -->
+          <section class="scene" data-scene="c13_s4_resolution">
+            <div style="display:flex;flex-direction:column;gap:11px;height:100%;justify-content:center;">
+              <!-- Top colored master equation -->
+              <div class="panel reveal on" data-step-min="0" data-focus-id="rs_formula" style="padding:12px 18px;background:#fffaf0;border:2.2px solid var(--rust);display:flex;justify-content:space-between;align-items:center;gap:14px;">
+                <div class="mono" style="font-size:26px;font-weight:800;color:var(--ink);">
+                  R<sub>s</sub> = <span style="background:var(--blue-soft);color:#1e40af;padding:2px 8px;border-radius:7px;border:1.5px solid #93c5fd;">(√N / 4)</span> · <span style="background:var(--crimson-soft);color:#b91c1c;padding:2px 8px;border-radius:7px;border:1.5px solid #fca5a5;">[(α − 1) / α]</span> · <span style="background:var(--green-soft);color:#15803d;padding:2px 8px;border-radius:7px;border:1.5px solid #86efac;">[k<sub>2</sub> / (1 + k<sub>2</sub>)]</span>
+                </div>
+                <div style="font-size:14.5px;text-align:right;line-height:1.45;">
+                  <div><span class="badge-info">R<sub>s</sub> = 1.0 → 98%</span></div>
+                  <div style="margin-top:4px;"><span class="badge-ok">R<sub>s</sub> ≥ 1.5 → 99.7% 完全基线分离</span></div>
+                </div>
+              </div>
+
+              <!-- Bottom 2-col: SVG tradeoff curves + 10-pt calc box -->
+              <div class="grid-asym" style="height:auto;flex:1;">
+                <div class="panel reveal" data-step-min="1" data-focus-id="rs_tradeoff" style="display:flex;flex-direction:column;justify-content:center;align-items:center;padding:10px 14px;">
+                  <div style="font-size:16px;font-weight:800;margin-bottom:3px;">k₂ 对分离收益 k₂/(1+k₂) 与分析时间 tR2 的权衡</div>
+                  <svg viewBox="0 0 560 250" width="560" height="250" style="max-width:100%;">
+                    <defs>
+                      <marker id="rs-ax" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5c534a"/></marker>
+                    </defs>
+                    <!-- Left mini plot: k/(1+k) & time factor vs k -->
+                    <rect x="6" y="4" width="332" height="240" rx="10" fill="#fdf6e3" stroke="#d6c8a8" stroke-width="1.5"/>
+                    <line x1="44" y1="210" x2="322" y2="210" stroke="#5c534a" stroke-width="2" marker-end="url(#rs-ax)"/>
+                    <line x1="44" y1="210" x2="44" y2="22" stroke="#5c534a" stroke-width="2" marker-end="url(#rs-ax)"/>
+                    <text x="326" y="214" font-size="13" font-weight="800" fill="#5c534a">k<tspan dy="3" font-size="72%">2</tspan></text>
+                    <!-- Gold zone k=2..10 -->
+                    <rect x="86" y="28" width="124" height="182" fill="#dcfce7" fill-opacity="0.52"/>
+                    <text x="148" y="44" font-size="12" font-weight="800" fill="#15803d" text-anchor="middle">黄金区间 k=2–10</text>
+                    <!-- k/(1+k) saturation curve -->
+                    <path d="M 44 210 C 62 126, 94 94, 150 84 C 210 76, 260 74, 308 73" fill="none" stroke="#15803d" stroke-width="3.6" stroke-linecap="round"/>
+                    <text x="256" y="65" font-size="12.5" font-weight="800" fill="#15803d" text-anchor="middle">k/(1+k) 趋于饱和</text>
+                    <!-- Time factor (1+k)^3/k^2 U-curve with min at k=2 (x=86) -->
+                    <path d="M 56 36 C 64 134, 76 164, 86 164 C 128 164, 210 132, 304 94" fill="none" stroke="#b91c1c" stroke-width="3.2" stroke-dasharray="7 4"/>
+                    <circle cx="86" cy="164" r="5.5" fill="#b91c1c"/>
+                    <text x="140" y="182" font-size="12.5" font-weight="800" fill="#b91c1c">k<tspan dy="3" font-size="72%">2</tspan><tspan dy="-3">=2 时间最短!</tspan></text>
+                    <text x="86" y="228" font-size="12" font-weight="800" fill="#5c534a" text-anchor="middle">2</text>
+                    <text x="210" y="228" font-size="12" font-weight="800" fill="#5c534a" text-anchor="middle">10</text>
+                    <text x="292" y="228" font-size="12" font-weight="800" fill="#5c534a" text-anchor="middle">20</text>
+
+                    <!-- Right mini plot: Rs=1.0 vs Rs=1.5 peaks -->
+                    <rect x="348" y="4" width="206" height="240" rx="10" fill="#fffaf0" stroke="#d6c8a8" stroke-width="1.5"/>
+                    <text x="451" y="25" font-size="13.5" font-weight="800" fill="#7c4d35" text-anchor="middle">分离度直观判据</text>
+                    <!-- Rs=1.0 -->
+                    <line x1="364" y1="112" x2="538" y2="112" stroke="#5c534a" stroke-width="1.6"/>
+                    <path d="M 374 112 C 398 112, 410 46, 424 46 C 438 46, 444 90, 451 94 C 458 90, 464 46, 478 46 C 492 46, 504 112, 528 112" fill="#e8efff" stroke="#1d4ed8" stroke-width="2.8"/>
+                    <text x="451" y="129" font-size="12.5" font-weight="800" fill="#1e40af" text-anchor="middle">R<tspan dy="3" font-size="72%">s</tspan><tspan dy="-3"> = 1.0 (98% 轻微重叠)</tspan></text>
+                    <!-- Rs=1.5 -->
+                    <line x1="364" y1="214" x2="538" y2="214" stroke="#5c534a" stroke-width="1.6"/>
+                    <path d="M 368 214 C 388 214, 396 150, 408 150 C 420 150, 428 214, 448 214" fill="#dcfce7" stroke="#15803d" stroke-width="2.8"/>
+                    <path d="M 454 214 C 474 214, 482 150, 494 150 C 506 150, 514 214, 534 214" fill="#dcfce7" stroke="#15803d" stroke-width="2.8"/>
+                    <text x="451" y="233" font-size="12.5" font-weight="800" fill="#15803d" text-anchor="middle">R<tspan dy="3" font-size="72%">s</tspan><tspan dy="-3"> = 1.5 (99.7% 基线分离)</tspan></text>
+                  </svg>
+                </div>
+
+                <div class="panel" style="display:flex;flex-direction:column;justify-content:center;gap:10px;padding:13px 16px;">
+                  <div class="reveal" data-step-min="1" style="font-size:14.4px;line-height:1.52;">
+                    <div style="font-size:16px;font-weight:800;color:var(--crimson);margin-bottom:3px;">三因子调优优先级（简答必考！）</div>
+                    <div><strong style="color:var(--crimson);">① 首选调 α（最有效！）</strong>：换固定相或调流动相组成</div>
+                    <div><strong style="color:var(--green);">② 次选控 k（2–10）</strong>：调柱温(GC)/溶剂极性(HPLC)，k<sub>2</sub>=2 最快</div>
+                    <div><strong style="color:var(--blue);">③ 最后拼 N（最不划算）</strong>：柱长加倍 → 时间×2，R<sub>s</sub> 仅×√2 (<strong>+41%</strong>)</div>
+                  </div>
+                  <div class="panel reveal" data-step-min="2" data-focus-id="rs_calc" style="background:var(--teal-soft);border:2px solid var(--teal);padding:10px 13px;">
+                    <div style="font-size:15px;font-weight:800;color:#0f766e;">10 分反解塔板数 &amp; 出峰时间模板</div>
+                    <div class="mono" style="font-size:16px;font-weight:800;color:#134e4a;background:#fff;border-radius:7px;padding:6px;margin:4px 0;text-align:center;border:1.5px solid var(--teal);">
+                      N = 16 R<sub>s</sub><sup>2</sup> · [α/(α−1)]<sup>2</sup> · [(k<sub>2</sub>+1)/k<sub>2</sub>]<sup>2</sup>
+                    </div>
+                    <div style="font-size:13.6px;color:#134e4a;">最短柱长 <strong>L = N·H</strong>；洗出时间 <strong>t<sub>R2</sub> = t<sub>M</sub>(1 + k<sub>2</sub>)</strong>（k<sub>2</sub> 永远代后出峰！）</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Scene 5: Four 10-point Calculation Templates -->
+          <section class="scene" data-scene="c13_s5_quant_four">
+            <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px;height:100%;">
+              <!-- 1. Kovats Retention Index -->
+              <div class="panel reveal on" data-step-min="0" data-focus-id="kovats_norm" style="background:var(--blue-soft);border:2px solid var(--blue);padding:13px 16px;display:flex;flex-direction:column;justify-content:center;gap:6px;">
+                <div style="font-size:17px;font-weight:800;color:#1e40af;">① Kováts 保留指数（定性 + 同系物判别）</div>
+                <div class="mono" style="font-size:16px;font-weight:800;color:#134e4a;background:#fff;border-radius:7px;padding:6px 8px;border:1.5px solid #93c5fd;">
+                  I<sub>x</sub> = 100 [ n + (lg t<sub>Rx</sub>′ − lg t<sub>Rn</sub>′) / (lg t<sub>R(n+1)</sub>′ − lg t<sub>Rn</sub>′) ]
+                </div>
+                <div style="font-size:14px;color:#1e3a8a;line-height:1.45;">
+                  <strong>课件 p.11 原题：</strong>t<sub>R</sub>′ = 10, 11, 12 min（n=8 正辛烷）→ I<sub>A</sub> = <strong>852.3</strong>。<br>
+                  同系物每增 1 个 –CH<sub>2</sub>– 差 <strong>100</strong>；I<sub>B</sub>−I<sub>A</sub> = 30 ≠ 100 → <strong>非同系物！</strong>
+                </div>
+              </div>
+
+              <!-- 2. Normalization -->
+              <div class="panel reveal on" data-step-min="0" style="background:var(--teal-soft);border:2px solid var(--teal);padding:13px 16px;display:flex;flex-direction:column;justify-content:center;gap:6px;">
+                <div style="font-size:17px;font-weight:800;color:#0f766e;">② 归一化法（无需极精确进样）</div>
+                <div class="mono" style="font-size:17px;font-weight:800;color:#134e4a;background:#fff;border-radius:7px;padding:6px 8px;border:1.5px solid var(--teal);text-align:center;">
+                  W<sub>x</sub>% = [ f<sub>x</sub>′ A<sub>x</sub> / Σ(f<sub>i</sub>′ A<sub>i</sub>) ] × 100%
+                </div>
+                <div style="font-size:14px;color:#134e4a;line-height:1.45;">
+                  <strong>铁前提：所有组分必须全部出峰且全部有响应！</strong><br>
+                  课件 p.38 三甲酯算例：Σ(f′A)=71.18 → <strong>15.2% / 47.8% / 37.0%</strong>
+                </div>
+              </div>
+
+              <!-- 3. Internal Standard (with Esterification!) -->
+              <div class="panel reveal" data-step-min="1" data-focus-id="internal_std" style="background:var(--crimson-soft);border:2.2px solid var(--crimson);padding:13px 16px;display:flex;flex-direction:column;justify-content:center;gap:6px;">
+                <div style="font-size:17px;font-weight:800;color:#b91c1c;">③ 内标法 ★最高频（抗波动、不需全出峰）</div>
+                <div class="mono" style="font-size:16.5px;font-weight:800;color:#7f1d1d;background:#fff;border-radius:7px;padding:6px 8px;border:1.5px solid #fca5a5;text-align:center;">
+                  W<sub>i</sub>% = (m<sub>s</sub> / m<sub>样</sub>) · (f<sub>i</sub>′ A<sub>i</sub> / f<sub>s</sub>′ A<sub>s</sub>) × 100%
+                </div>
+                <div style="font-size:13.8px;color:#7f1d1d;line-height:1.45;">
+                  <strong>p.39 甲酯化真题必防坑（两步分子量换算）：</strong><br>
+                  癸二酸 0.1029g × <strong>(230/202)</strong> → 算二甲酯 → × <strong>(166/194)</strong> 折回原酸 → <strong>20.9%</strong>！
+                </div>
+              </div>
+
+              <!-- 4. External Standard & Correction Factor -->
+              <div class="panel reveal" data-step-min="2" data-focus-id="external_std" style="background:var(--amber-soft);border:2px solid var(--amber);padding:13px 16px;display:flex;flex-direction:column;justify-content:center;gap:6px;">
+                <div style="font-size:17px;font-weight:800;color:#92400e;">④ 外标法（标曲）与校正因子铁律</div>
+                <div class="mono" style="font-size:16.5px;font-weight:800;color:#78350f;background:#fff;border-radius:7px;padding:6px 8px;border:1.5px solid #fcd34d;text-align:center;">
+                  m<sub>i</sub> / A<sub>i</sub> = m<sub>s</sub> / A<sub>s</sub>　｜　f<sub>i</sub>′ = (m<sub>i</sub> A<sub>s</sub>) / (m<sub>s</sub> A<sub>i</sub>)
+                </div>
+                <div style="font-size:14px;color:#78350f;line-height:1.45;">
+                  • 外标法简便，但<strong>进样量与条件必须严格一致</strong>！<br>
+                  • <strong>相对校正因子 f<sub>i</sub>′ 只与检测器类型有关，与操作条件无关！</strong>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="subtitle-bar" id="subtitle-bar">
+          <div class="subtitle-box" id="subtitle-text">点击下方「播放」开始动态精讲</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapters chrome-only" id="chapters" aria-label="分镜章节导航"></div>
+
+    <div class="controls chrome-only">
+      <div class="scrubber-row">
+        <label for="scrubber" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);">播放进度</label>
+        <span class="time-label" id="time-now">00:00</span>
+        <input type="range" class="scrubber" id="scrubber" min="0" max="100" step="0.1" value="0" aria-valuetext="00:00 / 00:00">
+        <span class="time-label" id="time-total">00:00</span>
+      </div>
+      <div class="ctrl-btns">
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" id="btn-play">▶ 播放</button>
+          <button type="button" class="btn" id="btn-prev">⏮ 上一节</button>
+          <button type="button" class="btn" id="btn-next">⏭ 下一节</button>
+          <button type="button" class="btn" id="btn-restart">↺ 重播</button>
+        </div>
+        <div class="btn-group">
+          <label for="speed-sel" style="font-size:0.84rem;color:var(--ink-soft);font-weight:700;">倍速</label>
+          <select id="speed-sel" class="btn"><option value="0.75">0.75×</option><option value="1" selected>1.0×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>
+          <button type="button" class="btn" id="btn-sub">字幕：开</button>
+          <button type="button" class="btn" id="btn-mute">🔊 声音：开</button>
+          <a class="btn btn-rust" href="chrom-calc.html">刷 10 分计算馆 →</a>
+        </div>
+      </div>
+    </div>
+
+        <nav class="episode-nav chrome-only" aria-label="微课剧集导航" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 6px;">
+      <a class="btn" href="lesson-ch09-10-echem.html">← 上一集：Ch9–10 电化学与电位</a>
+      <a class="btn" href="index.html#micro-lessons">☰ 全部微课目录</a>
+      <a class="btn" href="lesson-ch14-15-gc-hplc.html">下一集：Ch14–15 GC/HPLC/CE →</a>
+    </nav>
+    <div class="source-note chrome-only" id="source-note"></div>
+  </div>
+
+  <audio id="lesson-audio" preload="auto"></audio>
+  <script src="assets/lessons/ch13-chrom/timeline-data.js"></script>
+  <script src="assets/lessons/player.js"></script>
+</body>
+</html>

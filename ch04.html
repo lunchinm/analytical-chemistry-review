@@ -31,14 +31,18 @@
       <strong>一句话主线：</strong>AAS 靠<span class="kp">气态基态原子吸收特征共振辐射</span>定量（A = kc）。为了绕开超窄吸收线（~10<sup>−3</sup> nm）测积分吸收的高昂成本，Walsh 提出用<span class="kp">空心阴极灯 (HCL) 锐线光源测峰值吸收</span>。考试高频聚焦：变宽原因、石墨炉四步升温、四类干扰消除（释放/保护/消电离剂 + 三种背景校正）与 AFS 对比。
     </div>
     <div class="tldr" style="background:#f0fdfa;border-left-color:#0f766e;">
-      <strong>资料来源说明：</strong>本章讲义基于清晰完整的《4AAS-学习指导.pdf》及提纲编撰（已剔除旧 PDF 乱码与原文中 N<sub>i</sub>/N<sub>0</sub> 的笔误单位）。
+      <strong>资料来源说明：</strong>本章已对照原课件 PDF（共 47 页）视觉全览与《4AAS-学习指导.pdf》交叉核验，修正了峰值吸收定量系数（0.434 K<sub>0</sub> L）并补全里沃夫平台、Smith-Hieftje 自吸扣背景、火焰高度曲线、NaCl 测 K 偏高反转与 ICP-MS 对比。
+    </div>
+    <div class="tldr no-print" style="background:#eff6ff;border-left-color:#1d4ed8;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+      <div><strong>Ch4 动态微课（首轮初学 · SVG 矢量 + edge-tts）：</strong>用动画拆解 Walsh 锐线光源为何绕开积分吸收、0.434 K<sub>0</sub> L 峰值吸收、石墨炉四步升温与三种背景校正！</div>
+      <a class="btn btn-teal" href="lesson-ch04-aas.html">🎬 打开 Ch4 动态精讲</a>
     </div>
 
     <h2>4.1 产生原理与玻尔兹曼分布 <span class="tag-key">核心</span></h2>
     <p><span class="kp">核心机制：</span><span class="exp">气态基态原子外层电子吸收能量恰等于能级差的共振辐射，跃迁到激发态（主共振线 = 基态 → 第一激发态，最灵敏）。</span></p>
     <div class="formula-box">
       <div class="f-eq">N<sub>i</sub> / N<sub>0</sub> = (g<sub>i</sub> / g<sub>0</sub>) exp(−E<sub>i</sub> / kT)</div>
-      <div class="f-note">在通常原子化温度（&lt;3000 K）下，大多数元素第一共振线 λ &lt; 600 nm，<strong>N<sub>i</sub> / N<sub>0</sub> &lt; 10<sup>−3</sup>（无量纲比值）</strong>，激发态原子可忽略，基态原子数 N<sub>0</sub> ≈ 总原子数 N<sub>总</sub> ∝ c！这正是 AAS 灵敏度高且受温度波动影响小于 AES 的原因。</div>
+      <div class="f-note"><strong>表 4-1 控温铁律（&lt;3000 K）：</strong>在 2000～3000 K 下，大多数元素第一共振线 λ &lt; 600 nm，<strong>N<sub>i</sub> / N<sub>0</sub> &lt; 10<sup>−3</sup>（无量纲比值）</strong>（如 3000 K 时 Zn 213.9 nm 约 10<sup>−9</sup>、Na 589.0 nm 约 5.8×10<sup>−4</sup>），基态原子占绝对主导（N<sub>0</sub> ≈ N<sub>总</sub> ∝ c）。若温度超过 3000 K，激发态比例激增且<strong>热电离急剧消耗基态原子</strong>，反而使灵敏度下降！</div>
     </div>
 
     <h2>4.2 谱线轮廓、四类变宽与峰值吸收条件 <span class="tag-must">必考</span></h2>
@@ -55,9 +59,10 @@
     </table>
     <p><span class="kp">积分吸收 vs 峰值吸收（Walsh, 1955）：</span></p>
     <div class="formula-box">
-      <div class="f-eq">积分吸收：∫K<sub>ν</sub>dν = (πe<sup>2</sup> / mc) N<sub>0</sub> f　　｜　　峰值吸收：A = K<sub>0</sub> N<sub>0</sub> l = k c</div>
-      <div class="f-note">直接测积分吸收需要极高分辨率单色器（成本极高）；用<strong>锐线光源以峰值吸收代替积分吸收必须满足两条件</strong>：① 发射线半宽度 Δν<sub>e</sub> <strong>远小于</strong>吸收线半宽度 Δν<sub>a</sub>；② 发射线与吸收线的<strong>中心频率完全重合</strong>。</div>
+      <div class="f-eq">积分吸收：∫K<sub>ν</sub>dν = (πe<sup>2</sup> / mc) N<sub>0</sub> f　　｜　　峰值吸收：A = lg(I<sub>0</sub> / I) = 0.434 K<sub>0</sub> L = k c</div>
+      <div class="f-note"><strong>高危勘误提醒（p.12）：</strong>由 I = I<sub>0</sub> exp(−K<sub>0</sub>L) 取常用对数得 <strong>A = 0.434 K<sub>0</sub> L</strong>，其中峰值吸收系数 K<sub>0</sub> 本身已正比于基态原子数 N<sub>0</sub>（∝ c），<strong>切勿写成 A = K<sub>0</sub>N<sub>0</sub>l 重复乘 N<sub>0</sub> 或漏掉 0.434！</strong><br><strong>为什么不能用连续光源？</strong>常规单色器通带（~0.2 nm）约为原子吸收线宽（~0.002 nm）的 100 倍；即使中心吸收率达 50%，整个通带总光强衰减仅约 <strong>0.5%</strong>，灵敏度极低且工作曲线严重弯曲。用<strong>锐线光源测峰值吸收须满足两条件</strong>：① 发射线半宽度 Δν<sub>e</sub> <strong>远小于</strong>吸收线半宽度 Δν<sub>a</sub>；② 发射线与吸收线的<strong>中心频率完全重合</strong>。</div>
     </div>
+    <p><span class="kp">工作曲线向浓度轴下弯的三大原因：</span><span class="exp">① 通带内存在邻近<strong>非吸收线</strong>或杂散光（随浓度增大背景光占比上升）；② 锐线光源发射线仍有一定宽度（尤其灯电流过大引起<strong>自吸变宽</strong>）；③ 高浓度时雾化/蒸发原子化效率下降、碰撞压力变宽加剧（注：电离干扰主要在低浓度显著，反而导致低浓下凹/高浓上翘）。</span></p>
 
     <h2>4.3 仪器核心：锐线光源、三类原子化器与狭缝 <span class="tag-must">必考</span></h2>
     <h3>1）空心阴极灯 (HCL) 与光源调制</h3>
@@ -79,7 +84,8 @@
       </tbody>
     </table>
     <p><span class="kp">火焰三类型：</span><span class="exp">中性火焰（化学计量，稳，多数元素）；<strong>富燃火焰</strong>（燃气偏多，还原性，适难解离氧化物如 Cr、Mo）；<strong>贫燃火焰</strong>（助燃气偏多，氧化性，适易解离或易电离元素）。</span></p>
-    <p><span class="kp">石墨炉四步程序升温必背：</span><span class="exp">① <strong>干燥</strong>（~105℃，缓慢蒸干溶剂）→ ② <strong>灰化</strong>（300～1200℃，除去有机物和挥发性基体）→ ③ <strong>原子化</strong>（2400～3000℃，快速升温至原子态，<strong>停止通内部保护气</strong>以延长原子停留时间）→ ④ <strong>净化/除残</strong>（高温空烧消除记忆效应）。</span></p>
+    <p><span class="kp">火焰高度曲线（Ag / Cr / Mg）、选焰特例与安全熄火顺序：</span><span class="exp">① <strong>Ag</strong>（易原子化、不易氧化）：吸光度随高度增加上升后趋于平稳（高处测）；<strong>Cr</strong>（易生成难解离氧化物）：刚出燃烧缝处最高，随高度上升被空气氧化急剧下降（低处富燃区测）；<strong>Mg</strong>（中等）：呈先升后降倒 U 形（取峰值高度）。② <strong>As（193.7 nm）选氢-空气火焰：</strong>乙炔-空气焰在 &lt;200 nm 远紫外背景吸收极强，氢-空气焰紫外透明且背景极低。③ <strong>点火/熄火铁律：</strong>点火“先助燃气（空气）、后燃气（乙炔）”；<strong>熄火必须“先关燃气（乙炔）、后关助燃气（空气）”</strong>，严防回火爆炸！</span></p>
+    <p><span class="kp">石墨炉四步程序升温与里沃夫平台（L'vov Platform）：</span><span class="exp">① <strong>干燥</strong>（~105℃，缓慢蒸干溶剂）→ ② <strong>灰化</strong>（300～1200℃，除去有机物和挥发性基体）→ ③ <strong>原子化</strong>（2400～3000℃，快速升温至原子态，<strong>停止通内部保护气</strong>以延长原子停留时间）→ ④ <strong>净化/除残</strong>（高温空烧消除记忆效应）。<strong>里沃夫平台等温原子化：</strong>将试样滴在石墨管内靠管壁辐射加热的热解石墨平台上，延迟蒸发直至管内气相达到高温准等温态再原子化，避免蒸气进入冷气相复合冷凝，极大消除基体干扰（原课件高盐基体测 Pb 对比：管壁法受抑至 <strong>0.004</strong>，改用里沃夫平台恢复至 <strong>0.936</strong>！）。</span></p>
     <blockquote>易错提醒：AAS 单色器光栅位于<strong>原子化器之后</strong>（与 UV-Vis 相反），避免强光和火焰直流辐射直接进检测器；光谱通带 <strong>W = D × S</strong>（倒线色散率 × 狭缝宽度），在能分开邻近非吸收线的前提下狭缝宜尽量宽以提升信噪比。</blockquote>
 
     <h2>4.4 四类干扰效应与消除方法（高频大题） <span class="tag-must">必考</span></h2>
@@ -98,8 +104,8 @@
       <li><span class="kp">邻近非共振线法：</span><span class="exp">用相邻非共振线只测背景吸收再相减；简单但背景随波长变化时准确度差。</span></li>
       <li><span class="kp">连续光源法（氘灯法）：</span><span class="exp">锐线测总吸收、氘灯连续光同波长测背景并相减；<strong>仅适用于 &lt; 360 nm 紫外区</strong>。</span></li>
       <li><span class="kp">塞曼效应法（Zeeman）：</span><span class="exp">外磁场使原子谱线分裂，利用偏振光分别测总吸收与背景；<strong>全波段适用、准确度最高</strong>，但灵敏度略有损失、仪器较贵。</span></li>
+      <li><span class="kp">Smith-Hieftje 自吸效应法：</span><span class="exp">给同一支 HCL 交替加<strong>低电流脉冲</strong>（锐线测总吸收）与<strong>高电流脉冲</strong>（灯内剧烈自吸/自蚀使中心线凹陷、仅翼部光通过测背景），两者相减得净原子吸收；优点是单光源、<strong>全波段适用</strong>且光路天然重合，缺点是高电流脉冲缩短灯寿命、灵敏度略降。</span></li>
     </ul>
-    <p><span class="kp">AAS 干扰消除试剂/手段一页背清单：</span><span class="exp">① 物理干扰 → 匹配基体标样 / <strong>标准加入法</strong> / 稀释；② 化学干扰（5 途径）→ <strong>释放剂 LaCl<sub>3</sub></strong>（抓干扰物 PO<sub>4</sub><sup>3−</sup>）、<strong>保护剂 EDTA</strong>（抓待测物 Ca）、<strong>基体改进剂 NH<sub>4</sub>NO<sub>3</sub></strong>（测海水 Cd）、<strong>缓冲剂</strong>（使干扰物饱和趋稳）、<strong>高温/富燃火焰</strong>（还原 CrO→Cr）；③ 电离干扰 → <strong>消电离剂 KCl / CsCl</strong>（供电子抑制电离）；④ 光谱干扰（3+3）→ 谱线重叠换分析线/化学分离、非吸收线缩狭缝、直流发射用交流调制；背景吸收用邻近非共振线 / 氘灯(&lt;360 nm) / 塞曼(全波段)。</span></p>
 
     <h2>4.5 实验条件、灵敏度指标与 AFS 三法对比 <span class="tag-freq">高频</span></h2>
     <p><span class="kp">实验条件优化：</span><span class="exp">分析线（通常选主共振线；高含量或 &lt;200 nm 远紫外可选非共振线）、狭缝宽度（分得开前提下尽量宽）、<strong>灯电流</strong>（稳定前提下尽量低，取最大额定值的 1/2～2/3，预热 10～30 min，防自吸变宽与缩短寿命）、火焰高度/石墨炉程序。</span></p>
@@ -115,12 +121,20 @@
       <tbody>
         <tr><td><span class="kp">原理</span></td><td>热/电激发 → 自发发射</td><td>基态原子吸收特征共振光</td><td>光致激发 → 发射荧光（共振荧光最常用）</td></tr>
         <tr><td><span class="kp">光源与光路</span></td><td>激发源即光源；平行光路</td><td>HCL 锐线光源；平行光路</td><td>HCL/EDL/激光；<strong>90° 直角光路</strong></td></tr>
-        <tr><td><span class="kp">定量关系</span></td><td>I = ac<sup>b</sup>（赛伯-罗马金）</td><td>A = kc</td><td>低浓度 I<sub>f</sub> = kc</td></tr>
-        <tr><td><span class="kp">核心优势</span></td><td>多元素同时测、线性宽</td><td>选择性好、精密度高、干扰少</td><td>灵敏度极高、线性宽，尤适 As/Sb/Bi/Hg/Se 等</td></tr>
+        <tr><td><span class="kp">定量关系</span></td><td>I = ac<sup>b</sup>（赛伯-罗马金）</td><td>A = 0.434 K<sub>0</sub> L = kc</td><td>低浓度 I<sub>f</sub> = φ I<sub>0</sub> k<sub>0</sub> L = kc</td></tr>
+        <tr><td><span class="kp">核心优势</span></td><td>多元素同时测、线性宽</td><td>选择性好、精密度高、干扰少</td><td>灵敏度极高（可提高 I<sub>0</sub>）、线性宽，尤适 As/Sb/Bi/Hg/Se 等</td></tr>
       </tbody>
     </table>
+    <p><span class="kp">拓展对比 · ICP-MS（电感耦合等离子体质谱）：</span><span class="exp">以 ICP 为高温离子源串联质谱按 m/z 分离检测，检出限低至 <strong>ng/L～pg/L（ppt 级，比 ICP-AES/GFAAS 再低 2～3 个数量级）</strong>、线性宽达 8～9 数量级且可测<strong>同位素比值</strong>，多元素极速同测；缺点是昂贵、耐高盐基体能力弱于 ICP-AES，并存在多原子离子质谱干扰（如 ArCl<sup>+</sup> 干扰 As<sup>+</sup>）。</span></p>
 
     <h2>4.6 高频自测 Checkpoint</h2>
+    <details class="checkpoint"><summary>原课件反转题（p.28）· 火焰 AAS 测定含大量 NaCl 样品中的痕量 K，若用纯 K 水溶液作标准曲线，结果偏高还是偏低？</summary>
+      <div class="cp-answer">
+        <strong>结果明显偏高！</strong>（极易误判为基体抑制偏低！）<br>
+        <strong>机理：</strong>K 与 Na 均为低电离电位碱金属；纯 K 标液在火焰中发生部分电离（K ⇌ K<sup>+</sup> + e<sup>−</sup>），使标液基态 K 原子减少、斜率偏低；而试样中大量 <strong>NaCl 率先电离产生海量自由电子 e<sup>−</sup></strong>，强力抑制了试样中 K 的电离（相当于天然加入了消电离剂），使试样中基态 K 原子比例远高于纯标液，测得吸光度偏大 → 按纯标液曲线反查结果<strong>偏高</strong>！<br>
+        <strong>消除：</strong>在标准溶液和样品中同时加入过量更易电离的消电离剂（如 <strong>CsCl</strong>），或用等量 NaCl 做基体匹配。
+      </div>
+    </details>
     <details class="checkpoint"><summary>Checkpoint 1 · 为什么 AAS 空心阴极灯电流不能调得过高？</summary>
       <div class="cp-answer">
         灯电流过高会：① 增加灯内温度与金属原子蒸气密度，导致<strong>多普勒变宽与自吸变宽加剧</strong>，发射线不再锐利，破坏峰值吸收前提、灵敏度下降且工作曲线弯曲；② 加速阴极损耗，显著缩短灯寿命。因此一般在保证放电稳定下取最大值的 1/2～2/3。

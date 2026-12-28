@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ch14–15 动态精讲：GC 与 HPLC/CE 横向对比 · 分析化学 I-2</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fdf6e3' stroke='%237c4d35' stroke-width='4'/%3E%3Cpolygon points='25,18 47,32 25,46' fill='%230f766e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/lessons/player.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar chrome-only">
+      <div class="topbar-left">
+        <a href="ch14.html">← Ch14 GC</a>
+        <span>/</span>
+        <a href="ch15.html">Ch15 HPLC &amp; CE</a>
+        <span>/</span>
+        <strong>Ch14–15 · GC 与 HPLC/CE 横向对比精讲</strong>
+        <span class="topbar-badge">SVG 矢量 · 镜像洗脱 &amp; 决策树</span>
+      </div>
+      <div class="topbar-left">
+        <a class="btn" href="chrom-calc.html">🧮 计算专项馆</a>
+        <a class="btn" href="nonstandard-qa.html">🧭 方法选型矩阵</a>
+      </div>
+    </header>
+
+    <div class="stage-viewport" id="stage-viewport">
+      <div class="stage-canvas" id="stage-canvas" role="region" aria-label="Ch14-15 GC与HPLC动态讲解画面">
+        <div class="stage-head">
+          <div>
+            <span class="chapter-pill" id="stage-chapter">01 · GC 惰性载气、选择性与程序升温</span>
+            <span class="stage-title" id="stage-title">载气只是快递员！气液选择性 α=(γ₁P₁⁰)/(γ₂P₂⁰) 与程序升温</span>
+          </div>
+          <div class="stage-page" id="stage-page">1 / 5</div>
+        </div>
+
+        <div class="stage-body">
+          <!-- Scene 1: GC Selectivity (Benzene vs Cyclohexane) & Temp Program -->
+          <section class="scene active" data-scene="g1_gc_selectivity">
+            <div class="grid-asym">
+              <div class="panel" style="display:flex;flex-direction:column;justify-content:center;align-items:center;padding:10px 14px;">
+                <div style="font-size:16.5px;font-weight:800;margin-bottom:3px;">苯(80.1℃) vs 环己烷(80.7℃) 切柱秒分 + 程序升温对照</div>
+                <svg viewBox="0 0 568 364" width="568" height="364" style="max-width:100%;">
+                  <defs>
+                    <marker id="gc-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker>
+                  </defs>
+
+                  <!-- Top half: Benzene vs Cyclohexane column switch -->
+                  <g class="reveal" data-step-min="1" data-focus-id="benzene_chex">
+                    <!-- Left: Nonpolar column (co-eluted) -->
+                    <rect x="6" y="4" width="246" height="172" rx="10" fill="#fee2e2" fill-opacity="0.4" stroke="#fca5a5" stroke-width="1.6"/>
+                    <text x="129" y="24" font-size="13.5" font-weight="800" fill="#991b1b" text-anchor="middle">非极性柱 (角鲨烷 P=0)</text>
+                    <line x1="26" y1="138" x2="232" y2="138" stroke="#5c534a" stroke-width="2"/>
+                    <path d="M 88 138 C 106 138, 114 54, 129 54 C 144 54, 152 138, 170 138" fill="#fca5a5" fill-opacity="0.65" stroke="#b91c1c" stroke-width="3.2"/>
+                    <text x="129" y="46" font-size="12.5" font-weight="800" fill="#b91c1c" text-anchor="middle">苯 + 环己烷重叠!</text>
+                    <text x="129" y="159" font-size="12" font-weight="800" fill="#7f1d1d" text-anchor="middle">γ₁≈γ₂ → 只拼沸点 (α≈1 ❌)</text>
+
+                    <!-- Switch Arrow -->
+                    <line x1="258" y1="90" x2="306" y2="90" stroke="#0f766e" stroke-width="3.5" marker-end="url(#gc-t)"/>
+                    <text x="282" y="78" font-size="12" font-weight="800" fill="#0f766e" text-anchor="middle">切极性</text>
+
+                    <!-- Right: Polar column (baseline separated!) -->
+                    <rect x="314" y="4" width="248" height="172" rx="10" fill="#dcfce7" fill-opacity="0.52" stroke="#86efac" stroke-width="1.8"/>
+                    <text x="438" y="24" font-size="13.5" font-weight="800" fill="#15803d" text-anchor="middle">极性柱 (氧二丙腈 P=100)</text>
+                    <line x1="330" y1="138" x2="546" y2="138" stroke="#5c534a" stroke-width="2"/>
+                    <path d="M 352 138 C 366 138, 372 62, 382 62 C 392 62, 398 138, 412 138" fill="#93c5fd" fill-opacity="0.65" stroke="#1d4ed8" stroke-width="3"/>
+                    <text x="382" y="54" font-size="12" font-weight="800" fill="#1e40af" text-anchor="middle">环己烷(先)</text>
+                    <path d="M 464 138 C 478 138, 484 58, 494 58 C 504 58, 510 138, 524 138" fill="#6ee7b7" fill-opacity="0.7" stroke="#0f766e" stroke-width="3"/>
+                    <text x="494" y="50" font-size="12" font-weight="800" fill="#0f766e" text-anchor="middle">苯 π 极化滞留</text>
+                    <text x="438" y="159" font-size="12" font-weight="800" fill="#166534" text-anchor="middle">改变 γ₁/γ₂ → α = 3.9–6.3 ✅</text>
+                  </g>
+
+                  <!-- Bottom half: Isothermal vs Temperature Programming -->
+                  <g class="reveal" data-step-min="2" data-focus-id="temp_prog">
+                    <rect x="6" y="186" width="556" height="172" rx="10" fill="#fffaf0" stroke="#d6c8a8" stroke-width="1.8"/>
+                    <text x="20" y="207" font-size="13.5" font-weight="800" fill="#7c4d35">宽沸程混合物：恒温两难 vs 程序升温全程尖峰</text>
+
+                    <!-- Isothermal -->
+                    <text x="20" y="246" font-size="12.5" font-weight="800" fill="#b91c1c">恒温低温</text>
+                    <line x1="86" y1="262" x2="544" y2="262" stroke="#5c534a" stroke-width="1.8"/>
+                    <path d="M 102 262 Q 108 214 114 262 M 126 262 Q 134 220 142 262 M 235 262 Q 252 232 269 262 M 395 262 Q 445 244 495 262" fill="none" stroke="#b91c1c" stroke-width="2.6"/>
+                    <text x="445" y="242" font-size="11.5" font-weight="800" fill="#b91c1c" text-anchor="middle">高沸峰又扁又慢！</text>
+
+                    <!-- Temp Program -->
+                    <text x="20" y="324" font-size="12.5" font-weight="800" fill="#0f766e">程序升温</text>
+                    <line x1="86" y1="338" x2="544" y2="338" stroke="#5c534a" stroke-width="1.8"/>
+                    <!-- Ramp temperature line -->
+                    <polyline points="96,302 160,302 456,284 536,284" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 3"/>
+                    <text x="496" y="279" font-size="11.5" font-weight="800" fill="#b45309" text-anchor="middle">T 升温线 ↑</text>
+                    <path d="M 110 338 Q 116 284 122 338 M 184 338 Q 190 284 196 338 M 266 338 Q 272 284 278 338 M 354 338 Q 360 284 366 338" fill="none" stroke="#0f766e" stroke-width="3"/>
+                    <text x="396" y="326" font-size="12" font-weight="800" fill="#0f766e">峰窄均匀 + 省时！</text>
+                    <text x="284" y="354" font-size="11.5" font-weight="700" fill="#5c534a" text-anchor="middle">配「双柱双气路补偿」扣除高温固定液流失基线漂移</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="panel" style="display:flex;flex-direction:column;justify-content:center;gap:11px;padding:14px 16px;">
+                <div class="panel reveal on" data-step-min="0" data-focus-id="gc_carrier" style="background:var(--teal-soft);border:1.8px solid var(--teal);padding:10px 14px;font-size:14.2px;line-height:1.5;">
+                  <div style="font-size:16px;font-weight:800;color:#0f766e;">GC 适用边界 &amp; 惰性载气铁律</div>
+                  <div>• 适用：沸点 <strong>&lt;500℃</strong>、热稳定、MW &lt;400（不挥发先<strong>衍生化</strong>）</div>
+                  <div>• 载气只是<strong>惰性快递员</strong> → <strong>t<sub>R</sub>′ 仅反映组分与固定液作用力！</strong></div>
+                </div>
+
+                <div class="panel reveal" data-step-min="1" style="background:var(--blue-soft);border:1.8px solid var(--blue);padding:10px 14px;font-size:14px;">
+                  <div style="font-weight:800;color:#1e40af;font-size:15.5px;">气-液选择性根公式 &amp; 相对极性 P<sub>x</sub></div>
+                  <div class="mono" style="background:#fff;border-radius:7px;padding:6px;margin:5px 0;font-weight:800;color:#134e4a;text-align:center;font-size:16px;border:1.4px solid #93c5fd;">
+                    α = K<sub>2</sub> / K<sub>1</sub> = (γ<sub>1</sub> P<sub>1</sub><sup>0</sup>) / (γ<sub>2</sub> P<sub>2</sub><sup>0</sup>)
+                  </div>
+                  <div style="color:#1e3a8a;">q<sub>1</sub>(氧二丙腈 P=100)=lg6.24，q<sub>2</sub>(角鲨烷 P=0)=lg0.95，q<sub>x</sub>=0 → P<sub>x</sub>=100−100(q<sub>1</sub>−q<sub>x</sub>)/(q<sub>1</sub>−q<sub>2</sub>)=<strong>2.73</strong>。</div>
+                </div>
+
+                <div class="panel reveal" data-step-min="2" style="background:var(--amber-soft);border:1.8px solid var(--amber);padding:10px 14px;font-size:14px;color:#78350f;line-height:1.48;">
+                  <div>• <strong>柱温上限：</strong>绝不超<strong>固定液最高使用温度</strong>（防流失分解）</div>
+                  <div>• <strong>毛细管柱 (WCOT)：</strong>A = 0（Golay 方程），总 N 达 10<sup>4</sup>–10<sup>6</sup>，配分流进样（防过载，但有分流歧视）</div>
+                  <div>• <strong>担体钝化三法：</strong>酸洗法、碱洗法、硅烷化法（闭硅羟基防拖尾）</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Scene 2: GC Five Detectors Matrix -->
+          <section class="scene" data-scene="g2_gc_detectors">
+            <div style="display:flex;flex-direction:column;gap:12px;height:100%;justify-content:center;">
+              <!-- Top banner: Conc vs Mass type -->
+              <div class="reveal on" data-step-min="0" data-focus-id="conc_vs_mass" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+                <div class="panel" style="background:var(--crimson-soft);border:2px solid var(--crimson);padding:10px 15px;font-size:14.5px;color:#7f1d1d;">
+                  <strong style="font-size:16px;color:#b91c1c;">浓度型（TCD / ECD）· 响应 ∝ 瞬时浓度</strong><br>
+                  单位 mV·mL/mg；<strong style="text-decoration:underline;">尾吹气会稀释信号、降低灵敏度！</strong>（检出限 D = 3N/S）
+                </div>
+                <div class="panel" style="background:var(--green-soft);border:2px solid var(--green);padding:10px 15px;font-size:14.5px;color:#14532d;">
+                  <strong style="font-size:16px;color:#15803d;">质量型（FID / FPD / NPD）· 响应 ∝ 质量流量</strong><br>
+                  单位 mV·s/g；<strong>加尾吹气不影响峰面积</strong>，反而冲小死体积防展宽！
+                </div>
+              </div>
+
+              <!-- Main 5-row detector matrix -->
+              <div class="panel" style="padding:12px 16px;">
+                <table class="stage-table" style="font-size:15px;">
+                  <thead>
+                    <tr><th style="width:16%;">检测器</th><th style="width:12%;">类型</th><th style="width:32%;">工作原理与载气</th><th style="width:40%;">响应对象 / 必考盲区 &amp; 真题锁死</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr class="reveal" data-step-min="1" data-focus-id="tcd_fid" style="background:#e8efff;">
+                      <td><strong>TCD 热导池</strong></td><td>浓度型<br><strong>通用型</strong></td><td>组分与载气导热差致电桥失衡；首选高导热 <strong>H<sub>2</sub> / He</strong></td><td><strong>无机 &amp; 有机全响！</strong>无损；<strong style="color:var(--blue);">测酒中水 / O<sub>2</sub> / CO<sub>2</sub> 必选 TCD</strong></td>
+                    </tr>
+                    <tr class="reveal" data-step-min="1" style="background:#e6f6f3;">
+                      <td><strong>FID 氢火焰</strong></td><td>质量型<br><strong>专属型</strong></td><td>含碳有机物在 H<sub>2</sub>/空气焰生 CH· 自由基电离（常用 N<sub>2</sub>）</td><td>灵敏极高、线性宽；<strong style="color:var(--crimson);">对 H<sub>2</sub>O / CO / CO<sub>2</sub> / CS<sub>2</sub> / NH<sub>3</sub> 零响应！</strong>（真题选 CH<sub>4</sub>）</td>
+                    </tr>
+                    <tr class="reveal" data-step-min="2" data-focus-id="sel_dets">
+                      <td><strong>ECD 电子俘获</strong></td><td>浓度型<br>高选择</td><td><sup>63</sup>Ni β 射线电离 N<sub>2</sub> 生基流，电负性物俘获电子致基流 ↓</td><td>专测<strong>卤素、硝基等强电负性物（痕量有机氯农残首选！）</strong></td>
+                    </tr>
+                    <tr class="reveal" data-step-min="2">
+                      <td><strong>FPD 火焰光度</strong></td><td>质量型<br>高选择</td><td>富氢焰燃烧激发特征化学发光</td><td>专测含 <strong>S（394 nm）、P（526 nm）</strong>有机物（有机磷农药/硫化物）</td>
+                    </tr>
+                    <tr class="reveal" data-step-min="2">
+                      <td><strong>NPD 氮磷</strong></td><td>质量型<br>高选择</td><td>碱金属盐珠催化含 N/P 化合物电离</td><td>专测含 <strong>N、P</strong> 痕量有机物（检出限达 10<sup>−13</sup> g/s）</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- Scene 3: HPLC Rate Repair + NP vs RP C18 Mirror SVG + P' Calc -->
+          <section class="scene" data-scene="g3_hplc_rate_rp">
+            <div style="display:flex;flex-direction:column;gap:10px;height:100%;justify-content:center;">
+              <!-- Top: HPLC Rate Equation Repair -->
+              <div class="panel reveal on" data-step-min="0" data-focus-id="hplc_rate" style="padding:10px 16px;background:var(--crimson-soft);border:2px solid var(--crimson);display:flex;justify-content:space-between;align-items:center;gap:14px;">
+                <div>
+                  <div style="font-size:15px;font-weight:800;color:#991b1b;">⚠️ HPLC 速率方程完整修补（p.2–4 必考，补回多孔滞留流动相项 C<sub>sm</sub>·u！）</div>
+                  <div class="mono" style="font-size:17.5px;font-weight:800;color:#1e3a8a;margin-top:3px;">
+                    完整式：H = A + <span style="color:#64748b;font-weight:700;">B/u(≈0)</span> + (<span style="color:#64748b;font-weight:700;">C<sub>s</sub>(≈0)</span> + C<sub>m</sub> + <span style="color:#b91c1c;">C<sub>sm</sub></span>) u　⇒　<span style="background:#fff;padding:2px 8px;border-radius:6px;border:1.5px solid #0f766e;color:#0f766e;">键合相必考式：H = A + (C<sub>m</sub> + C<sub>sm</sub>) u</span>
+                  </div>
+                </div>
+                <div style="font-size:13.2px;color:#7f1d1d;max-width:340px;line-height:1.4;">
+                  液体 D<sub>m</sub> 小 10<sup>4</sup> 倍 → B/u≈0；单分子键合膜 → C<sub>s</sub>≈0；C<sub>sm</sub>∝d<sub>p</sub><sup>2</sup>/D<sub>m</sub> → 选 <strong>3–5 μm 细颗粒 + 低黏度乙腈/甲醇</strong>！
+                </div>
+              </div>
+
+              <!-- Bottom 2-col: Mirror Elution SVG + P' Formula & Example -->
+              <div class="grid-asym" style="height:auto;flex:1;">
+                <div class="panel reveal" data-step-min="1" data-focus-id="np_rp_mirror" style="display:flex;flex-direction:column;justify-content:center;align-items:center;padding:8px 12px;">
+                  <div style="font-size:15.5px;font-weight:800;margin-bottom:2px;">正相 vs 反相 C₁₈（ODS）镜像洗脱顺序对照</div>
+                  <svg viewBox="0 0 560 264" width="560" height="264" style="max-width:100%;">
+                    <!-- Legend sample trio -->
+                    <rect x="8" y="4" width="544" height="32" rx="8" fill="#f8f1e0" stroke="#d6c8a8"/>
+                    <text x="20" y="25" font-size="13" font-weight="800" fill="#27221f">同一混合样：</text>
+                    <circle cx="132" cy="20" r="8" fill="#dc2626"/><text x="145" y="25" font-size="13" font-weight="800" fill="#b91c1c">A 强极性(含–OH)</text>
+                    <circle cx="294" cy="20" r="8" fill="#b45309"/><text x="307" y="25" font-size="13" font-weight="800" fill="#92400e">B 中极性</text>
+                    <circle cx="406" cy="20" r="8" fill="#1d4ed8"/><text x="419" y="25" font-size="13" font-weight="800" fill="#1e40af">C 非极性(疏水)</text>
+
+                    <!-- Left: NP-HPLC -->
+                    <rect x="8" y="44" width="264" height="214" rx="10" fill="#fef3c7" fill-opacity="0.45" stroke="#fcd34d" stroke-width="1.6"/>
+                    <text x="140" y="65" font-size="14" font-weight="800" fill="#92400e" text-anchor="middle">正相 NP（硅胶 &gt; 正己烷）</text>
+                    <line x1="26" y1="168" x2="254" y2="168" stroke="#5c534a" stroke-width="2"/>
+                    <path d="M 46 168 Q 62 96 78 168" fill="#93c5fd" stroke="#1d4ed8" stroke-width="3"/><text x="62" y="90" font-size="13" font-weight="800" fill="#1e40af" text-anchor="middle">C 先</text>
+                    <path d="M 118 168 Q 134 106 150 168" fill="#fde68a" stroke="#b45309" stroke-width="3"/><text x="134" y="100" font-size="13" font-weight="800" fill="#92400e" text-anchor="middle">B</text>
+                    <path d="M 190 168 Q 206 96 222 168" fill="#fca5a5" stroke="#dc2626" stroke-width="3"/><text x="206" y="90" font-size="13" font-weight="800" fill="#b91c1c" text-anchor="middle">A 后</text>
+                    <text x="140" y="192" font-size="13" font-weight="800" fill="#78350f" text-anchor="middle">极性小先出 → 极性大后出</text>
+                    <text x="140" y="214" font-size="12" font-weight="800" fill="#15803d" text-anchor="middle">增大流动相 P′ → 洗脱更强 (k ↓)</text>
+                    <text x="140" y="236" font-size="11.5" fill="#5c534a" text-anchor="middle">例：苯胺先于邻氨基苯酚出峰选正相</text>
+
+                    <!-- Right: RP-HPLC (C18) -->
+                    <rect x="288" y="44" width="264" height="214" rx="10" fill="#e6f6f3" fill-opacity="0.6" stroke="#0f766e" stroke-width="2"/>
+                    <text x="420" y="65" font-size="14" font-weight="800" fill="#0f766e" text-anchor="middle">★ 反相 RP（C₁₈ &lt; MeOH/水）</text>
+                    <line x1="306" y1="168" x2="534" y2="168" stroke="#5c534a" stroke-width="2"/>
+                    <path d="M 326 168 Q 342 96 358 168" fill="#fca5a5" stroke="#dc2626" stroke-width="3"/><text x="342" y="90" font-size="13" font-weight="800" fill="#b91c1c" text-anchor="middle">A 先</text>
+                    <path d="M 398 168 Q 414 106 430 168" fill="#fde68a" stroke="#b45309" stroke-width="3"/><text x="414" y="100" font-size="13" font-weight="800" fill="#92400e" text-anchor="middle">B</text>
+                    <path d="M 470 168 Q 486 96 502 168" fill="#93c5fd" stroke="#1d4ed8" stroke-width="3"/><text x="486" y="90" font-size="13" font-weight="800" fill="#1e40af" text-anchor="middle">C 后</text>
+                    <text x="420" y="192" font-size="13" font-weight="800" fill="#134e4a" text-anchor="middle">极性大先出 → 疏水小极性后出!</text>
+                    <text x="420" y="214" font-size="12" font-weight="800" fill="#b91c1c" text-anchor="middle">增大 P′(加水) → 洗脱变弱 (k ↑)</text>
+                    <text x="420" y="236" font-size="11.5" fill="#134e4a" text-anchor="middle">疏溶剂排斥理论 · ≡Si–O–Si–C 耐 pH 2–8</text>
+                  </svg>
+                </div>
+
+                <div class="panel reveal" data-step-min="2" data-focus-id="p_prime_grad" style="display:flex;flex-direction:column;justify-content:center;gap:9px;padding:12px 15px;">
+                  <div style="font-size:15.5px;font-weight:800;color:var(--blue);">溶剂极性 P′ 换算（正/反相正负号相反！）</div>
+                  <div class="mono" style="background:var(--blue-soft);border:1.6px solid #93c5fd;border-radius:8px;padding:7px 9px;font-size:15px;font-weight:800;color:#1e3a8a;line-height:1.55;">
+                    P′ = φ<sub>A</sub>P<sub>A</sub>′ + φ<sub>B</sub>P<sub>B</sub>′（ΔP′=2 → k 变 10 倍）<br>
+                    反相：lg(k<sub>2</sub>/k<sub>1</sub>) = (P<sub>2</sub>′ − P<sub>1</sub>′) / 2<br>
+                    正相：lg(k<sub>2</sub>/k<sub>1</sub>) = (P<sub>1</sub>′ − P<sub>2</sub>′) / 2
+                  </div>
+                  <div style="background:#f8f1e0;border:1.5px solid var(--line);border-radius:8px;padding:8px 11px;font-size:13.8px;line-height:1.45;">
+                    <strong>p.23 调比算例：</strong>30% MeOH (5.1) + 70% 水 (10.2) 得 k<sub>1</sub>=72.1、P<sub>1</sub>′=8.67 → 调至 k<sub>2</sub>=5 得 P<sub>2</sub>′=6.35 → <strong style="color:var(--teal);">75.5% MeOH + 24.5% 水！</strong>
+                  </div>
+                  <div style="background:var(--amber-soft);border:1.5px solid var(--amber);border-radius:8px;padding:7px 11px;font-size:13.6px;color:#78350f;">
+                    <strong>梯度洗脱（对应 GC 程序升温）：</strong>按程序连续改变流动相组成（高压双泵 / 低压比例阀），专治宽极性样“一般洗脱问题”！
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Scene 4: HPLC Detectors Gradient Compatibility & Suppressed IC SVG -->
+          <section class="scene" data-scene="g4_hplc_det_ic">
+            <div class="grid-2">
+              <div class="panel" style="display:flex;flex-direction:column;justify-content:center;gap:11px;padding:14px 16px;">
+                <div class="reveal on" data-step-min="0" data-focus-id="hplc_det">
+                  <div style="font-size:17px;font-weight:800;color:var(--rust);margin-bottom:6px;">HPLC 检测器分类与梯度洗脱兼容性（必考！）</div>
+                  <table class="stage-table" style="font-size:14.2px;">
+                    <thead><tr><th>检测器</th><th>通用/专属</th><th>能否梯度</th><th>核心特点</th></tr></thead>
+                    <tbody>
+                      <tr style="background:var(--crimson-soft);"><td><strong>RID 示差折光</strong></td><td>通用型</td><td style="color:var(--crimson);font-weight:800;">❌ 禁梯度!</td><td>组成变化致折光基线狂漂</td></tr>
+                      <tr style="background:var(--green-soft);"><td><strong>ELSD 蒸发光散射</strong></td><td>通用型</td><td style="color:var(--green);font-weight:800;">✅ 兼容</td><td>蒸干流动相测微粒散射</td></tr>
+                      <tr><td><strong>UV-Vis / DAD</strong></td><td>专属型</td><td style="color:var(--green);font-weight:800;">✅ 兼容</td><td>最常用，DAD 采三维全谱</td></tr>
+                      <tr><td><strong>FLD 荧光</strong></td><td>专属型</td><td style="color:var(--green);font-weight:800;">✅ 兼容</td><td>灵敏度极高，选择性极强</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="panel reveal" data-step-min="1" data-focus-id="ion_pair" style="background:var(--teal-soft);border:2px solid var(--teal);padding:11px 14px;font-size:14.2px;color:#134e4a;line-height:1.5;">
+                  <div style="font-weight:800;color:#0f766e;font-size:15.5px;">电离型样品进 C<sub>18</sub> 两绝招：</div>
+                  <div>① <strong>离子抑制色谱：</strong>调 pH 抑制弱酸/弱碱解离 → 呈中性分子防拖尾；</div>
+                  <div>② <strong>反相离子对色谱：</strong>强酸/强碱加相反电荷疏水试剂缔合成中性离子对 → <strong style="color:#b91c1c;">测酸加季铵盐、测碱加烷基磺酸盐！</strong></div>
+                </div>
+              </div>
+
+              <!-- Right: Suppressed IC Dual-Column Diagram SVG -->
+              <div class="panel reveal" data-step-min="2" data-focus-id="suppressed_ic" style="display:flex;flex-direction:column;justify-content:center;align-items:center;padding:12px 14px;">
+                <div style="font-size:17px;font-weight:800;color:var(--blue);margin-bottom:4px;">抑制型离子色谱（双柱法 IC）降背景 + 提信号双重魔术</div>
+                <svg viewBox="0 0 530 358" width="530" height="358" style="max-width:100%;">
+                  <defs>
+                    <marker id="ic-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker>
+                    <marker id="ic-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker>
+                  </defs>
+
+                  <!-- Step 1: Mobile phase + Sample -->
+                  <rect x="16" y="10" width="218" height="62" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.8"/>
+                  <text x="125" y="34" font-size="14" font-weight="800" fill="#991b1b" text-anchor="middle">① 流动相 HCl + 样品 M⁺Cl⁻</text>
+                  <text x="125" y="56" font-size="12.5" font-weight="700" fill="#7f1d1d" text-anchor="middle">直接测：酸背景电导极高淹没峰!</text>
+
+                  <line x1="234" y1="41" x2="288" y2="41" stroke="#1d4ed8" stroke-width="3" marker-end="url(#ic-b)"/>
+
+                  <!-- Step 2: Separation Column -->
+                  <rect x="296" y="10" width="218" height="62" rx="10" fill="#e8efff" stroke="#1d4ed8" stroke-width="2"/>
+                  <text x="405" y="34" font-size="14.5" font-weight="800" fill="#1e40af" text-anchor="middle">② 阳离子分离柱</text>
+                  <text x="405" y="56" font-size="12.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">分离各阳离子 M₁⁺, M₂⁺</text>
+
+                  <!-- Arrow down to Suppressor -->
+                  <line x1="405" y1="72" x2="405" y2="112" stroke="#1d4ed8" stroke-width="3" marker-end="url(#ic-b)"/>
+
+                  <!-- Step 3: Suppressor Column (The Magic Box!) -->
+                  <rect x="16" y="120" width="498" height="122" rx="12" fill="#e6f6f3" stroke="#0f766e" stroke-width="2.6"/>
+                  <text x="265" y="145" font-size="15.5" font-weight="800" fill="#0f766e" text-anchor="middle">③ 核心：强碱阴离子抑制柱（R–OH 型树脂）</text>
+
+                  <rect x="30" y="158" width="224" height="70" rx="8" fill="#fffaf0" stroke="#15803d" stroke-width="1.8"/>
+                  <text x="142" y="179" font-size="13.5" font-weight="800" fill="#15803d" text-anchor="middle">魔术 A · 背景归零</text>
+                  <text x="142" y="200" font-size="13.5" font-weight="800" fill="#134e4a" text-anchor="middle">H⁺Cl⁻ + R–OH → H₂O</text>
+                  <text x="142" y="219" font-size="11.5" font-weight="700" fill="#166534" text-anchor="middle">高电导强酸变低电导纯水！</text>
+
+                  <rect x="274" y="158" width="226" height="70" rx="8" fill="#fffaf0" stroke="#b45309" stroke-width="1.8"/>
+                  <text x="387" y="179" font-size="13.5" font-weight="800" fill="#92400e" text-anchor="middle">魔术 B · 信号翻倍</text>
+                  <text x="387" y="200" font-size="13.5" font-weight="800" fill="#78350f" text-anchor="middle">M⁺Cl⁻ + R–OH → M⁺OH⁻</text>
+                  <text x="387" y="219" font-size="11.5" font-weight="800" fill="#b91c1c" text-anchor="middle">OH⁻ 淌度为 Cl⁻ 的 2.6 倍！</text>
+
+                  <!-- Arrow down to Conductivity Detector -->
+                  <line x1="265" y1="242" x2="265" y2="274" stroke="#15803d" stroke-width="3.2" marker-end="url(#ic-g)"/>
+
+                  <!-- Step 4: Detector output -->
+                  <rect x="36" y="282" width="458" height="68" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+                  <text x="160" y="310" font-size="14.5" font-weight="800" fill="#14532d" text-anchor="middle">④ 电导检测器</text>
+                  <text x="160" y="332" font-size="12.5" font-weight="700" fill="#166534" text-anchor="middle">低背景 + 高灵敏尖峰!</text>
+                  <!-- Mini crisp chromatogram inside box -->
+                  <line x1="286" y1="336" x2="472" y2="336" stroke="#14532d" stroke-width="1.8"/>
+                  <path d="M 304 336 Q 316 290 328 336 M 362 336 Q 374 288 386 336 M 420 336 Q 432 296 444 336" fill="none" stroke="#15803d" stroke-width="3.2"/>
+                </svg>
+              </div>
+            </div>
+          </section>
+
+          <!-- Scene 5: p.35 Sample Separation Decision Tree & CE EOF SVG -->
+          <section class="scene" data-scene="g5_decision_ce">
+            <div class="grid-asym">
+              <!-- Left: p.35 Decision Tree SVG -->
+              <div class="panel reveal on" data-step-min="0" data-focus-id="decision_tree" style="display:flex;flex-direction:column;justify-content:center;align-items:center;padding:10px 12px;">
+                <div style="font-size:16.5px;font-weight:800;color:var(--rust);margin-bottom:3px;">原课件 p.35 · 未知样品 HPLC 分离模式决策树</div>
+                <svg viewBox="0 0 584 366" width="584" height="366" style="max-width:100%;">
+                  <defs>
+                    <marker id="dt-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7c4d35"/></marker>
+                  </defs>
+
+                  <!-- Root -->
+                  <rect x="202" y="6" width="180" height="34" rx="9" fill="#7c4d35"/>
+                  <text x="292" y="28" font-size="12.5" font-weight="800" fill="#fff" text-anchor="middle">未知样品（第一刀切 MW）</text>
+
+                  <!-- Level 1 branches -->
+                  <line x1="240" y1="40" x2="148" y2="74" stroke="#7c4d35" stroke-width="2.2" marker-end="url(#dt-a)"/>
+                  <line x1="344" y1="40" x2="444" y2="74" stroke="#7c4d35" stroke-width="2.2" marker-end="url(#dt-a)"/>
+
+                  <rect x="34" y="78" width="228" height="32" rx="8" fill="#e8efff" stroke="#1d4ed8" stroke-width="2"/>
+                  <text x="148" y="99" font-size="14" font-weight="800" fill="#1e40af" text-anchor="middle">小分子（MW &lt; 2000）</text>
+
+                  <rect x="330" y="78" width="228" height="32" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+                  <text x="444" y="99" font-size="14" font-weight="800" fill="#15803d" text-anchor="middle">大分子（MW &gt; 2000）</text>
+
+                  <!-- Left subtree (MW < 2000) -->
+                  <line x1="94" y1="110" x2="72" y2="146" stroke="#1d4ed8" stroke-width="2" marker-end="url(#dt-a)"/>
+                  <line x1="200" y1="110" x2="218" y2="146" stroke="#1d4ed8" stroke-width="2" marker-end="url(#dt-a)"/>
+
+                  <rect x="10" y="150" width="126" height="28" rx="6" fill="#fffaf0" stroke="#1d4ed8" stroke-width="1.5"/>
+                  <text x="73" y="169" font-size="13" font-weight="800" fill="#1e40af" text-anchor="middle">水溶性</text>
+
+                  <rect x="150" y="150" width="144" height="28" rx="6" fill="#fffaf0" stroke="#b45309" stroke-width="1.5"/>
+                  <text x="222" y="169" font-size="13" font-weight="800" fill="#92400e" text-anchor="middle">非水溶（有机溶）</text>
+
+                  <!-- Small water leaves -->
+                  <line x1="48" y1="178" x2="48" y2="214" stroke="#5c534a" stroke-width="1.8" marker-end="url(#dt-a)"/>
+                  <rect x="6" y="218" width="132" height="62" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.6"/>
+                  <text x="72" y="240" font-size="12.5" font-weight="800" fill="#991b1b" text-anchor="middle">离子型</text>
+                  <text x="72" y="262" font-size="13.5" font-weight="800" fill="#b91c1c" text-anchor="middle">→ IEC / IC</text>
+
+                  <line x1="98" y1="178" x2="98" y2="294" stroke="#5c534a" stroke-width="1.8" marker-end="url(#dt-a)"/>
+                  <rect x="6" y="298" width="132" height="60" rx="8" fill="#e6f6f3" stroke="#0f766e" stroke-width="1.8"/>
+                  <text x="72" y="320" font-size="12.5" font-weight="800" fill="#134e4a" text-anchor="middle">非离子 / 离子对</text>
+                  <text x="72" y="342" font-size="13.5" font-weight="800" fill="#0f766e" text-anchor="middle">→ 反相 RP</text>
+
+                  <!-- Small organic leaves -->
+                  <line x1="222" y1="178" x2="222" y2="214" stroke="#5c534a" stroke-width="1.8" marker-end="url(#dt-a)"/>
+                  <rect x="150" y="218" width="146" height="62" rx="8" fill="#e6f6f3" stroke="#0f766e" stroke-width="1.8"/>
+                  <text x="223" y="238" font-size="12" font-weight="800" fill="#134e4a" text-anchor="middle">极性溶(醇/酯&gt;CHCl₃)</text>
+                  <text x="223" y="262" font-size="13.5" font-weight="800" fill="#0f766e" text-anchor="middle">→ 反相 RP</text>
+
+                  <line x1="222" y1="280" x2="222" y2="294" stroke="#5c534a" stroke-width="1.8" marker-end="url(#dt-a)"/>
+                  <rect x="150" y="298" width="146" height="60" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+                  <text x="223" y="318" font-size="12" font-weight="800" fill="#78350f" text-anchor="middle">弱极性溶 / CHCl₃</text>
+                  <text x="223" y="342" font-size="13" font-weight="800" fill="#92400e" text-anchor="middle">→ 正相 NP / 硅胶</text>
+
+                  <!-- Right subtree (MW > 2000) -->
+                  <line x1="392" y1="110" x2="380" y2="146" stroke="#15803d" stroke-width="2" marker-end="url(#dt-a)"/>
+                  <line x1="496" y1="110" x2="510" y2="146" stroke="#15803d" stroke-width="2" marker-end="url(#dt-a)"/>
+
+                  <rect x="316" y="150" width="128" height="28" rx="6" fill="#fffaf0" stroke="#15803d" stroke-width="1.5"/>
+                  <text x="380" y="169" font-size="13" font-weight="800" fill="#15803d" text-anchor="middle">水溶大分子</text>
+
+                  <rect x="454" y="150" width="122" height="28" rx="6" fill="#fffaf0" stroke="#15803d" stroke-width="1.5"/>
+                  <text x="515" y="169" font-size="13" font-weight="800" fill="#15803d" text-anchor="middle">有机高聚物</text>
+
+                  <line x1="380" y1="178" x2="380" y2="214" stroke="#5c534a" stroke-width="1.8" marker-end="url(#dt-a)"/>
+                  <rect x="316" y="218" width="128" height="62" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.6"/>
+                  <text x="380" y="240" font-size="12.5" font-weight="800" fill="#991b1b" text-anchor="middle">离子型蛋白</text>
+                  <text x="380" y="262" font-size="13.5" font-weight="800" fill="#b91c1c" text-anchor="middle">→ IEC 交换</text>
+
+                  <line x1="380" y1="280" x2="380" y2="294" stroke="#5c534a" stroke-width="1.8" marker-end="url(#dt-a)"/>
+                  <line x1="515" y1="178" x2="515" y2="294" stroke="#5c534a" stroke-width="1.8" marker-end="url(#dt-a)"/>
+                  <rect x="316" y="298" width="260" height="60" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2.2"/>
+                  <text x="446" y="320" font-size="13" font-weight="800" fill="#14532d" text-anchor="middle">尺寸 30–400 nm（水溶或有机高聚物）</text>
+                  <text x="446" y="344" font-size="14.5" font-weight="800" fill="#15803d" text-anchor="middle">★ 空间排阻 SEC / GPC（大先出）</text>
+                </svg>
+              </div>
+
+              <!-- Right: CE EOF Flat Plug Flow SVG -->
+              <div class="panel reveal" data-step-min="1" data-focus-id="ce_eof" style="display:flex;flex-direction:column;justify-content:center;align-items:center;padding:10px 14px;">
+                <div style="font-size:16.5px;font-weight:800;color:var(--teal);margin-bottom:4px;">Ch16 毛细管电泳（CE）：电渗流 EOF 平头塞状流</div>
+                <svg viewBox="0 0 490 302" width="490" height="302" style="max-width:100%;">
+                  <defs>
+                    <marker id="ce-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker>
+                    <marker id="ce-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker>
+                  </defs>
+
+                  <!-- Top: Parabolic laminar flow (HPLC pressure-driven) -->
+                  <rect x="8" y="4" width="474" height="106" rx="10" fill="#fee2e2" fill-opacity="0.38" stroke="#fca5a5" stroke-width="1.6"/>
+                  <text x="20" y="24" font-size="13.5" font-weight="800" fill="#991b1b">对比：压力驱动层流（HPLC）→ 抛物面展宽</text>
+                  <line x1="28" y1="38" x2="462" y2="38" stroke="#5c534a" stroke-width="3"/>
+                  <line x1="28" y1="96" x2="462" y2="96" stroke="#5c534a" stroke-width="3"/>
+                  <path d="M 190 38 Q 320 67 190 96" fill="none" stroke="#b91c1c" stroke-width="3"/>
+                  <line x1="120" y1="48" x2="210" y2="48" stroke="#b91c1c" stroke-width="2" marker-end="url(#ce-r)"/>
+                  <line x1="120" y1="67" x2="248" y2="67" stroke="#b91c1c" stroke-width="2.8" marker-end="url(#ce-r)"/>
+                  <line x1="120" y1="86" x2="210" y2="86" stroke="#b91c1c" stroke-width="2" marker-end="url(#ce-r)"/>
+                  <text x="366" y="72" font-size="12.5" font-weight="800" fill="#991b1b" text-anchor="middle">中心快、壁面慢 → 峰变宽</text>
+
+                  <!-- Bottom: CE Flat Plug EOF Flow -->
+                  <rect x="8" y="122" width="474" height="174" rx="10" fill="#e6f6f3" fill-opacity="0.58" stroke="#0f766e" stroke-width="2"/>
+                  <text x="20" y="143" font-size="13.5" font-weight="800" fill="#0f766e">★ CE 电渗流 EOF（高压电场驱动）→ 平头塞状流！</text>
+                  <text x="24" y="170" font-size="13" font-weight="800" fill="#b91c1c">正极 (+)</text>
+                  <text x="466" y="170" font-size="13" font-weight="800" fill="#1e40af" text-anchor="end">负极 (−) 检测端</text>
+
+                  <!-- Capillary walls with -SiO- negative charges & hydrated cations -->
+                  <line x1="28" y1="178" x2="462" y2="178" stroke="#0f766e" stroke-width="3.5"/>
+                  <text x="245" y="191" font-size="11.5" font-weight="800" fill="#b91c1c" text-anchor="middle">−SiO⁻   −SiO⁻   −SiO⁻   −SiO⁻   −SiO⁻（负电壁吸阳离子）</text>
+                  <line x1="28" y1="262" x2="462" y2="262" stroke="#0f766e" stroke-width="3.5"/>
+                  <text x="245" y="256" font-size="11.5" font-weight="800" fill="#b91c1c" text-anchor="middle">−SiO⁻   −SiO⁻   −SiO⁻   −SiO⁻   −SiO⁻</text>
+
+                  <!-- Flat front vertical line & equal arrows -->
+                  <line x1="248" y1="196" x2="248" y2="244" stroke="#0f766e" stroke-width="3.6"/>
+                  <line x1="120" y1="204" x2="242" y2="204" stroke="#0f766e" stroke-width="2.5" marker-end="url(#ce-t)"/>
+                  <line x1="120" y1="220" x2="242" y2="220" stroke="#0f766e" stroke-width="2.5" marker-end="url(#ce-t)"/>
+                  <line x1="120" y1="236" x2="242" y2="236" stroke="#0f766e" stroke-width="2.5" marker-end="url(#ce-t)"/>
+
+                  <text x="358" y="216" font-size="12.5" font-weight="800" fill="#0f766e" text-anchor="middle">平推几乎无展宽</text>
+                  <text x="358" y="236" font-size="12.5" font-weight="800" fill="#134e4a" text-anchor="middle">柱效超高 + nL 进样!</text>
+
+                  <!-- Elution order pill -->
+                  <text x="245" y="294" font-size="12.8" font-weight="800" fill="#1e40af" text-anchor="middle">表观速率 = 电泳 + EOF → 阳离子(最先) → 中性物 → 阴离子(同向出!)</text>
+                </svg>
+
+                <div class="reveal" data-step-min="2" data-focus-id="ce_sep" style="width:100%;background:var(--amber-soft);border:1.5px solid var(--amber);border-radius:8px;padding:7px 12px;margin-top:6px;font-size:13.5px;color:#78350f;text-align:center;">
+                  <strong>记忆锚点：</strong>EOF 足够强时，正/中/负三类粒子一次同向到达检测器（UV / LIF 检测）！
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="subtitle-bar" id="subtitle-bar">
+          <div class="subtitle-box" id="subtitle-text">点击下方「播放」开始动态精讲</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapters chrome-only" id="chapters" aria-label="分镜章节导航"></div>
+
+    <div class="controls chrome-only">
+      <div class="scrubber-row">
+        <label for="scrubber" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);">播放进度</label>
+        <span class="time-label" id="time-now">00:00</span>
+        <input type="range" class="scrubber" id="scrubber" min="0" max="100" step="0.1" value="0" aria-valuetext="00:00 / 00:00">
+        <span class="time-label" id="time-total">00:00</span>
+      </div>
+      <div class="ctrl-btns">
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" id="btn-play">▶ 播放</button>
+          <button type="button" class="btn" id="btn-prev">⏮ 上一节</button>
+          <button type="button" class="btn" id="btn-next">⏭ 下一节</button>
+          <button type="button" class="btn" id="btn-restart">↺ 重播</button>
+        </div>
+        <div class="btn-group">
+          <label for="speed-sel" style="font-size:0.84rem;color:var(--ink-soft);font-weight:700;">倍速</label>
+          <select id="speed-sel" class="btn"><option value="0.75">0.75×</option><option value="1" selected>1.0×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>
+          <button type="button" class="btn" id="btn-sub">字幕：开</button>
+          <button type="button" class="btn" id="btn-mute">🔊 声音：开</button>
+          <a class="btn btn-rust" href="ch15.html">回到 Ch15 讲义 →</a>
+        </div>
+      </div>
+    </div>
+
+        <nav class="episode-nav chrome-only" aria-label="微课剧集导航" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 6px;">
+      <a class="btn" href="lesson-ch13-chrom.html">← 上一集：Ch13 色谱导论</a>
+      <a class="btn" href="index.html#micro-lessons">☰ 全部微课目录</a>
+      <a class="btn" href="lesson-ch17-ms.html">下一集：Ch17 分子质谱 MS →</a>
+    </nav>
+    <div class="source-note chrome-only" id="source-note"></div>
+  </div>
+
+  <audio id="lesson-audio" preload="auto"></audio>
+  <script src="assets/lessons/ch14-15-gc-hplc/timeline-data.js"></script>
+  <script src="assets/lessons/player.js"></script>
+</body>
+</html>

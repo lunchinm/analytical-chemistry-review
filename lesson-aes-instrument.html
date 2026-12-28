@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3B 动态精讲：谱线强度、自吸自蚀、ICP 与全谱直读仪器 · 分析化学 I-2</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fdf6e3' stroke='%237c4d35' stroke-width='4'/%3E%3Cpolygon points='25,18 47,32 25,46' fill='%230f766e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/lessons/player.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar chrome-only">
+      <div class="topbar-left">
+        <a href="ch03.html#sec-3-3">← 返回 Ch3 讲义</a>
+        <span>/</span>
+        <strong>Ch3-B · 强度、自吸与 ICP 仪器</strong>
+        <span class="topbar-badge">SVG 矢量 · 温度曲线 &amp; 炬管剖面</span>
+      </div>
+      <div class="topbar-left">
+        <a class="btn" href="lesson-spectral-term.html">← 3A 光谱项</a>
+        <a class="btn btn-rust" href="lesson-aes-analysis.html">3C 定性定量 →</a>
+      </div>
+    </header>
+
+    <div class="stage-viewport" id="stage-viewport">
+      <div class="stage-canvas" id="stage-canvas" role="region" aria-label="Ch3-B 强度与仪器动态讲解画面">
+        <div class="stage-head">
+          <div>
+            <span class="chapter-pill" id="stage-chapter">01 · 谱线强度公式</span>
+            <span class="stage-title" id="stage-title">一条谱线有多亮？五个因素看穿玻尔兹曼公式</span>
+          </div>
+          <div class="stage-page" id="stage-page">1 / 7</div>
+        </div>
+
+        <div class="stage-body">
+          <!-- b1: Intensity formula -->
+          <section class="scene active" data-scene="b1_intensity">
+            <div class="panel" style="height:100%;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:24px 30px;">
+              <div class="reveal on" data-step-min="0" data-focus-id="formula" style="background:var(--teal-soft);border:2.5px solid var(--teal);border-radius:14px;padding:18px 24px;text-align:center;">
+                <div class="mono" style="font-size:38px;font-weight:700;color:#134e4a;">
+                  I<sub>ij</sub> = N<sub>i</sub> A<sub>ij</sub> hν<sub>ij</sub>　→　I<sub>ij</sub> = A<sub>ij</sub> hν<sub>ij</sub> (g<sub>i</sub> / g<sub>0</sub>) e<sup>−E<sub>i</sub> / kT</sup> · N<sub>0</sub>
+                </div>
+                <div style="font-size:17px;color:#0f766e;margin-top:6px;">玻尔兹曼分布：<strong>N<sub>i</sub> = N<sub>0</sub> (g<sub>i</sub> / g<sub>0</sub>) exp(−E<sub>i</sub> / kT)</strong>（N<sub>0</sub> ∝ 待测元素浓度 c）</div>
+              </div>
+              <div class="reveal" data-step-min="1" data-focus-id="factors" style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;">
+                <div class="panel" style="padding:13px;text-align:center;border-color:var(--green);background:var(--green-soft);"><div style="font-size:24px;font-weight:800;color:var(--green);">g<sub>i</sub> / g<sub>0</sub></div><div style="font-size:14.5px;">统计权重比<br><strong>正比 ↑</strong></div></div>
+                <div class="panel" style="padding:13px;text-align:center;border-color:var(--green);background:var(--green-soft);"><div style="font-size:24px;font-weight:800;color:var(--green);">A<sub>ij</sub></div><div style="font-size:14.5px;">跃迁概率<br><strong>正比 ↑</strong></div></div>
+                <div class="panel" style="padding:13px;text-align:center;border-color:var(--blue);background:var(--blue-soft);"><div style="font-size:24px;font-weight:800;color:#1e40af;">N<sub>0</sub> (∝ c)</div><div style="font-size:14.5px;">基态原子数<br><strong>定量根基 ↑</strong></div></div>
+                <div class="panel" style="padding:13px;text-align:center;border-color:var(--crimson);background:var(--crimson-soft);"><div style="font-size:24px;font-weight:800;color:var(--crimson);">E<sub>i</sub></div><div style="font-size:14.5px;">激发电位<br><strong>负指数 ↓</strong></div></div>
+                <div class="panel" style="padding:13px;text-align:center;border-color:var(--amber);background:var(--amber-soft);"><div style="font-size:24px;font-weight:800;color:var(--amber);">T / K</div><div style="font-size:14.5px;">激发温度<br><strong>挑最佳值！</strong></div></div>
+              </div>
+              <div class="tiny-note" style="text-align:center;font-size:16px;">💡 第一共振线（第一激发态 → 基态）激发电位 E<sub>i</sub> 最低，因此发生概率大、强度最强！</div>
+            </div>
+          </section>
+
+          <!-- b2: Temperature curve (p.14) -->
+          <section class="scene" data-scene="b2_temp_curve">
+            <div class="grid-asym">
+              <div class="panel" style="display:flex;flex-direction:column;justify-content:center;align-items:center;padding:14px;">
+                <div style="font-size:18px;font-weight:800;margin-bottom:4px;">原课件 p.14 · 谱线强度与温度关系（趋势示意）</div>
+                <svg viewBox="0 0 545 365" width="545" height="365" style="max-width:100%;">
+                  <defs>
+                    <marker id="t-ax" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5c534a"/></marker>
+                  </defs>
+                  <line x1="68" y1="305" x2="495" y2="305" stroke="#5c534a" stroke-width="2.5" marker-end="url(#t-ax)"/>
+                  <line x1="68" y1="305" x2="68" y2="26" stroke="#5c534a" stroke-width="2.5" marker-end="url(#t-ax)"/>
+                  <text x="502" y="310" font-size="15" font-weight="800" fill="#5c534a">T/K</text>
+                  <text x="48" y="38" font-size="15" font-weight="800" fill="#5c534a" text-anchor="end">lgI</text>
+                  <text x="90" y="330" font-size="13" fill="#5c534a" text-anchor="middle">3000</text>
+                  <text x="190" y="330" font-size="13" fill="#5c534a" text-anchor="middle">4000</text>
+                  <text x="290" y="330" font-size="13" fill="#5c534a" text-anchor="middle">5000</text>
+                  <text x="390" y="330" font-size="13" fill="#5c534a" text-anchor="middle">6000</text>
+                  <text x="470" y="330" font-size="13" fill="#5c534a" text-anchor="middle">7000</text>
+                  <g class="reveal on" data-step-min="0">
+                    <path d="M 90 130 C 145 52, 200 44, 240 58 C 300 78, 370 148, 450 222" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round"/>
+                    <text x="90" y="42" font-size="15.5" font-weight="800" fill="#1e40af">Ca I（原子线）</text>
+                    <path d="M 95 200 C 155 126, 215 100, 265 110 C 330 124, 395 186, 455 245" fill="none" stroke="#7c4d35" stroke-width="3.5" stroke-linecap="round"/>
+                    <text x="210" y="96" font-size="15" font-weight="800" fill="#7c4d35">Ti I</text>
+                  </g>
+                  <g class="reveal" data-step-min="1">
+                    <path d="M 135 288 C 215 240, 295 142, 392 92 C 425 80, 450 84, 468 96" fill="none" stroke="#0f766e" stroke-width="4" stroke-dasharray="10 5" stroke-linecap="round"/>
+                    <text x="392" y="72" font-size="15.5" font-weight="800" fill="#0f766e">Ca II（离子线）</text>
+                    <path d="M 190 294 C 270 264, 345 184, 428 134 C 448 124, 460 124, 470 128" fill="none" stroke="#b91c1c" stroke-width="3.5" stroke-dasharray="10 5" stroke-linecap="round"/>
+                    <text x="415" y="160" font-size="15" font-weight="800" fill="#b91c1c">Ti II</text>
+                    <line x1="290" y1="305" x2="290" y2="38" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4 4"/>
+                    <text x="298" y="54" font-size="12.5" font-weight="700" fill="#b45309">电离加剧区 (&gt;5000 K) →</text>
+                  </g>
+                </svg>
+              </div>
+              <div class="panel" style="display:flex;flex-direction:column;justify-content:center;gap:14px;">
+                <div class="eq-line reveal on" data-step-min="0"><span class="eq-tag" style="background:var(--blue);">低温上升</span><span>T ↑ → 更多原子跳上激发态 → <strong>Ca I、Ti I 变亮</strong></span></div>
+                <div class="eq-line reveal" data-step-min="1" style="background:var(--teal-soft);border-color:var(--teal);"><span class="eq-tag" style="background:var(--teal);">高温电离</span><span>T &gt; 5000 K → 电子被撞飞，中性原子 ↓、离子 ↑<br><strong>原子线回落，离子线 Ca II、Ti II 飙升！</strong></span></div>
+                <div class="panel reveal" data-step-min="1" style="background:#fff7ed;border-color:#fdba74;padding:12px 16px;font-size:17px;color:#9a3412;">
+                  <strong>伏笔（直通 3C 内标法）：</strong>正因原子线与离子线对温度变化<strong>反向响应</strong>，内标分析线对必须选<strong>同为原子线</strong>或<strong>同为离子线</strong>！
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- b3: Self-absorption, self-reversal & p.15 think question -->
+          <section class="scene" data-scene="b3_self_abs">
+            <div style="display:flex;flex-direction:column;gap:14px;height:100%;justify-content:center;">
+              <div class="panel" style="display:flex;flex-direction:column;align-items:center;padding:16px 20px;">
+                <div style="font-size:19px;font-weight:800;margin-bottom:6px;">谱线轮廓演变：无自吸 → 自吸 → 自蚀</div>
+                <svg viewBox="0 0 980 205" width="980" height="205" style="max-width:100%;">
+                  <!-- 左：无自吸 -->
+                  <g transform="translate(30,10)">
+                    <rect x="0" y="0" width="280" height="175" rx="12" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+                    <line x1="26" y1="145" x2="254" y2="145" stroke="#5c534a" stroke-width="2"/>
+                    <path d="M 35 144 C 85 144, 110 34, 140 34 C 170 34, 195 144, 245 144" fill="none" stroke="#15803d" stroke-width="5"/>
+                    <text x="140" y="166" font-size="16" font-weight="800" fill="#166534" text-anchor="middle">① 无自吸（低浓度）</text>
+                    <text x="140" y="24" font-size="14" fill="#166534" text-anchor="middle">峰尖锐对称，b = 1</text>
+                  </g>
+                  <!-- 中：自吸（.reveal 放在内层 g，绝不覆盖外层 translate！） -->
+                  <g transform="translate(350,10)">
+                    <g class="reveal on" data-step-min="0">
+                      <rect x="0" y="0" width="280" height="175" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+                      <line x1="26" y1="145" x2="254" y2="145" stroke="#5c534a" stroke-width="2"/>
+                      <path d="M 35 144 C 85 144, 108 62, 128 70 C 136 74, 144 74, 152 70 C 172 62, 195 144, 245 144" fill="none" stroke="#b45309" stroke-width="5"/>
+                      <path d="M 35 144 C 85 144, 110 34, 140 34 C 170 34, 195 144, 245 144" fill="none" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5 5"/>
+                      <text x="140" y="166" font-size="16" font-weight="800" fill="#92400e" text-anchor="middle">② 自吸（边缘偷吃中心光）</text>
+                      <text x="140" y="24" font-size="14" fill="#92400e" text-anchor="middle">中心变矮变平，b &lt; 1</text>
+                    </g>
+                  </g>
+                  <!-- 右：自蚀 -->
+                  <g transform="translate(670,10)">
+                    <g class="reveal" data-step-min="1">
+                      <rect x="0" y="0" width="280" height="175" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+                      <line x1="26" y1="145" x2="254" y2="145" stroke="#5c534a" stroke-width="2"/>
+                      <path d="M 35 144 C 80 144, 96 66, 112 66 C 126 66, 132 138, 140 138 C 148 138, 154 66, 168 66 C 184 66, 200 144, 245 144" fill="none" stroke="#b91c1c" stroke-width="5"/>
+                      <text x="140" y="166" font-size="16" font-weight="800" fill="#991b1b" text-anchor="middle">③ 自蚀（极高浓度假双峰）</text>
+                      <text x="140" y="24" font-size="14" fill="#991b1b" text-anchor="middle">中心几乎被吃光</text>
+                    </g>
+                  </g>
+                </svg>
+              </div>
+              <div class="panel reveal" data-step-min="2" data-focus-id="think" style="background:#eff6ff;border-color:#1d4ed8;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:18px;">
+                <div>
+                  <div style="font-size:18px;font-weight:800;color:#1e40af;">原课件 p.15 思考题：怎么分辨「自蚀」和「光谱双线」？</div>
+                  <div style="font-size:18px;margin-top:4px;color:var(--ink);"><strong>绝招：稀释样品！</strong>　自蚀随浓度降低凹陷填平 → <strong>变回单峰</strong>；光谱双线源于原子能级裂分 → <strong>永远是两条线</strong>！</div>
+                </div>
+                <span class="badge-info" style="white-space:nowrap;font-size:16px;padding:6px 14px;">考前必背</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- b4: Arcs & Spark -->
+          <section class="scene" data-scene="b4_arcs_spark">
+            <div class="panel" style="height:100%;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:22px 26px;">
+              <div style="font-size:20px;font-weight:800;color:var(--rust);">固体样品三大传统光源对比（原课件 p.17–20, 24）</div>
+              <table class="stage-table" style="font-size:17px;">
+                <thead><tr><th>光源</th><th>电压 / 温度</th><th>蒸发能力</th><th>稳定性 / 重现性</th><th>典型用途 &amp; 坑</th></tr></thead>
+                <tbody>
+                  <tr class="reveal on" data-step-min="0"><td><strong>直流电弧</strong></td><td>150–380 V<br><strong>4000–7000 K</strong></td><td style="color:var(--green);font-weight:700;">最强（电极头热）</td><td style="color:var(--crimson);font-weight:700;">差（漂移）</td><td>定性、难熔痕量；易自吸；<strong>CN 氰带干扰</strong></td></tr>
+                  <tr class="reveal" data-step-min="1"><td><strong>交流电弧</strong></td><td>110–220 V<br><strong>4000–8000 K</strong></td><td>中（每半周重燃）</td><td style="color:var(--teal);font-weight:700;">较好</td><td>金属/合金中低含量定量</td></tr>
+                  <tr class="reveal" data-step-min="1"><td><strong>高压电容火花</strong></td><td>10–25 kV<br><strong>瞬间 &gt;10000 K</strong></td><td style="color:var(--amber);font-weight:700;">弱（电极凉）</td><td style="color:var(--green);font-weight:700;">好（极稳）</td><td>高含量、难激发高电位线、低熔点易挥发；灵敏度差噪音大</td></tr>
+                </tbody>
+              </table>
+              <div class="panel reveal on" data-step-min="0" style="background:#fff7ed;border-color:#fdba74;padding:12px 18px;font-size:17px;color:#9a3412;">
+                <strong>石墨电极排坑（p.36）：</strong>碳在空气放电会生成氰分子 <strong>CN</strong>，在 <strong>358.4–421.6 nm</strong> 产生强分子带干扰！该波段测定时需换铜电极（但灵敏度降低）。
+              </div>
+            </div>
+          </section>
+
+          <!-- b5: ICP Torch & 3 zones -->
+          <section class="scene" data-scene="b5_icp">
+            <div class="grid-asym">
+              <div class="panel" style="display:flex;flex-direction:column;justify-content:center;align-items:center;padding:12px;">
+                <div style="font-size:18px;font-weight:800;margin-bottom:4px;">三层同心石英炬管 + 三区温度剖面</div>
+                <svg viewBox="0 0 540 390" width="540" height="390" style="max-width:100%;">
+                  <defs>
+                    <marker id="icp-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker>
+                    <marker id="icp-u" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b45309"/></marker>
+                  </defs>
+                  <!-- 尾焰区 -->
+                  <path d="M 165 110 C 160 50, 195 18, 220 16 C 245 18, 280 50, 275 110 Z" fill="#e2e8f0" opacity="0.88" stroke="#94a3b8" stroke-width="1.5"/>
+                  <line x1="268" y1="54" x2="312" y2="54" stroke="#64748b" stroke-width="1.5"/>
+                  <text x="318" y="59" font-size="14.5" font-weight="800" fill="#475569">尾焰区 &lt;6000 K</text>
+                  <!-- 内焰区（最佳测光区） -->
+                  <ellipse cx="220" cy="136" rx="54" ry="36" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>
+                  <line x1="274" y1="130" x2="312" y2="122" stroke="#0284c7" stroke-width="1.5"/>
+                  <text x="318" y="122" font-size="14.5" font-weight="800" fill="#0369a1">内焰区 6000–8000 K</text>
+                  <text x="318" y="142" font-size="13" font-weight="700" fill="#0f766e">线圈上 10–20 mm · 最佳测光区</text>
+                  <!-- 焰心区 -->
+                  <ellipse cx="220" cy="196" rx="44" ry="26" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/>
+                  <line x1="264" y1="196" x2="312" y2="196" stroke="#a16207" stroke-width="1.5"/>
+                  <text x="318" y="194" font-size="14.5" font-weight="800" fill="#a16207">焰心区 ~10000 K</text>
+                  <text x="318" y="213" font-size="12.5" fill="#a16207">涡流耦合获能 · 背景强</text>
+                  <!-- 高频铜线圈（2-5匝） -->
+                  <circle cx="146" cy="194" r="9" fill="#d97706" stroke="#7c2d12" stroke-width="2"/>
+                  <circle cx="146" cy="218" r="9" fill="#d97706" stroke="#7c2d12" stroke-width="2"/>
+                  <circle cx="146" cy="242" r="9" fill="#d97706" stroke="#7c2d12" stroke-width="2"/>
+                  <circle cx="294" cy="194" r="9" fill="#d97706" stroke="#7c2d12" stroke-width="2"/>
+                  <circle cx="294" cy="218" r="9" fill="#d97706" stroke="#7c2d12" stroke-width="2"/>
+                  <circle cx="294" cy="242" r="9" fill="#d97706" stroke="#7c2d12" stroke-width="2"/>
+                  <text x="128" y="214" font-size="13.5" font-weight="800" fill="#7c2d12" text-anchor="end">高频铜线圈</text>
+                  <text x="128" y="232" font-size="12.5" fill="#7c2d12" text-anchor="end">(2–5 匝水冷)</text>
+                  <!-- 三层同心石英炬管 -->
+                  <rect x="162" y="176" width="116" height="156" fill="none" stroke="#475569" stroke-width="3.5" rx="3"/>
+                  <rect x="178" y="202" width="84" height="130" fill="none" stroke="#0f766e" stroke-width="2.5"/>
+                  <rect x="208" y="228" width="24" height="118" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>
+                  <!-- 进气箭头与标注 -->
+                  <line x1="130" y1="298" x2="160" y2="298" stroke="#475569" stroke-width="2" marker-end="url(#icp-g)"/>
+                  <text x="125" y="295" font-size="12.5" font-weight="700" fill="#475569" text-anchor="end">外管：冷却气 Ar</text>
+                  <text x="125" y="311" font-size="12" fill="#475569" text-anchor="end">(切向防烧管)</text>
+                  <line x1="308" y1="298" x2="265" y2="298" stroke="#0f766e" stroke-width="2" marker-end="url(#icp-g)"/>
+                  <text x="314" y="295" font-size="12.5" font-weight="700" fill="#0f766e">中管：辅助气 Ar</text>
+                  <text x="314" y="311" font-size="12" fill="#0f766e">(维持焰炬)</text>
+                  <line x1="220" y1="354" x2="220" y2="236" stroke="#b45309" stroke-width="2" marker-end="url(#icp-u)"/>
+                  <text x="220" y="376" font-size="13.5" font-weight="800" fill="#92400e" text-anchor="middle">内管 (1–2 mm)：载气 Ar + 试样气溶胶</text>
+                </svg>
+              </div>
+              <div class="panel" style="display:flex;flex-direction:column;justify-content:center;gap:12px;">
+                <div class="eq-line reveal on" data-step-min="0"><span class="eq-tag">非燃烧!</span><span>高频电磁场感生 Ar 涡流 → 气体放电等离子体</span></div>
+                <div class="eq-line reveal" data-step-min="1" style="background:var(--blue-soft);border-color:var(--blue);"><span class="eq-tag" style="background:var(--blue);">最佳测光</span><span>只看<strong>内焰区</strong>（6000–8000 K，背景干净、激发充分）</span></div>
+                <div class="panel reveal" data-step-min="2" style="background:var(--teal-soft);border-color:var(--teal);padding:14px 18px;font-size:16.5px;color:#134e4a;line-height:1.55;">
+                  <strong>为什么 ICP 这么强？（必背）</strong><br>
+                  ① <strong>趋肤效应</strong>：外圈涡流热、轴心通道进样 → <strong>自吸小</strong>、线性宽达 <strong>4–6 个数量级</strong>；<br>
+                  ② <strong>氩气 Ar</strong>：惰性单原子气体、无分子带背景、无电极污染；<br>
+                  ③ 电子密度大 → 碱金属电离干扰小，<strong>RSD ≤ 1%</strong>（缺点：贵、耗 Ar、对非金属灵敏度低）。
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- b6: Sample intro -->
+          <section class="scene" data-scene="b6_sample_intro">
+            <div class="grid-2">
+              <div class="panel reveal on" data-step-min="0" style="display:flex;flex-direction:column;justify-content:center;gap:12px;">
+                <div style="font-size:21px;font-weight:800;color:var(--rust);">液体 &amp; 固体进样（原课件 p.24–26）</div>
+                <div class="eq-line"><span class="eq-tag">液体雾化</span><span>同心 / 交叉 / 烧结玻璃 / Babington 四类雾化器 + 超声雾化</span></div>
+                <div class="eq-line"><span class="eq-tag" style="background:var(--amber);">电热蒸发</span><span>碳棒/钽丝加热汽化，产生<strong>不连续信号</strong></span></div>
+                <div class="eq-line"><span class="eq-tag" style="background:var(--blue);">固体进样</span><span>直接插入 / 电弧火花熔融 / <strong>激光熔融</strong></span></div>
+              </div>
+              <div class="panel reveal" data-step-min="1" style="background:var(--teal-soft);border-color:var(--teal);display:flex;flex-direction:column;justify-content:center;gap:14px;padding:24px;">
+                <div style="font-size:21px;font-weight:800;color:var(--teal);">气体进样王牌：氢化物发生法</div>
+                <div style="font-size:18px;color:#134e4a;">把 <strong>As、Sb、Bi、Ge、Sn、Pb、Se、Te</strong> 转成挥发性氢化物气体送入光源：</div>
+                <div class="mono" style="background:#fff;border:2px solid var(--teal);border-radius:10px;padding:12px;text-align:center;font-size:19px;font-weight:700;">
+                  3BH<sub>4</sub><sup>−</sup> + 3H<sup>+</sup> + 4H<sub>3</sub>AsO<sub>3</sub> = 3H<sub>3</sub>BO<sub>3</sub> + 4AsH<sub>3</sub>↑ + 3H<sub>2</sub>O
+                </div>
+                <div style="text-align:center;"><span class="badge-ok" style="font-size:18px;padding:6px 16px;">检出限提高 10–100 倍！</span></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- b7: Optics & detectors -->
+          <section class="scene" data-scene="b7_optics_det">
+            <div style="display:flex;flex-direction:column;gap:15px;height:100%;justify-content:center;">
+              <div class="panel reveal on" data-step-min="0" style="padding:16px 22px;">
+                <div style="font-size:19px;font-weight:800;color:var(--blue);margin-bottom:10px;">检测器三代升级（原课件 p.27–29, 31）</div>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
+                  <div style="background:#f8f1e0;border:1.5px solid var(--line);border-radius:10px;padding:12px;"><strong>目视 / 摄谱法</strong><br>感光板黑度 <strong>S = lg(I<sub>0</sub>/I)</strong><br><span class="tiny-note">可存档但繁琐、线性窄</span></div>
+                  <div style="background:var(--amber-soft);border:1.5px solid #fcd34d;border-radius:10px;padding:12px;"><strong>光电倍增管 (PMT)</strong><br>~1000 V + 打拿极放大 <strong>10<sup>5</sup>–10<sup>8</sup> 倍</strong><br><span class="tiny-note">单点极灵敏，但体大</span></div>
+                  <div style="background:var(--teal-soft);border:1.5px solid var(--teal);border-radius:10px;padding:12px;"><strong>CCD / CID 固态阵列</strong><br>CID 28×28 mm 集成 <strong>26 万像元</strong><br><span class="tiny-note">35 s 测 70 元素，耐过曝</span></div>
+                </div>
+              </div>
+              <div class="panel reveal" data-step-min="1" style="padding:16px 22px;">
+                <div style="font-size:19px;font-weight:800;color:var(--rust);margin-bottom:10px;">四类原子发射光谱仪演进（原课件 p.30–31）</div>
+                <table class="stage-table" style="font-size:16px;">
+                  <thead><tr><th>仪器类型</th><th>核心组合</th><th>优点</th><th>局限</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>摄谱仪</strong></td><td>棱镜/光栅 + 感光板</td><td>可长期存档、便宜</td><td>手工测黑度繁琐、线性窄</td></tr>
+                    <tr><td><strong>单道扫描</strong></td><td>转动光栅 + 1 个 PMT</td><td>波长选择灵活</td><td>不能多元素同时测</td></tr>
+                    <tr><td><strong>多道固定狭缝</strong></td><td>固定多狭缝 + 多 PMT（可达 70 道）</td><td>快、准、线性 4–5 数量级</td><td>元素锁死（可改 <strong>n+1 型</strong>）</td></tr>
+                    <tr style="background:var(--green-soft);"><td><strong>全谱直读（主流）</strong></td><td><strong>ICP + 中阶梯光栅 + CCD/CID</strong></td><td>二维全谱 165–800 nm、1 mL 1 min 测 70 元素、<strong>RSD≈0.5%</strong></td><td>购置运行费用高</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="subtitle-bar" id="subtitle-bar">
+          <div class="subtitle-box" id="subtitle-text">点击下方「播放」开始动态精讲</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapters chrome-only" id="chapters" aria-label="分镜章节导航"></div>
+
+    <div class="controls chrome-only">
+      <div class="scrubber-row">
+        <label for="scrubber" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);">播放进度</label>
+        <span class="time-label" id="time-now">00:00</span>
+        <input type="range" class="scrubber" id="scrubber" min="0" max="100" step="0.1" value="0" aria-valuetext="00:00 / 00:00">
+        <span class="time-label" id="time-total">00:00</span>
+      </div>
+      <div class="ctrl-btns">
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" id="btn-play">▶ 播放</button>
+          <button type="button" class="btn" id="btn-prev">⏮ 上一节</button>
+          <button type="button" class="btn" id="btn-next">⏭ 下一节</button>
+          <button type="button" class="btn" id="btn-restart">↺ 重播</button>
+        </div>
+        <div class="btn-group">
+          <label for="speed-sel" style="font-size:0.84rem;color:var(--ink-soft);font-weight:700;">倍速</label>
+          <select id="speed-sel" class="btn"><option value="0.75">0.75×</option><option value="1" selected>1.0×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>
+          <button type="button" class="btn" id="btn-sub">字幕：开</button>
+          <button type="button" class="btn" id="btn-mute">🔊 声音：开</button>
+          <a class="btn btn-rust" href="lesson-aes-analysis.html">下一集 3C →</a>
+        </div>
+      </div>
+    </div>
+
+        <nav class="episode-nav chrome-only" aria-label="微课剧集导航" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 6px;">
+      <a class="btn" href="lesson-spectral-term.html">← 上一集：Ch3A 光谱项与直觉</a>
+      <a class="btn" href="index.html#micro-lessons">☰ 全部微课目录</a>
+      <a class="btn" href="lesson-aes-analysis.html">下一集：Ch3C 定性定量与内标 →</a>
+    </nav>
+    <div class="source-note chrome-only" id="source-note"></div>
+  </div>
+
+  <audio id="lesson-audio" preload="auto"></audio>
+  <script src="assets/lessons/aes-instrument/timeline-data.js"></script>
+  <script src="assets/lessons/player.js"></script>
+</body>
+</html>

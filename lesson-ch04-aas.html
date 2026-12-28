@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ch4 动态精讲：锐线光源、火焰与石墨炉、背景校正与四大原子谱 · 分析化学 I-2</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fdf6e3' stroke='%237c4d35' stroke-width='4'/%3E%3Cpolygon points='25,18 47,32 25,46' fill='%230f766e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/lessons/player.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar chrome-only">
+      <div class="topbar-left">
+        <a href="ch04.html">← 返回 Ch4 讲义</a>
+        <span>/</span>
+        <strong>Ch4 · 原子吸收与原子荧光（AAS / AFS）动态精讲</strong>
+        <span class="topbar-badge">SVG 矢量 · 0.5% 危机 &amp; 火焰高度 &amp; 里沃夫平台</span>
+      </div>
+      <div class="topbar-left">
+        <a class="btn" href="formulas.html">📐 速查表</a>
+        <a class="btn btn-rust" href="quiz-s1.html">⚔️ 阶段 1 闯关 →</a>
+      </div>
+    </header>
+
+    <div class="stage-viewport" id="stage-viewport">
+      <div class="stage-canvas" id="stage-canvas" role="region" aria-label="Ch4 原子吸收光谱法动态讲解画面">
+        <div class="stage-head">
+          <div>
+            <span class="chapter-pill" id="stage-chapter">01 · 0.5% 危机与锐线光源</span>
+            <span class="stage-title" id="stage-title">为什么普通连续灯测不了原子吸收？0.5% 信号危机与峰值吸收</span>
+          </div>
+          <div class="stage-page" id="stage-page">1 / 6</div>
+        </div>
+
+        <div class="stage-body">
+          <!-- a1: 0.2 nm vs 0.001 nm & HCL sharp line + A=0.434 K0 L -->
+          <section class="scene active" data-scene="a1_sharp_source">
+            <div style="display:flex;flex-direction:column;gap:12px;height:100%;justify-content:center;">
+              <div class="grid-2" style="flex:1;min-height:0;">
+                <!-- 左：连续光源 0.5% 危机 -->
+                <div class="panel reveal on" data-step-min="0" data-focus-id="crisis" style="display:flex;flex-direction:column;justify-content:center;padding:12px 16px;">
+                  <div style="font-size:17.5px;font-weight:800;color:var(--crimson);margin-bottom:4px;">❌ 连续光源（钨灯/氘灯）：总光强仅变 0.5%！</div>
+                  <svg viewBox="0 0 510 218" width="510" height="218" style="max-width:100%;">
+                    <defs>
+                      <marker id="a1-ax" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5c534a"/></marker>
+                      <marker id="a1-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker>
+                    </defs>
+                    <line x1="42" y1="184" x2="468" y2="184" stroke="#5c534a" stroke-width="2" marker-end="url(#a1-ax)"/>
+                    <line x1="42" y1="184" x2="42" y2="18" stroke="#5c534a" stroke-width="2" marker-end="url(#a1-ax)"/>
+                    <text x="474" y="189" font-size="14" font-weight="800" fill="#5c534a">λ</text>
+                    <text x="32" y="28" font-size="14" font-weight="800" fill="#5c534a" text-anchor="end">I</text>
+                    <!-- 0.2 nm 宽通带矩形（中间扣一条 0.001 nm 头发丝） -->
+                    <rect x="72" y="48" width="244" height="136" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>
+                    <!-- 极窄吸收凹槽 -->
+                    <path d="M 192 48 L 194 176 L 196 48" fill="#fffaf0" stroke="#b91c1c" stroke-width="2.5"/>
+                    <!-- 标注宽度 -->
+                    <line x1="72" y1="32" x2="316" y2="32" stroke="#b45309" stroke-width="2"/>
+                    <text x="194" y="25" font-size="14" font-weight="800" fill="#92400e" text-anchor="middle">单色器通带 Δλ ≈ 0.2 nm</text>
+                    <line x1="330" y1="108" x2="202" y2="108" stroke="#b91c1c" stroke-width="2" marker-end="url(#a1-red)"/>
+                    <text x="336" y="102" font-size="13.5" font-weight="800" fill="#b91c1c">原子吸收线仅</text>
+                    <text x="336" y="121" font-size="13.5" font-weight="800" fill="#b91c1c">0.001 nm (10⁻³ nm)</text>
+                    <text x="251" y="206" font-size="14" font-weight="800" fill="#991b1b" text-anchor="middle">全吃光也只掉 0.001/0.2 = 0.5% · 灵敏度极差！</text>
+                  </svg>
+                </div>
+
+                <!-- 右：HCL 锐线光源峰值吸收 -->
+                <div class="panel reveal" data-step-min="1" data-focus-id="walsh" style="display:flex;flex-direction:column;justify-content:center;padding:12px 16px;">
+                  <div style="font-size:17.5px;font-weight:800;color:var(--teal);margin-bottom:4px;">✅ 空心阴极灯 (HCL) 锐线光源：测峰值吸收！</div>
+                  <svg viewBox="0 0 510 218" width="510" height="218" style="max-width:100%;">
+                    <line x1="42" y1="184" x2="468" y2="184" stroke="#5c534a" stroke-width="2" marker-end="url(#a1-ax)"/>
+                    <line x1="42" y1="184" x2="42" y2="18" stroke="#5c534a" stroke-width="2" marker-end="url(#a1-ax)"/>
+                    <text x="474" y="189" font-size="14" font-weight="800" fill="#5c534a">ν</text>
+                    <text x="32" y="28" font-size="14" font-weight="800" fill="#5c534a" text-anchor="end">Kν</text>
+                    <!-- 吸收线轮廓 -->
+                    <path d="M 110 184 C 165 184, 200 44, 252 44 C 304 44, 339 184, 394 184" fill="rgba(29,78,216,0.12)" stroke="#1d4ed8" stroke-width="3"/>
+                    <!-- 发射锐线（比吸收线更窄！） -->
+                    <path d="M 222 184 C 234 184, 242 26, 252 26 C 262 26, 270 184, 282 184" fill="rgba(15,118,110,0.3)" stroke="#0f766e" stroke-width="3.5"/>
+                    <line x1="252" y1="20" x2="252" y2="184" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="4 4"/>
+                    <text x="292" y="42" font-size="14" font-weight="800" fill="#0f766e">HCL 发射线 Δνₑ（低温低压极窄）</text>
+                    <text x="336" y="114" font-size="14" font-weight="800" fill="#1d4ed8">原子吸收线 Δνₐ</text>
+                    <text x="336" y="134" font-size="13" fill="#1e40af">主因：多普勒 + 压力变宽</text>
+                    <text x="251" y="206" font-size="14" font-weight="800" fill="#134e4a" text-anchor="middle">两前提：① Δνₑ ≪ Δνₐ　② 中心频率 ν₀ 完全重合！</text>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- 底部纠偏公式卡 + 下弯三因 -->
+              <div class="panel reveal" data-step-min="2" data-focus-id="formula" style="display:grid;grid-template-columns:1.05fr 0.95fr;gap:14px;padding:12px 18px;align-items:center;">
+                <div style="background:var(--teal-soft);border:2.5px solid var(--teal);border-radius:10px;padding:10px 14px;text-align:center;">
+                  <div class="mono" style="font-size:29px;font-weight:800;color:#134e4a;">A = 0.434 K<sub>0</sub> L = k c</div>
+                  <div style="font-size:14px;color:#0f766e;margin-top:2px;"><strong>纠偏重点（p.12）：</strong>K<sub>0</sub> 已含 N<sub>0</sub>，绝不可重乘 N<sub>0</sub>，勿漏 0.434 = lg e！</div>
+                </div>
+                <div style="background:#fff7ed;border:2px solid #fdba74;border-radius:10px;padding:9px 14px;font-size:14.5px;color:#9a3412;line-height:1.45;">
+                  <strong>工作曲线下弯三因（p.14）：</strong><br>
+                  ① 基体/化学干扰破坏 N<sub>0</sub> ∝ c；② 高温电离致 N<sub>i</sub>/N<sub>0</sub> ↑；<br>
+                  ③ <strong>灯电流过高</strong> → 灯内自吸变宽（取最大额定 1/2–2/3）。
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- a2: Control T < 3000 K (Table 4-1) & Flame height Ag/Cr/Mg + Extinguish order -->
+          <section class="scene" data-scene="a2_temp_flame">
+            <div style="display:flex;flex-direction:column;gap:12px;height:100%;justify-content:center;">
+              <div class="grid-asym" style="flex:1;min-height:0;">
+                <!-- 左：表 4-1 控温 <3000 K -->
+                <div class="panel reveal on" data-step-min="0" data-focus-id="boltzmann" style="display:flex;flex-direction:column;justify-content:center;gap:10px;padding:14px 16px;">
+                  <div style="font-size:17.5px;font-weight:800;color:var(--blue);">表 4-1（p.13）：为何 AAS 控温 &lt; 3000 K？</div>
+                  <div class="mono" style="background:var(--blue-soft);border:1.5px solid #93c5fd;border-radius:8px;padding:6px 10px;text-align:center;font-size:19px;font-weight:700;color:#1e3a8a;">
+                    N<sub>i</sub> / N<sub>0</sub> = (g<sub>i</sub> / g<sub>0</sub>) exp(−ΔE<sub>i</sub> / kT) &lt; 10<sup>−3</sup>
+                  </div>
+                  <table class="stage-table" style="font-size:14.5px;">
+                    <thead><tr><th>元素 (λ/nm)</th><th>2300 K</th><th>2950 K</th><th>3400 K</th></tr></thead>
+                    <tbody>
+                      <tr><td><strong>Na</strong> (589.0)</td><td>4.91×10<sup>−5</sup></td><td style="color:var(--teal);font-weight:800;">5.09×10<sup>−4</sup></td><td style="color:var(--crimson);font-weight:800;">1.87×10<sup>−3</sup></td></tr>
+                      <tr><td><strong>Ca</strong> (422.7)</td><td>1.13×10<sup>−6</sup></td><td>2.94×10<sup>−5</sup></td><td>1.80×10<sup>−4</sup></td></tr>
+                      <tr><td><strong>Mg</strong> (285.2)</td><td>9.00×10<sup>−10</sup></td><td>1.13×10<sup>−7</sup></td><td>1.66×10<sup>−6</sup></td></tr>
+                      <tr><td><strong>Zn</strong> (213.9)</td><td>6.01×10<sup>−13</sup></td><td>3.78×10<sup>−10</sup></td><td>1.36×10<sup>−8</sup></td></tr>
+                    </tbody>
+                  </table>
+                  <div class="tiny-note" style="font-size:14px;color:#134e4a;"><strong>核心红利：</strong>&gt;99.9% 稳坐基态（N<sub>0</sub> ≈ N<sub>总</sub>），温度波动影响远小于 AES！</div>
+                </div>
+
+                <!-- 右：原课件 p.20 火焰高度三元素曲线 -->
+                <div class="panel reveal" data-step-min="1" data-focus-id="height_curve" style="display:flex;flex-direction:column;justify-content:center;align-items:center;padding:10px 14px;">
+                  <div style="font-size:17px;font-weight:800;color:var(--rust);margin-bottom:2px;">原课件 p.20 · 火焰高度三元素曲线（越上氧化越强）</div>
+                  <svg viewBox="0 0 495 268" width="495" height="268" style="max-width:100%;">
+                    <defs>
+                      <marker id="fl-ax" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5c534a"/></marker>
+                    </defs>
+                    <!-- 背景氧化/还原渐变带 -->
+                    <rect x="64" y="22" width="388" height="92" fill="#fee2e2" opacity="0.45"/>
+                    <rect x="64" y="114" width="388" height="114" fill="#dcfce7" opacity="0.4"/>
+                    <text x="444" y="40" font-size="12.5" font-weight="800" fill="#991b1b" text-anchor="end">高处氧化性强：M+O→MO · M→M⁺+e</text>
+                    <text x="448" y="218" font-size="12" font-weight="800" fill="#166534" text-anchor="end">底层富燃还原：MO+C→M+CO</text>
+
+                    <!-- 坐标轴（按原课件：横轴 A，纵轴火焰高度，直观易读！） -->
+                    <line x1="64" y1="228" x2="458" y2="228" stroke="#5c534a" stroke-width="2.5" marker-end="url(#fl-ax)"/>
+                    <line x1="64" y1="228" x2="64" y2="18" stroke="#5c534a" stroke-width="2.5" marker-end="url(#fl-ax)"/>
+                    <text x="464" y="233" font-size="15" font-weight="800" fill="#5c534a">A</text>
+                    <text x="56" y="28" font-size="14" font-weight="800" fill="#5c534a" text-anchor="end">火焰</text>
+                    <text x="56" y="46" font-size="14" font-weight="800" fill="#5c534a" text-anchor="end">高度</text>
+
+                    <!-- Cr（绿线：底层 A 大，随高度上升单调减小） -->
+                    <path d="M 276 218 C 228 182, 162 126, 98 40" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round"/>
+                    <text x="148" y="84" font-size="14.5" font-weight="800" fill="#15803d">Cr ↓（易氧化）</text>
+
+                    <!-- Mg（红线：中段最佳峰值，钟形） -->
+                    <path d="M 150 220 C 260 182, 330 144, 330 124 C 330 98, 250 66, 172 34" fill="none" stroke="#b91c1c" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="330" cy="124" r="5.5" fill="#b91c1c"/>
+                    <text x="342" y="128" font-size="15" font-weight="800" fill="#b91c1c">Mg 钟形峰</text>
+
+                    <!-- Ag（蓝线：随高度上升单调增大） -->
+                    <path d="M 110 218 C 190 176, 295 112, 412 52" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round"/>
+                    <text x="385" y="78" font-size="15" font-weight="800" fill="#1d4ed8">Ag ↑</text>
+                    <text x="255" y="254" font-size="13.5" font-weight="700" fill="#5c534a" text-anchor="middle">横轴吸光度 A ↑ · 纵轴距燃烧器缝口高度 ↑</text>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- 底部安全与选焰 -->
+              <div class="panel reveal" data-step-min="2" data-focus-id="safety" style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:14px;padding:10px 18px;font-size:15px;">
+                <div style="background:var(--crimson-soft);border:1.5px solid #fca5a5;border-radius:8px;padding:8px 12px;color:#991b1b;">
+                  <strong>熄火安全铁律（p.21 红框）：</strong><strong>先关乙炔（燃气）</strong>，待残余乙炔烧尽自动熄灭后，再关空气（助燃气）——<strong>严防回火</strong>！（点火相反：先空气后乙炔）
+                </div>
+                <div style="background:var(--teal-soft);border:1.5px solid #5eead4;border-radius:8px;padding:8px 12px;color:#134e4a;">
+                  <strong>As 193.7 nm 选焰（p.19）：</strong>远紫外区空气-乙炔焰背景吸收强 → 改选<strong>氢-空气火焰</strong>（背景低）！
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- a3: Graphite furnace 10^3 residence time + Pb 0.004 vs 0.936 + L'vov platform -->
+          <section class="scene" data-scene="a3_graphite_lvov">
+            <div class="grid-asym">
+              <!-- 左：Pb 0.004 vs 0.936 震撼对比 + 里沃夫平台剖面 -->
+              <div class="panel" style="display:flex;flex-direction:column;justify-content:center;gap:10px;padding:12px 16px;">
+                <div class="reveal on" data-step-min="0" data-focus-id="pb_compare">
+                  <div style="font-size:16.5px;font-weight:800;color:var(--blue);margin-bottom:2px;">原课件 p.23 实测：100 μg/L Pb @ 217.0 nm</div>
+                  <svg viewBox="0 0 510 166" width="510" height="166" style="max-width:100%;">
+                    <rect x="8" y="4" width="494" height="158" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                    <line x1="40" y1="130" x2="478" y2="130" stroke="#5c534a" stroke-width="2"/>
+                    <!-- 火焰信号：低平小台 0.004 -->
+                    <path d="M 56 130 L 80 124 L 194 124 L 212 130" fill="#fed7aa" stroke="#b45309" stroke-width="3"/>
+                    <text x="134" y="98" font-size="14.5" font-weight="800" fill="#9a3412" text-anchor="middle">火焰法 Flame</text>
+                    <text x="134" y="117" font-size="14.5" font-weight="800" fill="#b45309" text-anchor="middle">A = 0.004</text>
+                    <!-- 石墨炉信号：高耸尖峰 0.936 -->
+                    <path d="M 278 130 C 314 130, 336 42, 354 42 C 372 42, 394 130, 430 130" fill="rgba(15,118,110,0.22)" stroke="#0f766e" stroke-width="4"/>
+                    <text x="354" y="28" font-size="15" font-weight="800" fill="#0f766e" text-anchor="middle">石墨炉 (仅 10 μL)：A = 0.936！</text>
+                    <text x="255" y="152" font-size="13.5" font-weight="800" fill="#134e4a" text-anchor="middle">原子停留时间是火焰的 10³ 倍 → 灵敏度暴涨 &gt;200 倍！</text>
+                  </svg>
+                </div>
+
+                <!-- 下半：里沃夫平台等温剖面 -->
+                <div class="reveal" data-step-min="2" data-focus-id="lvov">
+                  <div style="font-size:16.5px;font-weight:800;color:var(--teal);margin-bottom:2px;">里沃夫平台（L'vov Platform）：破解不等温基体干扰</div>
+                  <svg viewBox="0 0 510 156" width="510" height="156" style="max-width:100%;">
+                    <defs>
+                      <marker id="lv-up" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker>
+                    </defs>
+                    <!-- 石墨管横截面 -->
+                    <rect x="34" y="20" width="246" height="14" rx="3" fill="#475569"/>
+                    <rect x="34" y="114" width="246" height="14" rx="3" fill="#475569"/>
+                    <rect x="34" y="34" width="246" height="80" fill="#fef3c7" opacity="0.45"/>
+                    <!-- 悬空平台 -->
+                    <rect x="92" y="96" width="130" height="11" rx="3" fill="#1e293b" stroke="#0f766e" stroke-width="2"/>
+                    <!-- 样品小液滴 -->
+                    <ellipse cx="157" cy="91" rx="22" ry="6" fill="#0f766e"/>
+                    <!-- 向上蒸发原子云 -->
+                    <line x1="138" y1="84" x2="138" y2="54" stroke="#0f766e" stroke-width="2.5" marker-end="url(#lv-up)"/>
+                    <line x1="157" y1="84" x2="157" y2="48" stroke="#0f766e" stroke-width="2.5" marker-end="url(#lv-up)"/>
+                    <line x1="176" y1="84" x2="176" y2="54" stroke="#0f766e" stroke-width="2.5" marker-end="url(#lv-up)"/>
+                    <text x="157" y="144" font-size="13.5" font-weight="800" fill="#334155" text-anchor="middle">悬空石墨平台（靠辐射延迟升温）</text>
+                    <!-- 右侧机理说明框 -->
+                    <rect x="296" y="18" width="206" height="118" rx="10" fill="#e6f6f3" stroke="#0f766e" stroke-width="2"/>
+                    <text x="310" y="42" font-size="14.5" font-weight="800" fill="#134e4a">为何延迟蒸发反而更好？</text>
+                    <text x="310" y="66" font-size="13.5" fill="#27221f">• 管壁先热、气相后热</text>
+                    <text x="310" y="88" font-size="13.5" fill="#27221f">• 平台延迟至管内趋于等温</text>
+                    <text x="310" y="110" font-size="13.5" font-weight="800" fill="#0f766e">• 等温原子化 → 干扰大降！</text>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- 右：四步程序升温阶梯图 -->
+              <div class="panel reveal" data-step-min="1" data-focus-id="program" style="display:flex;flex-direction:column;justify-content:center;gap:10px;padding:14px 16px;">
+                <div style="font-size:18px;font-weight:800;color:var(--rust);">石墨炉四步程序升温（必考默写）</div>
+                <svg viewBox="0 0 460 175" width="460" height="175" style="max-width:100%;">
+                  <line x1="36" y1="152" x2="442" y2="152" stroke="#5c534a" stroke-width="2"/>
+                  <line x1="36" y1="152" x2="36" y2="16" stroke="#5c534a" stroke-width="2"/>
+                  <text x="28" y="24" font-size="13" font-weight="800" fill="#5c534a" text-anchor="end">T</text>
+                  <!-- 升温折线 -->
+                  <path d="M 38 148 L 56 130 L 128 130 L 154 94 L 234 94 L 250 48 L 328 48 L 344 30 L 408 30 L 426 148" fill="none" stroke="#b91c1c" stroke-width="4" stroke-linejoin="round"/>
+                  <text x="92" y="122" font-size="13.5" font-weight="800" fill="#1d4ed8" text-anchor="middle">① 干燥</text>
+                  <text x="92" y="145" font-size="12" fill="#1e40af" text-anchor="middle">~105℃</text>
+                  <text x="194" y="86" font-size="13.5" font-weight="800" fill="#b45309" text-anchor="middle">② 灰化</text>
+                  <text x="194" y="112" font-size="12" fill="#92400e" text-anchor="middle">~800℃ 通Ar</text>
+                  <text x="292" y="40" font-size="13.5" font-weight="800" fill="#0f766e" text-anchor="middle">③ 原子化</text>
+                  <text x="296" y="66" font-size="12" font-weight="800" fill="#0f766e" text-anchor="middle">~2500℃ 停气!</text>
+                  <text x="376" y="22" font-size="13.5" font-weight="800" fill="#b91c1c" text-anchor="middle">④ 净化</text>
+                  <text x="376" y="47" font-size="12" fill="#991b1b" text-anchor="middle">+200℃</text>
+                </svg>
+                <div class="eq-line" style="font-size:15px;margin:0;"><span class="eq-tag" style="background:var(--amber);">灰化通 Ar</span><span>赶走有机物烟雾，降低后续背景吸收</span></div>
+                <div class="eq-line" style="font-size:15px;margin:0;background:var(--teal-soft);border-color:var(--teal);"><span class="eq-tag" style="background:var(--teal);">原子化停气</span><span>短暂停内气 → 延长原子停留 → 峰值飙高！</span></div>
+                <div class="eq-line" style="font-size:15px;margin:0;"><span class="eq-tag" style="background:var(--crimson);">净化除残</span><span>高温空烧除残留物，杜绝下针记忆效应</span></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- a4: AC Modulation + 3 Background Corrections (D2 / Zeeman / Smith-Hieftje) -->
+          <section class="scene" data-scene="a4_mod_bg">
+            <div style="display:flex;flex-direction:column;gap:12px;height:100%;justify-content:center;">
+              <!-- 上：交流调制抓眨眼信号 -->
+              <div class="panel reveal on" data-step-min="0" data-focus-id="modulation" style="padding:10px 18px;">
+                <svg viewBox="0 0 1120 132" width="1120" height="132" style="max-width:100%;display:block;margin:0 auto;">
+                  <defs>
+                    <marker id="md-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker>
+                  </defs>
+                  <rect x="6" y="8" width="290" height="114" rx="10" fill="#e6f6f3" stroke="#0f766e" stroke-width="2"/>
+                  <text x="151" y="30" font-size="15" font-weight="800" fill="#0f766e" text-anchor="middle">HCL 脉冲交流光（规律眨眼）</text>
+                  <path d="M 30 98 L 56 98 L 56 50 L 96 50 L 96 98 L 136 98 L 136 50 L 176 50 L 176 98 L 216 98 L 216 50 L 256 50 L 256 98 L 274 98" fill="none" stroke="#0f766e" stroke-width="3.5"/>
+                  <text x="151" y="114" font-size="12.5" fill="#134e4a" text-anchor="middle">固定调制频率 f₀</text>
+
+                  <text x="318" y="74" font-size="28" font-weight="800" fill="#5c534a" text-anchor="middle">+</text>
+
+                  <rect x="340" y="8" width="250" height="114" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+                  <text x="465" y="30" font-size="15" font-weight="800" fill="#991b1b" text-anchor="middle">火焰 / 日光直流发射</text>
+                  <line x1="364" y1="68" x2="566" y2="68" stroke="#b91c1c" stroke-width="4"/>
+                  <text x="465" y="102" font-size="13.5" fill="#991b1b" text-anchor="middle">恒定直流不闪烁（干扰！）</text>
+
+                  <line x1="596" y1="65" x2="646" y2="65" stroke="#0f766e" stroke-width="3" marker-end="url(#md-arr)"/>
+
+                  <rect x="652" y="8" width="460" height="114" rx="10" fill="#fffaf0" stroke="#7c4d35" stroke-width="2.5"/>
+                  <text x="882" y="34" font-size="16" font-weight="800" fill="#7c4d35" text-anchor="middle">交流调谐放大器：只放大频率 f₀ 交流信号！</text>
+                  <text x="882" y="64" font-size="14.5" font-weight="700" fill="#15803d" text-anchor="middle">✓ 火焰自身强烈直流热发射 → 一键归零屏蔽</text>
+                  <text x="882" y="92" font-size="14.5" font-weight="700" fill="#b91c1c" text-anchor="middle">⚠ 但挡不住分子吸收 + 光散射（背景吸收）→ 须用下方三法！</text>
+                </svg>
+              </div>
+
+              <!-- 下：三种背景校正法对比 -->
+              <div class="grid-3" style="flex:1;min-height:0;">
+                <div class="panel reveal" data-step-min="1" data-focus-id="d2_zeeman" style="display:flex;flex-direction:column;justify-content:center;gap:8px;border-color:var(--blue);background:var(--blue-soft);">
+                  <div style="font-size:18px;font-weight:800;color:#1e40af;">① 氘灯连续光源法</div>
+                  <div style="font-size:15px;color:var(--ink);">
+                    • <strong>HCL 锐线</strong> → 测 原子 + 背景<br>
+                    • <strong>氘灯连续光</strong> → 仅测 背景<br>
+                    • 相减得净原子吸收
+                  </div>
+                  <div style="background:#fff;border:1.5px solid #93c5fd;border-radius:8px;padding:7px 10px;font-size:14.5px;color:#b91c1c;font-weight:800;">
+                    必考局限：仅紫外区（&lt; 360 nm）有效！测 Ca 422.7 nm 不能用！
+                  </div>
+                </div>
+
+                <div class="panel reveal" data-step-min="1" data-focus-id="d2_zeeman" style="display:flex;flex-direction:column;justify-content:center;gap:8px;border-color:var(--teal);background:var(--teal-soft);">
+                  <div style="font-size:18px;font-weight:800;color:#0f766e;">② 塞曼效应法（Zeeman）</div>
+                  <div style="font-size:15px;color:var(--ink);">
+                    • 原子化器加外磁场 → 谱线分裂为 <strong>π</strong> 与 <strong>±σ</strong><br>
+                    • 平行偏振光 → 测 原子 + 背景<br>
+                    • 垂直偏振光 → 仅测 背景
+                  </div>
+                  <div style="background:#fff;border:1.5px solid #5eead4;border-radius:8px;padding:7px 10px;font-size:14.5px;color:#134e4a;font-weight:800;">
+                    全波段适用 · 准确度最高！（仪器贵、灵敏度略降）
+                  </div>
+                </div>
+
+                <div class="panel reveal" data-step-min="2" data-focus-id="smith" style="display:flex;flex-direction:column;justify-content:center;gap:8px;border-color:var(--amber);background:var(--amber-soft);">
+                  <div style="font-size:18px;font-weight:800;color:#92400e;">③ 自吸效应法（Smith-Hieftje）</div>
+                  <div style="font-size:15px;color:var(--ink);">
+                    • <strong>低电流脉冲</strong> HCL 锐线 → 总吸收<br>
+                    • <strong>高电流脉冲</strong> 灯内自吸/自蚀凹空 → 几乎只测背景！<br>
+                    • 两者相减扣背景
+                  </div>
+                  <div style="background:#fff;border:1.5px solid #fcd34d;border-radius:8px;padding:7px 10px;font-size:14.5px;color:#92400e;font-weight:800;">
+                    单灯覆盖全波段 · 结构紧凑！（p.31 必看）
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- a5: Interference reagents & p.28 NaCl measuring K reversal trap -->
+          <section class="scene" data-scene="a5_interference_trap">
+            <div class="grid-2">
+              <!-- 左：干扰与消除试剂卡 -->
+              <div class="panel reveal on" data-step-min="0" data-focus-id="reagents" style="display:flex;flex-direction:column;justify-content:center;gap:10px;padding:14px 18px;">
+                <div style="font-size:18.5px;font-weight:800;color:var(--rust);">化学 / 电离 / 物理干扰消除速辨</div>
+                <div class="eq-line" style="font-size:15.5px;margin:0;background:var(--teal-soft);border-color:var(--teal);"><span class="eq-tag" style="background:var(--teal);">释放剂</span><span>抓<strong>干扰物</strong>！如加 <strong>LaCl<sub>3</sub>/Sr<sup>2+</sup></strong> 抢走 PO<sub>4</sub><sup>3−</sup> 放出 Ca</span></div>
+                <div class="eq-line" style="font-size:15.5px;margin:0;background:var(--blue-soft);border-color:var(--blue);"><span class="eq-tag" style="background:var(--blue);">保护剂</span><span>抱<strong>待测物</strong>！如加 <strong>EDTA</strong> 络合 Ca 隔绝 PO<sub>4</sub><sup>3−</sup></span></div>
+                <div class="eq-line" style="font-size:15.5px;margin:0;background:var(--amber-soft);border-color:var(--amber);"><span class="eq-tag" style="background:var(--amber);">消电离剂</span><span>加更易电离碱金属 <strong>CsCl/KCl</strong> 供 e<sup>−</sup> 抑制电离</span></div>
+                <div class="eq-line" style="font-size:15.5px;margin:0;"><span class="eq-tag">饱和/基改</span><span>饱和剂 (Al<sup>3+</sup> 测 Ti)；基体改进剂 (NH<sub>4</sub>NO<sub>3</sub> 测海水 Cd)</span></div>
+                <div class="eq-line" style="font-size:15.5px;margin:0;"><span class="eq-tag" style="background:#475569;">物理干扰</span><span>黏度/表面张力差 → <strong>标准加入法</strong> / 基体匹配 / 稀释</span></div>
+              </div>
+
+              <!-- 右：p.28 NaCl 测 K 偏高反转题 -->
+              <div class="panel" style="display:flex;flex-direction:column;justify-content:center;gap:10px;padding:14px 18px;border-color:var(--crimson);background:#fff5f5;">
+                <div class="reveal" data-step-min="1" data-focus-id="nacl_trap">
+                  <div style="font-size:18px;font-weight:800;color:var(--crimson);margin-bottom:6px;">🔥 原课件 p.28 反转坑：测 NaCl 中微量 K 为何偏高？</div>
+                  <svg viewBox="0 0 490 198" width="490" height="198" style="max-width:100%;">
+                    <defs>
+                      <marker id="na-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker>
+                      <marker id="na-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker>
+                    </defs>
+                    <!-- 左盒：纯 KCl 标液 -->
+                    <rect x="6" y="8" width="224" height="180" rx="10" fill="#fffaf0" stroke="#b45309" stroke-width="2"/>
+                    <text x="118" y="32" font-size="15" font-weight="800" fill="#92400e" text-anchor="middle">纯 KCl 标准系列</text>
+                    <text x="118" y="64" font-size="16" font-weight="800" fill="#b91c1c" text-anchor="middle">K ⟶ K⁺ + e⁻</text>
+                    <text x="118" y="92" font-size="13.5" fill="#5c534a" text-anchor="middle">没人拦着，K 大量电离！</text>
+                    <rect x="24" y="112" width="188" height="60" rx="8" fill="#fee2e2"/>
+                    <text x="118" y="136" font-size="14" font-weight="800" fill="#991b1b" text-anchor="middle">基态 K 变少 → A 偏低</text>
+                    <text x="118" y="158" font-size="14" font-weight="800" fill="#991b1b" text-anchor="middle">标曲整体「偏矮」！</text>
+
+                    <!-- 右盒：NaCl 样品 -->
+                    <rect x="254" y="8" width="230" height="180" rx="10" fill="#e6f6f3" stroke="#0f766e" stroke-width="2.5"/>
+                    <text x="369" y="32" font-size="15" font-weight="800" fill="#0f766e" text-anchor="middle">含大量 NaCl 的样品</text>
+                    <text x="369" y="60" font-size="14.5" font-weight="800" fill="#1d4ed8" text-anchor="middle">Na → Na⁺ + 大量 e⁻</text>
+                    <text x="369" y="86" font-size="15.5" font-weight="800" fill="#0f766e" text-anchor="middle">K ⟵ K⁺ + e⁻（压回！）</text>
+                    <rect x="270" y="106" width="198" height="68" rx="8" fill="#dcfce7"/>
+                    <text x="369" y="130" font-size="14" font-weight="800" fill="#166534" text-anchor="middle">Na 当免费消电离剂</text>
+                    <text x="369" y="150" font-size="14" font-weight="800" fill="#166534" text-anchor="middle">样品基态 K 多 → 读矮标曲</text>
+                    <text x="369" y="168" font-size="14.5" font-weight="800" fill="#b91c1c" text-anchor="middle">测得浓度显著「偏高」！</text>
+                  </svg>
+                </div>
+                <div class="panel reveal" data-step-min="2" data-focus-id="fix" style="background:#dcfce7;border-color:#15803d;padding:10px 14px;font-size:15px;color:#166534;">
+                  <strong>p.28 标准改法：</strong>① 改用<strong>标准加入法</strong>；② 在纯 KCl 标液中<strong>补加等量 NaCl</strong>（基体匹配，或全员加过量 CsCl）！
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- a6: Four Atomic Methods Unified (AAS / AFS / ICP-AES / ICP-MS) -->
+          <section class="scene" data-scene="a6_four_atomic">
+            <div style="display:flex;flex-direction:column;gap:12px;height:100%;justify-content:center;">
+              <div class="panel reveal on" data-step-min="0" data-focus-id="afs" style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:14px;padding:11px 18px;align-items:center;background:var(--teal-soft);border-color:var(--teal);">
+                <div>
+                  <div style="font-size:17px;font-weight:800;color:#134e4a;">原子荧光光谱法 AFS（p.41 · 光致发光 · 90° 直角光路）</div>
+                  <div style="font-size:14.5px;color:#0f766e;">提高激发光强 <strong>I<sub>0</sub></strong>（无极放电灯/激光）直接提高灵敏度！HG-AFS 称霸 <strong>Hg、As、Sb、Se</strong></div>
+                </div>
+                <div class="mono" style="background:#fff;border:2px solid var(--teal);border-radius:10px;padding:8px 12px;text-align:center;font-size:25px;font-weight:800;color:#134e4a;">
+                  I<sub>f</sub> = φ I<sub>0</sub> k<sub>0</sub> L = K c
+                </div>
+              </div>
+
+              <div class="panel reveal" data-step-min="1" data-focus-id="table" style="padding:12px 16px;">
+                <table class="stage-table" style="font-size:15px;">
+                  <thead>
+                    <tr><th>方法</th><th>检测粒子与信号</th><th>核心公式 / 光路</th><th>杀手锏优势</th><th>典型局限</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>AAS</strong><br>(火焰/石墨炉)</td><td><strong>基态原子</strong>吸收</td><td>A = 0.434 K<sub>0</sub> L = kc<br>HCL 直线 · 后置单色器</td><td>选择性好、火焰 RSD &lt;1%；石墨炉超灵敏</td><td>多为单元素逐测、线性 2–3 数量级</td></tr>
+                    <tr><td><strong>AFS</strong><br>(原子荧光)</td><td><strong>基态原子</strong>光致荧光</td><td>I<sub>f</sub> = φ I<sub>0</sub> k<sub>0</sub> L = Kc<br><strong>90° 直角光路</strong></td><td>氢化物元素 (Hg/As/Sb/Se) 极灵敏、便宜线性宽</td><td>主要限于易成氢化物/低沸点元素</td></tr>
+                    <tr><td><strong>ICP-AES</strong><br>(原子发射)</td><td><strong>激发态原子/离子</strong>发光</td><td>I = ac<sup>b</sup>（赛伯-罗马金）<br>ICP 兼光源与样品</td><td>多元素同时快测、线性 4–6 数量级</td><td>连续背景复杂、稀土谱线易重叠</td></tr>
+                    <tr style="background:var(--green-soft);"><td><strong>ICP-MS</strong><br>(原子质谱)</td><td><strong>等离子体离子</strong>按 m/z 称重</td><td>ICP → 质谱质量分析器<br>直接测质荷比 m/z</td><td><strong>检出限比 AES 低 100 倍 (ppt 级)</strong>、可测同位素！</td><td>仪器与运行成本最高、怕高盐基体</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="panel reveal" data-step-min="2" data-focus-id="icpms" style="display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 18px;background:#fff7ed;border-color:#fdba74;font-size:15px;color:#9a3412;">
+                <div><strong>p.46 Ce 实测对比：</strong>ICP-AES 检出限 <strong>0.4 ng/mL</strong> → ICP-MS 仅 <strong>0.004 ng/mL</strong>（低 100 倍，谱线极简背景低！）</div>
+                <span class="badge-ok" style="white-space:nowrap;">AAS 特征浓度 → A = 0.0044 (1% 吸收)</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="subtitle-bar" id="subtitle-bar">
+          <div class="subtitle-box" id="subtitle-text">点击下方「播放」开始动态精讲</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapters chrome-only" id="chapters" aria-label="分镜章节导航"></div>
+
+    <div class="controls chrome-only">
+      <div class="scrubber-row">
+        <label for="scrubber" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);">播放进度</label>
+        <span class="time-label" id="time-now">00:00</span>
+        <input type="range" class="scrubber" id="scrubber" min="0" max="100" step="0.1" value="0" aria-valuetext="00:00 / 00:00">
+        <span class="time-label" id="time-total">00:00</span>
+      </div>
+      <div class="ctrl-btns">
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" id="btn-play">▶ 播放</button>
+          <button type="button" class="btn" id="btn-prev">⏮ 上一节</button>
+          <button type="button" class="btn" id="btn-next">⏭ 下一节</button>
+          <button type="button" class="btn" id="btn-restart">↺ 重播</button>
+        </div>
+        <div class="btn-group">
+          <label for="speed-sel" style="font-size:0.84rem;color:var(--ink-soft);font-weight:700;">倍速</label>
+          <select id="speed-sel" class="btn"><option value="0.75">0.75×</option><option value="1" selected>1.0×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>
+          <button type="button" class="btn" id="btn-sub">字幕：开</button>
+          <button type="button" class="btn" id="btn-mute">🔊 声音：开</button>
+          <a class="btn btn-rust" href="quiz-s1.html">阶段 1 综合闯关 →</a>
+        </div>
+      </div>
+    </div>
+
+        <nav class="episode-nav chrome-only" aria-label="微课剧集导航" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 6px;">
+      <a class="btn" href="lesson-aes-analysis.html">← 上一集：Ch3C 定性定量与内标</a>
+      <a class="btn" href="index.html#micro-lessons">☰ 全部微课目录</a>
+      <a class="btn" href="lesson-ch05-uvvis.html">下一集：Ch5 紫外-可见 UV-Vis →</a>
+    </nav>
+    <div class="source-note chrome-only" id="source-note"></div>
+  </div>
+
+  <audio id="lesson-audio" preload="auto"></audio>
+  <script src="assets/lessons/ch04-aas/timeline-data.js"></script>
+  <script src="assets/lessons/player.js"></script>
+</body>
+</html>

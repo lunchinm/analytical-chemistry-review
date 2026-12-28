@@ -30,6 +30,10 @@
     <div class="tldr">
       <strong>一句话主线：</strong>分子发光包含<span class="kp">荧光、磷光（光致发光）</span>和<span class="kp">化学发光（反应供能）</span>。期末必拿分四大块：<span class="kp">Jablonski 能级图（4 非辐射 + 2 辐射）</span>、<span class="kp">荧光三大特征</span>、<span class="kp">量子产率 Φ<sub>f</sub> 与结构/外部影响因素</span>、<span class="kp">定量 I<sub>f</sub> = 2.3Φ<sub>f</sub>I<sub>0</sub>εbc 与 90° 直角光路</span>。
     </div>
+    <div class="tldr no-print" style="background:#eff6ff;border-left-color:#1d4ed8;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+      <div><strong>Ch6 动态微课（首轮初学 · SVG 矢量 + edge-tts）：</strong>一图看透 Jablonski 瀑布、镜像对称与 Stokes 位移、刚性平面/重原子效应、90° 暗背景光路与化学发光！</div>
+      <a class="btn btn-teal" href="lesson-ch06-luminescence.html">🎬 打开 Ch6 动态精讲</a>
+    </div>
 
     <h2>6.1 Jablonski 能级图：荧光与磷光的产生 <span class="tag-must">必考</span></h2>
     <p><span class="kp">单重态 (S) 与三重态 (T)：</span><span class="exp"><strong>S<sub>0</sub></strong>（基态）、S<sub>1</sub>/S<sub>2</sub>（激发单重态）中所有电子自旋配对；<strong>T<sub>1</sub>/T<sub>2</sub></strong>（激发三重态）含两个自旋平行不配对电子，能级比同级单重态略低（更稳定）。<strong>S<sub>0</sub> → S<sub>1</sub>/S<sub>2</sub> 为允许跃迁</strong>，S<sub>0</sub> → T<sub>1</sub> 为自旋禁阻跃迁（概率极小）。</span></p>
@@ -48,6 +52,8 @@
     </table>
 
     <h2>6.2 荧光激发与发射光谱的三大特征 <span class="tag-must">必考</span></h2>
+    <p><span class="kp">激发光谱 vs 发射光谱定义：</span><span class="exp"><strong>激发光谱</strong>是固定最佳发射波长 λ<sub>em</sub>、扫描激发单色器 λ<sub>ex</sub> 所得的 I<sub>f</sub>–λ<sub>ex</sub> 曲线（形状与 UV-Vis 吸收光谱相似，用于选最佳 λ<sub>ex</sub>）；<strong>发射光谱</strong>是固定 λ<sub>ex</sub>、扫描发射单色器 λ<sub>em</sub> 所得的 I<sub>f</sub>–λ<sub>em</sub> 曲线（用于定性定量）。</span></p>
+    <blockquote>波长顺序铁律：因 E(T<sub>1</sub>) &lt; E(S<sub>1</sub>)，辐射跃迁能量 ΔE<sub>磷光</sub> &lt; ΔE<sub>荧光</sub> &lt; ΔE<sub>激发</sub>，故必有 <strong>λ<sub>磷光</sub> &gt; λ<sub>荧光</sub> &gt; λ<sub>激发</sub></strong>！（注意：原课件 p.38 表格偶有符号印反，务必按能级物理本质记牢 λ<sub>磷光</sub> 最长！）</blockquote>
     <table>
       <thead>
         <tr><th>三大特征</th><th>实验现象</th><th>物理本质原因</th></tr>
@@ -73,7 +79,7 @@
       </thead>
       <tbody>
         <tr><td>结构</td><td><span class="kp">共轭 π 键体系 ↑</span></td><td>λ<sub>em</sub> 红移、强度 ↑</td><td>π 电子离域，能级差减小，跃迁概率增大</td></tr>
-        <tr><td>结构</td><td><span class="kp">刚性平面结构 ↑</span></td><td>效率显著 ↑（<strong>芴 Φ=1.0 vs 联苯 Φ=0.2</strong>）</td><td>限制振动转动自由度，大幅降低非辐射内转换</td></tr>
+        <tr><td>结构</td><td><span class="kp">刚性平面结构 ↑</span></td><td>效率显著 ↑（<strong>芴 Φ=1.0 vs 联苯 Φ=0.2</strong>）；<strong>金属螯合增敏</strong></td><td>限制振动转动自由度，大幅降低非辐射内转换；如无荧光的邻,邻′-二羟基偶氮苯与 <strong>Al<sup>3+</sup></strong> 螯合锁成刚性平面后发强荧光（无机金属离子荧光测定的核心思路）</td></tr>
         <tr><td>结构</td><td><span class="kp">给电子取代基</span>（—OH, —OR, —NH<sub>2</sub>）</td><td>荧光增强</td><td>n–π 共轭增大离域度</td></tr>
         <tr><td>结构</td><td><span class="kp">吸电子取代基</span>（—COOH, —NO<sub>2</sub>, —SH）</td><td>荧光减弱甚至猝灭</td><td>引入 n→π* 禁阻跃迁，加剧 S<sub>1</sub>→T<sub>1</sub> 系间穿越</td></tr>
         <tr><td>结构</td><td><span class="kp">重原子效应</span>（Br、I、重金属）</td><td><strong>荧光 ↓、磷光 ↑</strong></td><td>增强自旋-轨道耦合，加速系间穿越（ISC）</td></tr>
@@ -84,12 +90,11 @@
         <tr><td>外部</td><td><span class="kp">散射光与内滤作用</span></td><td>拉曼散射干扰；内滤使强度 ↓</td><td>高浓度自吸或共存物吸收激发/发射光；换 λ<sub>ex</sub> 避拉曼峰</td></tr>
       </tbody>
     </table>
-    <p><span class="kp">荧光/磷光猝灭四类机制与典型猝灭剂：</span><span class="exp">常见猝灭剂：<strong>卤素离子、重金属离子、顺磁性 O<sub>2</sub> 分子、硝基/重氮/羰基化合物</strong>。① <strong>动态（碰撞）猝灭</strong>：激发态分子与猝灭剂碰撞以无辐射方式失活——<strong>升温会加剧</strong>碰撞使猝灭增强；② <strong>静态猝灭</strong>：基态分子与猝灭剂生成不发光络合物——<strong>升温使络合物解离</strong>反而减轻猝灭（区分动/静态的关键！）；③ <strong>氧熄灭与能量转移</strong>：O<sub>2</sub> 等顺磁性物质加速 S<sub>1</sub>→T<sub>1</sub> 系间穿越并猝灭三重态（测室温磷光须通 N<sub>2</sub> 除氧）；④ <strong>自熄灭（自吸收）与内滤作用</strong>：高浓度下激发/发射光被自身或共存物吸收，偏离线性甚至强度反降。</span></p>
 
     <h2>6.5 定量公式、荧光仪 90° 光路与化学发光 (CL) <span class="tag-must">必考</span></h2>
     <div class="formula-box">
-      <div class="f-eq">稀溶液（εbc &lt; 0.05）：I<sub>f</sub> = 2.3 Φ<sub>f</sub> · I<sub>0</sub> · ε b c = K c　　｜　　I<sub>p</sub> = 2.3 Φ<sub>st</sub> Φ<sub>p</sub> · I<sub>0</sub> · ε b c</div>
-      <div class="f-note"><strong>为何荧光灵敏度比 UV-Vis 高 2～4 个数量级？</strong>① 荧光在<strong>暗背景</strong>下直接测极微弱发射光 I<sub>f</sub>，而非测强光 I<sub>0</sub> 与 I 的微小差值；② 可直接<strong>增强激发光强 I<sub>0</sub></strong>（如用激光）线性放大信号！浓度过高时因自吸/内滤作用曲线会弯曲甚至下降。</div>
+      <div class="f-eq">稀溶液（εbc ≤ 0.05）：I<sub>f</sub> = Φ<sub>f</sub> I<sub>0</sub>(1 − 10<sup>−εbc</sup>) ≈ 2.303 Φ<sub>f</sub> · I<sub>0</sub> · ε b c = K c　｜　I<sub>p</sub> = 2.303 Φ<sub>st</sub> Φ<sub>p</sub> · I<sub>0</sub> · ε b c</div>
+      <div class="f-note"><strong>泰勒展开与内滤效应：</strong>由 1 − e<sup>−2.303εbc</sup> = 2.303εbc − (2.303εbc)<sup>2</sup>/2! + …，仅当 <strong>εbc ≤ 0.05</strong>（极稀溶液）高次项可忽略才呈线性；高浓度下激发光在液池前部即被吸收耗尽、发射光又被溶质自吸（<strong>内滤效应</strong>），曲线不仅下弯甚至倒挂下降。<br><strong>为何荧光灵敏度比 UV-Vis 高 2～4 个数量级？</strong>① 荧光在<strong>暗背景</strong>下直接测极微弱发射光 I<sub>f</sub>，而非测强光 I<sub>0</sub> 与 I 的微小差值；② 可直接<strong>增强激发光强 I<sub>0</sub></strong>（如用激光）线性放大信号！</div>
     </div>
     <table>
       <thead>
@@ -97,12 +102,13 @@
       </thead>
       <tbody>
         <tr><td><span class="kp">光路排布</span></td><td><strong>光源 → 激发单色器 → 样品 → 90° 直角 → 发射单色器 → 检测器</strong></td><td>UV-Vis 为 180° 直线；90° 角避免强激发光与透射光直冲检测器</td></tr>
-        <tr><td><span class="kp">光源</span></td><td>高强<strong>氙灯</strong>（400～800 nm 连续+锐线）或高压汞灯</td><td>UV-Vis 为氘灯+卤钨灯；荧光靠增强 I<sub>0</sub> 提升灵敏度</td></tr>
+        <tr><td><span class="kp">光源</span></td><td>高强<strong>氙灯</strong>（<strong>200～1000 nm</strong> 紫外-可见-近红外全连续+锐线，p.35）或高压汞灯</td><td>UV-Vis 为氘灯+卤钨灯；荧光靠增强 I<sub>0</sub> 提升灵敏度</td></tr>
         <tr><td><span class="kp">单色器</span></td><td><strong>2 个</strong>光栅单色器（激发 + 发射）</td><td>UV-Vis 仅 1 个（在样品池前）</td></tr>
         <tr><td><span class="kp">样品池</span></td><td><strong>四壁透明</strong>熔融石英池</td><td>UV-Vis 仅两壁透明（玻璃或石英）</td></tr>
-        <tr><td><span class="kp">检测器 / 附件</span></td><td>高敏 PMT（蓝敏/红敏）或 CCD；测磷光需杜瓦瓶/磷光镜/脉冲门控</td><td>要求更高的暗背景灵敏度</td></tr>
+        <tr><td><span class="kp">检测器 / 磷光附件</span></td><td><strong>PMT</strong>（灵敏度极高、响应超快、可测寿命，但扫描慢）vs <strong>CCD</strong>（全谱成像极快，但灵敏度逊于 PMT 且<strong>无法测荧光寿命</strong>）；测磷光需液氮 <strong>77 K 杜瓦瓶</strong> + <strong>转筒式磷光镜</strong> / 脉冲门控时间分辨</td><td>要求更高的暗背景灵敏度与时间分辨分离短寿命荧光</td></tr>
       </tbody>
     </table>
+    <p><span class="kp">磷光分离与低温测量要点（p.39–42）：</span><span class="exp">① <strong>转筒式磷光镜：</strong>空心圆筒带等距异相狭缝高速旋转，激发光刚被遮断瞬间短寿命荧光与散射光立即熄灭，出光狭缝对准发射单色器只放行长寿命磷光（调转速可区分不同寿命磷光）；② <strong>低温 77 K 液氮冷却：</strong>溶剂须在 77 K 形成<strong>透明刚性玻璃体</strong>，冻结分子热运动碰撞以防 T<sub>1</sub> 非辐射猝灭；现代亦可用脉冲光源+门控时间分辨检测。</span></p>
     <p><span class="kp">化学发光分析 (CL)：</span><span class="exp">由化学反应供能产生激发态发光。<strong>三要素：</strong>① 放能足够（多为氧化还原）；② 能量有效转化为激发态而非热耗散；③ 辐射跃迁或转移概率高。效率 <strong>φ<sub>CL</sub> = φ<sub>CE</sub> × φ<sub>EM</sub></strong>，定量 <strong>I<sub>CL</sub>(t) = φ<sub>CL</sub> · dc/dt</strong>。代表体系：液相<strong>鲁米诺 + H<sub>2</sub>O<sub>2</sub></strong>（λ<sub>max</sub> = 425 nm 蓝光，φ<sub>CL</sub>=0.01~0.05）；最大仪器特色是<strong>无需光源和单色器</strong>（样品池→滤光片→检测器），彻底无散射光干扰。</span></p>
     <p><span class="kp">前沿拓展：</span><span class="exp">激光诱导荧光 (LIF，单分子检测)、时间分辨荧光 (TRFIA，借寿命差避短寿命背景)、室温磷光 (RTP，有序介质+重原子+通氮除氧)、化学发光免疫分析 (CLIA，临床广泛应用)。</span></p>
 

@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ch17 动态精讲：分子质谱法 MS（30 分谱图压轴）· 分析化学 I-2</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fdf6e3' stroke='%237c4d35' stroke-width='4'/%3E%3Cpolygon points='25,18 47,32 25,46' fill='%230f766e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/lessons/player.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar chrome-only">
+      <div class="topbar-left">
+        <a href="ch17.html">← 返回 Ch17 讲义</a>
+        <span>/</span>
+        <strong>Ch17 · 分子质谱法（MS）压轴精讲</strong>
+        <span class="topbar-badge">SVG 矢量 · 同位素 &amp; 麦氏重排</span>
+      </div>
+      <div class="topbar-left">
+        <a class="btn" href="spectra-lab.html">📊 三大谱图解析馆</a>
+        <a class="btn" href="exams.html#ms">📝 100 分质谱原卷</a>
+      </div>
+    </header>
+
+    <div class="stage-viewport" id="stage-viewport">
+      <div class="stage-canvas" id="stage-canvas" role="region" aria-label="Ch17 分子质谱动态讲解画面">
+        <div class="stage-head">
+          <div>
+            <span class="chapter-pill" id="stage-chapter">01 · 分子碎块称重流水线</span>
+            <span class="stage-title" id="stage-title">质谱不是光谱！EI 70 eV 硬轰击 vs 软电离与四大质量分析器</span>
+          </div>
+          <div class="stage-page" id="stage-page">1 / 5</div>
+        </div>
+
+        <div class="stage-body">
+          <!-- Scene 1: MS Pipeline + Hard/Soft Ion Sources + 4 Analyzers -->
+          <section class="scene active" data-scene="m1_pipeline_sources">
+            <div style="display:flex;flex-direction:column;gap:12px;height:100%;justify-content:center;">
+              <!-- Top SVG: High-Vacuum Weighing Pipeline -->
+              <div class="panel reveal on" data-step-min="0" data-focus-id="ms_pipe" style="padding:10px 14px;display:flex;flex-direction:column;align-items:center;">
+                <svg viewBox="0 0 1120 128" width="1120" height="128" style="max-width:100%;">
+                  <defs>
+                    <marker id="ms-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7c4d35"/></marker>
+                  </defs>
+                  <!-- Vacuum enclosing dashed box -->
+                  <rect x="220" y="6" width="676" height="114" rx="12" fill="#e8efff" fill-opacity="0.4" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="7 4"/>
+                  <text x="558" y="25" font-size="13.5" font-weight="800" fill="#1e40af" text-anchor="middle">高真空系统（防 O₂ 烧灯丝 · 防放电 · 避离子-分子碰撞改变裂解！）</text>
+
+                  <!-- Boxes -->
+                  <rect x="12" y="38" width="160" height="66" rx="10" fill="#fffaf0" stroke="#7c4d35" stroke-width="2.2"/>
+                  <text x="92" y="66" font-size="16" font-weight="800" fill="#7c4d35" text-anchor="middle">① 进样系统</text>
+                  <text x="92" y="90" font-size="13" fill="#5c534a" text-anchor="middle">GC / LC / 直接进样</text>
+                  <line x1="172" y1="71" x2="230" y2="71" stroke="#7c4d35" stroke-width="3" marker-end="url(#ms-ar)"/>
+
+                  <rect x="238" y="38" width="196" height="66" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2.2"/>
+                  <text x="336" y="66" font-size="16" font-weight="800" fill="#92400e" text-anchor="middle">② 离子源</text>
+                  <text x="336" y="90" font-size="13" font-weight="700" fill="#78350f" text-anchor="middle">10⁻³–10⁻⁵ Pa · 碎裂带电</text>
+                  <line x1="434" y1="71" x2="482" y2="71" stroke="#7c4d35" stroke-width="3" marker-end="url(#ms-ar)"/>
+
+                  <rect x="490" y="38" width="212" height="66" rx="10" fill="#e6f6f3" stroke="#0f766e" stroke-width="2.4"/>
+                  <text x="596" y="66" font-size="16" font-weight="800" fill="#0f766e" text-anchor="middle">③ 质量分析器</text>
+                  <text x="596" y="90" font-size="13" font-weight="700" fill="#134e4a" text-anchor="middle">10⁻⁶ Pa · 按 m/z 分选</text>
+                  <line x1="702" y1="71" x2="742" y2="71" stroke="#7c4d35" stroke-width="3" marker-end="url(#ms-ar)"/>
+
+                  <rect x="750" y="38" width="134" height="66" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2.2"/>
+                  <text x="817" y="66" font-size="16" font-weight="800" fill="#15803d" text-anchor="middle">④ 检测器</text>
+                  <text x="817" y="90" font-size="12.5" font-weight="700" fill="#166534" text-anchor="middle">电子倍增器/法拉第</text>
+                  <line x1="884" y1="71" x2="922" y2="71" stroke="#7c4d35" stroke-width="3" marker-end="url(#ms-ar)"/>
+
+                  <rect x="930" y="32" width="178" height="78" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+                  <text x="1019" y="56" font-size="14.5" font-weight="800" fill="#991b1b" text-anchor="middle">分辨率 R = M / ΔM</text>
+                  <text x="1019" y="77" font-size="10.8" font-weight="700" fill="#7f1d1d" text-anchor="middle">CO⁺(27.9949) vs N₂⁺(28.0061)</text>
+                  <text x="1019" y="98" font-size="12.2" font-weight="800" fill="#b91c1c" text-anchor="middle">需 R ≈ 2500（HRMS &gt;10⁴）</text>
+                </svg>
+              </div>
+
+              <!-- Bottom 2-col: Ion Sources vs Mass Analyzers -->
+              <div class="grid-2" style="height:auto;flex:1;">
+                <div class="panel reveal" data-step-min="1" data-focus-id="ion_sources" style="padding:12px 15px;display:flex;flex-direction:column;justify-content:center;">
+                  <div style="font-size:17px;font-weight:800;color:var(--amber);margin-bottom:6px;">硬电离 vs 软电离核心对比（必考选型）</div>
+                  <table class="stage-table" style="font-size:14px;">
+                    <thead><tr><th style="width:18%;">离子源</th><th style="width:14%;">硬/软</th><th>机制与必背特点</th></tr></thead>
+                    <tbody>
+                      <tr style="background:var(--crimson-soft);"><td><strong>EI</strong></td><td><strong>硬源</strong></td><td><strong>70 eV</strong> 电子轰击；碎片全、有标准谱库；易碎丢 M<sup>+·</sup></td></tr>
+                      <tr><td><strong>CI</strong></td><td>软源</td><td>CH<sub>4</sub> 质子转移 → <strong>[M+H]<sup>+</sup></strong> 准分子离子，易定 M</td></tr>
+                      <tr style="background:var(--teal-soft);"><td><strong>ESI</strong></td><td>软源</td><td>电喷雾生<strong>多电荷离子</strong>，专测强极性蛋白/肽（<strong>LC-MS 首选</strong>）</td></tr>
+                      <tr><td><strong>MALDI</strong></td><td>软源</td><td>基质激光解吸，测 <strong>&gt;40 万 Da</strong>，绝配 <strong>TOF</strong></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="panel reveal" data-step-min="2" data-focus-id="analyzers" style="padding:12px 15px;display:flex;flex-direction:column;justify-content:center;">
+                  <div style="font-size:17px;font-weight:800;color:var(--teal);margin-bottom:6px;">四大质量分析器核心方程与联用</div>
+                  <table class="stage-table" style="font-size:14px;">
+                    <thead><tr><th style="width:22%;">分析器</th><th style="width:34%;">核心方程 / 原理</th><th>突出优势</th></tr></thead>
+                    <tbody>
+                      <tr><td><strong>双聚焦磁扇</strong></td><td class="mono" style="font-weight:700;">m/z = B<sup>2</sup>R<sup>2</sup>/(2V)</td><td>加静电扇消能量色散，R 达 <strong>160 000</strong></td></tr>
+                      <tr><td><strong>四极杆 Q</strong></td><td>直流/射频比 U/V 筛轨</td><td>扫描极快(&lt;1s)，<strong>GC-MS 最常用</strong></td></tr>
+                      <tr><td><strong>离子阱</strong></td><td>三维电场贮存逐个甩出</td><td>小巧便宜，天然支持多级 <strong>MS<sup>n</sup></strong></td></tr>
+                      <tr style="background:var(--blue-soft);"><td><strong>飞行时间 TOF</strong></td><td class="mono" style="font-weight:700;">t = L√(m / 2zV)</td><td>轻先到重后到，<strong>m/z 无上限</strong>配 MALDI</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Scene 2: Molecular Ion 4 Criteria + p.26 Order + Beynon Q10 -->
+          <section class="scene" data-scene="m2_mol_ion_beynon">
+            <div class="grid-asym">
+              <div class="panel" style="display:flex;flex-direction:column;justify-content:space-between;gap:9px;padding:13px 15px;">
+                <div class="panel reveal on" data-step-min="0" data-focus-id="four_rules" style="background:var(--crimson-soft);border:2px solid var(--crimson);padding:10px 14px;font-size:14.4px;line-height:1.5;color:#7f1d1d;">
+                  <div style="font-size:16.5px;font-weight:800;color:#b91c1c;">刑侦第一步：分子离子峰 M<sup>+·</sup> 三大铁闸（电离顺序 n &gt; π &gt; σ）</div>
+                  <div><strong>① 氮规则：</strong>含偶数个 N（含 0）→ <strong>M 为偶数</strong>；含奇数个 N → <strong>M 为奇数</strong>！</div>
+                  <div><strong>② 丢失禁区 Δm = 4～14（p.57）：</strong>化学上不可能丢 4–14 个 H 或半个 C！若最右端峰与邻峰差 <strong>4～14</strong>，该峰<strong style="text-decoration:underline;">绝非分子离子峰！</strong></div>
+                  <div style="font-size:13.4px;margin-top:2px;">（例：无 N 样见 57、56、45 → 57 违氮律，56−45=11 落禁区 → 无 M<sup>+·</sup>！）</div>
+                </div>
+
+                <!-- Strict p.26 Stability Order SVG bar -->
+                <div class="panel reveal" data-step-min="1" data-focus-id="p26_order" style="background:#fffaf0;border:2px solid var(--teal);padding:10px 13px;">
+                  <div style="font-size:15.5px;font-weight:800;color:#0f766e;margin-bottom:4px;">③ 分子离子稳定性严格排序（按原课件 p.26，已勘误！）</div>
+                  <svg viewBox="0 0 546 156" width="546" height="156" style="max-width:100%;">
+                    <defs>
+                      <linearGradient id="stab-grad" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#15803d"/>
+                        <stop offset="52%" stop-color="#d97706"/>
+                        <stop offset="100%" stop-color="#dc2626"/>
+                      </linearGradient>
+                    </defs>
+                    <rect x="8" y="6" width="530" height="14" rx="7" fill="url(#stab-grad)"/>
+                    <text x="10" y="34" font-size="12.5" font-weight="800" fill="#15803d">最强（易出强 M⁺·）</text>
+                    <text x="536" y="34" font-size="12.5" font-weight="800" fill="#b91c1c" text-anchor="end">最弱（常不出 M⁺·！）</text>
+
+                    <!-- Row 1 boxes (1-6) -->
+                    <rect x="8" y="44" width="76" height="36" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/><text x="46" y="67" font-size="13.5" font-weight="800" fill="#14532d" text-anchor="middle">1. 芳环</text>
+                    <text x="92" y="67" font-size="14" font-weight="800" fill="#5c534a" text-anchor="middle">&gt;</text>
+                    <rect x="100" y="44" width="78" height="36" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/><text x="139" y="67" font-size="13" font-weight="800" fill="#14532d" text-anchor="middle">2. 共轭烯</text>
+                    <text x="186" y="67" font-size="14" font-weight="800" fill="#5c534a" text-anchor="middle">&gt;</text>
+                    <rect x="194" y="44" width="60" height="36" rx="7" fill="#e6f6f3" stroke="#0f766e" stroke-width="1.5"/><text x="224" y="67" font-size="13" font-weight="800" fill="#0f766e" text-anchor="middle">3. 烯</text>
+                    <text x="262" y="67" font-size="14" font-weight="800" fill="#5c534a" text-anchor="middle">&gt;</text>
+                    <rect x="270" y="44" width="60" height="36" rx="7" fill="#e6f6f3" stroke="#0f766e" stroke-width="1.5"/><text x="300" y="67" font-size="13" font-weight="800" fill="#0f766e" text-anchor="middle">4. 酮</text>
+                    <text x="338" y="67" font-size="14" font-weight="800" fill="#5c534a" text-anchor="middle">&gt;</text>
+                    <rect x="346" y="44" width="96" height="36" rx="7" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/><text x="394" y="67" font-size="13" font-weight="800" fill="#92400e" text-anchor="middle">5. 不分支烃</text>
+                    <text x="450" y="67" font-size="14" font-weight="800" fill="#5c534a" text-anchor="middle">&gt;</text>
+                    <rect x="458" y="44" width="80" height="36" rx="7" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/><text x="498" y="67" font-size="13" font-weight="800" fill="#92400e" text-anchor="middle">6. 醚</text>
+
+                    <!-- Row 2 boxes (7-11) -->
+                    <rect x="8" y="96" width="76" height="38" rx="7" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/><text x="46" y="120" font-size="13.5" font-weight="800" fill="#92400e" text-anchor="middle">7. 酯</text>
+                    <text x="94" y="120" font-size="14" font-weight="800" fill="#5c534a" text-anchor="middle">&gt;</text>
+                    <rect x="104" y="96" width="76" height="38" rx="7" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/><text x="142" y="120" font-size="13.5" font-weight="800" fill="#92400e" text-anchor="middle">8. 胺</text>
+                    <text x="190" y="120" font-size="14" font-weight="800" fill="#5c534a" text-anchor="middle">&gt;</text>
+                    <rect x="200" y="96" width="76" height="38" rx="7" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/><text x="238" y="120" font-size="13.5" font-weight="800" fill="#991b1b" text-anchor="middle">9. 酸</text>
+                    <text x="286" y="120" font-size="14" font-weight="800" fill="#5c534a" text-anchor="middle">&gt;</text>
+                    <rect x="296" y="96" width="96" height="38" rx="7" fill="#fee2e2" stroke="#b91c1c" stroke-width="2.2"/><text x="344" y="120" font-size="14" font-weight="800" fill="#b91c1c" text-anchor="middle">10. 醇 ⚠️</text>
+                    <text x="402" y="120" font-size="14" font-weight="800" fill="#5c534a" text-anchor="middle">&gt;</text>
+                    <rect x="412" y="96" width="126" height="38" rx="7" fill="#b91c1c"/><text x="475" y="120" font-size="13.5" font-weight="800" fill="#fff" text-anchor="middle">11. 高分支烃 ⚠️</text>
+                    <text x="273" y="152" font-size="12" font-weight="700" fill="#991b1b" text-anchor="middle">防错提醒：醇排倒数第 2（极易脱水失 H₂O），绝不在前面！</text>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Right: Beynon Exact Formula + Original Exam Q10 -->
+              <div class="panel reveal" data-step-min="2" data-focus-id="beynon_q10" style="display:flex;flex-direction:column;justify-content:center;gap:11px;padding:15px 17px;background:var(--blue-soft);border:2.2px solid var(--blue);">
+                <div style="font-size:17.5px;font-weight:800;color:#1e40af;">④ Beynon 精确 (M+1)% 公式（定分子式神兵！）</div>
+                <div class="mono" style="background:#fff;border:1.8px solid #1d4ed8;border-radius:9px;padding:9px 10px;font-size:16.5px;font-weight:800;color:#134e4a;text-align:center;">
+                  C<sub>w</sub>H<sub>x</sub>N<sub>y</sub>O<sub>z</sub>：<br>
+                  (M+1)% = 1.08w + 0.016x + 0.37y + 0.04z
+                </div>
+                <div style="background:#fffaf0;border:1.8px solid var(--line);border-radius:10px;padding:11px 13px;font-size:14.4px;line-height:1.55;">
+                  <div style="font-weight:800;color:var(--rust);font-size:15.5px;margin-bottom:4px;">📝 原卷 Q10 / p.59 真题实战：</div>
+                  <div>未知物 <strong>m/z = 32</strong>，实测 <strong>(M+1)% = 0.85%</strong>，分辨 CH<sub>4</sub>O 还是 N<sub>2</sub>H<sub>4</sub>？</div>
+                  <div style="margin-top:6px;padding:6px 9px;border-radius:7px;background:var(--crimson-soft);color:#991b1b;">
+                    <strong>CH<sub>4</sub>O</strong> (w=1,x=4,z=1)：1.08 + 0.064 + 0.04 = <strong>1.18%</strong> ❌ 偏差大
+                  </div>
+                  <div style="margin-top:5px;padding:6px 9px;border-radius:7px;background:var(--green-soft);color:#14532d;border:1.5px solid #15803d;">
+                    <strong>N<sub>2</sub>H<sub>4</sub></strong> (x=4,y=2)：0.016×4 + 0.37×2 = <strong>0.80%</strong> ✅ 高度吻合！
+                  </div>
+                </div>
+                <div style="font-size:13.6px;color:#1e3a8a;text-align:center;font-weight:700;">
+                  附 (M+2)% = (1.08w + 0.02x)<sup>2</sup>/200 + 0.20z（含 S 再 +4.44 n<sub>S</sub>）
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Scene 3: Halogen Isotope Twin Bar Charts SVG -->
+          <section class="scene" data-scene="m3_isotopes">
+            <div style="display:flex;flex-direction:column;gap:11px;height:100%;justify-content:center;">
+              <div class="panel" style="padding:12px 14px;display:flex;flex-direction:column;align-items:center;">
+                <div style="font-size:17.5px;font-weight:800;color:var(--rust);margin-bottom:4px;">同位素双胞胎棒图：二项展开 (a + b)<sup>n</sup>，邻峰恒差 2 Da！</div>
+                <svg viewBox="0 0 1120 264" width="1120" height="264" style="max-width:100%;">
+                  <!-- Card 1: 1 Cl (3:1) -->
+                  <g transform="translate(8,6)">
+                    <g class="reveal on" data-step-min="0" data-focus-id="iso_1cl_1br">
+                      <rect x="0" y="0" width="266" height="250" rx="12" fill="#e8efff" stroke="#1d4ed8" stroke-width="2"/>
+                      <text x="133" y="28" font-size="16.5" font-weight="800" fill="#1e40af" text-anchor="middle">1 Cl → 3 : 1</text>
+                      <text x="133" y="48" font-size="12.5" fill="#1e3a8a" text-anchor="middle">³⁵Cl (75.8%) : ³⁷Cl (24.2%)</text>
+                      <line x1="28" y1="208" x2="238" y2="208" stroke="#5c534a" stroke-width="2.2"/>
+                      <!-- Bars: 120px vs 40px -->
+                      <rect x="74" y="88" width="32" height="120" rx="4" fill="#1d4ed8"/>
+                      <text x="90" y="80" font-size="14" font-weight="800" fill="#1e40af" text-anchor="middle">3</text>
+                      <text x="90" y="228" font-size="13.5" font-weight="800" fill="#27221f" text-anchor="middle">M</text>
+
+                      <rect x="160" y="168" width="32" height="40" rx="4" fill="#60a5fa"/>
+                      <text x="176" y="160" font-size="14" font-weight="800" fill="#1e40af" text-anchor="middle">1</text>
+                      <text x="176" y="228" font-size="13.5" font-weight="800" fill="#27221f" text-anchor="middle">M+2</text>
+                    </g>
+                  </g>
+
+                  <!-- Card 2: 2 Cl (9:6:1) -->
+                  <g transform="translate(288,6)">
+                    <g class="reveal" data-step-min="1" data-focus-id="iso_2cl_clbr">
+                      <rect x="0" y="0" width="266" height="250" rx="12" fill="#e6f6f3" stroke="#0f766e" stroke-width="2"/>
+                      <text x="133" y="28" font-size="16.5" font-weight="800" fill="#0f766e" text-anchor="middle">2 Cl → 9 : 6 : 1</text>
+                      <text x="133" y="48" font-size="12.5" fill="#134e4a" text-anchor="middle">(3+1)² · 例 CH₂=CCl₂ (M=96)</text>
+                      <line x1="24" y1="208" x2="242" y2="208" stroke="#5c534a" stroke-width="2.2"/>
+                      <!-- Bars: 126, 84, 14 -->
+                      <rect x="48" y="82" width="28" height="126" rx="4" fill="#0f766e"/>
+                      <text x="62" y="74" font-size="14" font-weight="800" fill="#0f766e" text-anchor="middle">9</text>
+                      <text x="62" y="228" font-size="13" font-weight="800" fill="#27221f" text-anchor="middle">M</text>
+
+                      <rect x="119" y="124" width="28" height="84" rx="4" fill="#14b8a6"/>
+                      <text x="133" y="116" font-size="14" font-weight="800" fill="#0f766e" text-anchor="middle">6</text>
+                      <text x="133" y="228" font-size="13" font-weight="800" fill="#27221f" text-anchor="middle">M+2</text>
+
+                      <rect x="190" y="194" width="28" height="14" rx="3" fill="#5eead4"/>
+                      <text x="204" y="186" font-size="14" font-weight="800" fill="#0f766e" text-anchor="middle">1</text>
+                      <text x="204" y="228" font-size="13" font-weight="800" fill="#27221f" text-anchor="middle">M+4</text>
+                    </g>
+                  </g>
+
+                  <!-- Card 3: 1 Br (1:1) -->
+                  <g transform="translate(568,6)">
+                    <g class="reveal on" data-step-min="0">
+                      <rect x="0" y="0" width="266" height="250" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+                      <text x="133" y="28" font-size="16.5" font-weight="800" fill="#b91c1c" text-anchor="middle">1 Br → 1 : 1 (双胞胎!)</text>
+                      <text x="133" y="48" font-size="12.5" fill="#991b1b" text-anchor="middle">⁷⁹Br (50.5%) : ⁸¹Br (49.5%)</text>
+                      <line x1="28" y1="208" x2="238" y2="208" stroke="#5c534a" stroke-width="2.2"/>
+                      <!-- Bars: 118 vs 116 -->
+                      <rect x="74" y="90" width="32" height="118" rx="4" fill="#b91c1c"/>
+                      <text x="90" y="82" font-size="14" font-weight="800" fill="#b91c1c" text-anchor="middle">1</text>
+                      <text x="90" y="228" font-size="13.5" font-weight="800" fill="#27221f" text-anchor="middle">M</text>
+
+                      <rect x="160" y="92" width="32" height="116" rx="4" fill="#ef4444"/>
+                      <text x="176" y="84" font-size="14" font-weight="800" fill="#b91c1c" text-anchor="middle">1</text>
+                      <text x="176" y="228" font-size="13.5" font-weight="800" fill="#27221f" text-anchor="middle">M+2</text>
+                    </g>
+                  </g>
+
+                  <!-- Card 4: 1 Cl + 1 Br (3:4:1) -->
+                  <g transform="translate(848,6)">
+                    <g class="reveal" data-step-min="1">
+                      <rect x="0" y="0" width="264" height="250" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="2.2"/>
+                      <text x="132" y="28" font-size="16.5" font-weight="800" fill="#92400e" text-anchor="middle">1 Cl + 1 Br → 3 : 4 : 1</text>
+                      <text x="132" y="48" font-size="12.5" fill="#78350f" text-anchor="middle">(3+1)(1+1) · 中间 M+2 最高!</text>
+                      <line x1="24" y1="208" x2="240" y2="208" stroke="#5c534a" stroke-width="2.2"/>
+                      <!-- Bars: 90, 120, 30 -->
+                      <rect x="48" y="118" width="28" height="90" rx="4" fill="#d97706"/>
+                      <text x="62" y="110" font-size="14" font-weight="800" fill="#92400e" text-anchor="middle">3</text>
+                      <text x="62" y="228" font-size="13" font-weight="800" fill="#27221f" text-anchor="middle">M</text>
+
+                      <rect x="118" y="88" width="28" height="120" rx="4" fill="#b45309"/>
+                      <text x="132" y="80" font-size="14" font-weight="800" fill="#b91c1c" text-anchor="middle">4 ★</text>
+                      <text x="132" y="228" font-size="13" font-weight="800" fill="#27221f" text-anchor="middle">M+2</text>
+
+                      <rect x="188" y="178" width="28" height="30" rx="4" fill="#fbbf24"/>
+                      <text x="202" y="170" font-size="14" font-weight="800" fill="#92400e" text-anchor="middle">1</text>
+                      <text x="202" y="228" font-size="13" font-weight="800" fill="#27221f" text-anchor="middle">M+4</text>
+                    </g>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="reveal" data-step-min="2" data-focus-id="iso_c_s" style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:14px;">
+                <div class="panel" style="background:var(--teal-soft);border:1.8px solid var(--teal);padding:11px 16px;font-size:15px;color:#134e4a;">
+                  <strong>速算口诀：</strong>3 Cl → <strong>27 : 27 : 9 : 1</strong>；2 Br → <strong>1 : 2 : 1</strong>。<br>
+                  p.71 练习 1：见 9:6:1（M=96）去 2×35=70 剩 26 (C<sub>2</sub>H<sub>2</sub>) → <strong>CH<sub>2</sub>=CCl<sub>2</sub></strong>！
+                </div>
+                <div class="panel" style="background:#f8f1e0;border:1.8px solid var(--line);padding:11px 16px;font-size:15px;">
+                  <strong>无卤素同位素彩蛋：</strong><br>
+                  • 估碳数：<strong>w ≈ (M+1)% ÷ 1.1</strong>（C<sub>7</sub>H<sub>14</sub>O ≈ 7.7%）<br>
+                  • 查硫 S：<sup>34</sup>S 令 <strong>M+2 跃升约 4.44%</strong>！
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Scene 4: McLafferty 6-Membered Ring Transfer SVG & Metastable m* -->
+          <section class="scene" data-scene="m4_mclafferty_metastable">
+            <div class="grid-asym">
+              <!-- Left: McLafferty 6-membered ring SVG -->
+              <div class="panel" style="display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:11px 14px;">
+                <div class="reveal on" data-step-min="0" data-focus-id="mcl_ring" style="width:100%;">
+                  <div style="font-size:16.5px;font-weight:800;color:var(--crimson);text-align:center;margin-bottom:2px;">麦氏重排（McLafferty）：六元环 γ-H 跃迁 + β 断键吐中性烯烃</div>
+                  <svg viewBox="0 0 568 256" width="568" height="256" style="max-width:100%;">
+                    <defs>
+                      <marker id="mc-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker>
+                      <marker id="mc-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker>
+                    </defs>
+
+                    <!-- Left box: 6-membered cyclic transition state -->
+                    <rect x="6" y="4" width="292" height="244" rx="12" fill="#fffaf0" stroke="#d6c8a8" stroke-width="1.8"/>
+                    <text x="152" y="25" font-size="13.5" font-weight="800" fill="#7c4d35" text-anchor="middle">条件：含 C=X 且具 γ-H（六元环）</text>
+
+                    <!-- 6-ring vertices: O(120,76), C=O(70,130), C-alpha(118,188), C-beta(196,188), C-gamma(236,130), H-gamma(190,76) -->
+                    <!-- C=O double bond -->
+                    <line x1="72" y1="126" x2="115" y2="80" stroke="#1d4ed8" stroke-width="3.2"/>
+                    <line x1="80" y1="133" x2="123" y2="87" stroke="#1d4ed8" stroke-width="3.2"/>
+                    <!-- C-C(alpha) -->
+                    <line x1="76" y1="138" x2="118" y2="188" stroke="#27221f" stroke-width="3"/>
+                    <!-- alpha-beta bond (CLEAVED!) -->
+                    <line x1="118" y1="188" x2="196" y2="188" stroke="#b91c1c" stroke-width="3.6" stroke-dasharray="6 4"/>
+                    <!-- Scissor cut slash -->
+                    <line x1="150" y1="168" x2="164" y2="208" stroke="#b91c1c" stroke-width="3.4"/>
+                    <text x="157" y="226" font-size="12.5" font-weight="800" fill="#b91c1c" text-anchor="middle">✂ β 键断裂！</text>
+                    <!-- beta-gamma -->
+                    <line x1="196" y1="188" x2="236" y2="130" stroke="#27221f" stroke-width="3"/>
+                    <!-- gamma-H -->
+                    <line x1="236" y1="130" x2="196" y2="82" stroke="#27221f" stroke-width="2.6" stroke-dasharray="5 3"/>
+
+                    <!-- H transfer curved arrow from H-gamma to O -->
+                    <path d="M 180 72 Q 154 44 134 68" fill="none" stroke="#b91c1c" stroke-width="3" marker-end="url(#mc-r)"/>
+                    <text x="156" y="104" font-size="11.5" font-weight="800" fill="#b91c1c" text-anchor="middle">↑ γ-H 跃迁</text>
+
+                    <!-- R substituent on C=O -->
+                    <line x1="70" y1="130" x2="36" y2="130" stroke="#5c534a" stroke-width="2.6"/>
+                    <text x="24" y="135" font-size="14" font-weight="800" fill="#5c534a" text-anchor="middle">Y</text>
+
+                    <!-- Atom circles & labels -->
+                    <circle cx="122" cy="78" r="14" fill="#dc2626"/><text x="122" y="83" font-size="13.5" font-weight="800" fill="#fff" text-anchor="middle">O</text>
+                    <text x="108" y="62" font-size="11.5" font-weight="800" fill="#b91c1c">+·</text>
+                    <circle cx="72" cy="130" r="13" fill="#1d4ed8"/><text x="72" y="135" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">C</text>
+                    <circle cx="118" cy="188" r="13" fill="#0f766e"/><text x="118" y="193" font-size="12.5" font-weight="800" fill="#fff" text-anchor="middle">α</text>
+                    <circle cx="196" cy="188" r="13" fill="#b45309"/><text x="196" y="193" font-size="12.5" font-weight="800" fill="#fff" text-anchor="middle">β</text>
+                    <circle cx="236" cy="130" r="13" fill="#b45309"/><text x="236" y="135" font-size="12.5" font-weight="800" fill="#fff" text-anchor="middle">γ</text>
+                    <circle cx="190" cy="78" r="13" fill="#15803d"/><text x="190" y="83" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">H</text>
+
+                    <!-- Reaction arrow -->
+                    <line x1="306" y1="128" x2="352" y2="128" stroke="#0f766e" stroke-width="3.6" marker-end="url(#mc-t)"/>
+
+                    <!-- Right box: Even-mass enol radical cation + neutral alkene -->
+                    <rect x="360" y="22" width="202" height="106" rx="11" fill="#dcfce7" stroke="#15803d" stroke-width="2.2"/>
+                    <text x="461" y="46" font-size="14" font-weight="800" fill="#15803d" text-anchor="middle">★ 偶数质量重排离子</text>
+                    <text x="461" y="78" font-size="16" font-weight="800" fill="#14532d" text-anchor="middle">[ Y–C(OH)=CH₂ ]⁺·</text>
+                    <text x="461" y="106" font-size="12.5" font-weight="800" fill="#166534" text-anchor="middle">奇电子离子 → 必为偶数峰!</text>
+
+                    <text x="461" y="150" font-size="18" font-weight="800" fill="#7c4d35" text-anchor="middle">+</text>
+
+                    <rect x="360" y="160" width="202" height="74" rx="11" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5 3"/>
+                    <text x="461" y="186" font-size="14" font-weight="800" fill="#475569" text-anchor="middle">吐出中性烯烃（不带电）</text>
+                    <text x="461" y="214" font-size="15.5" font-weight="800" fill="#334155" text-anchor="middle">R′–CH=CH₂ ↑</text>
+                  </svg>
+                </div>
+
+                <!-- 6 must-know McLafferty even peaks -->
+                <div class="reveal" data-step-min="1" data-focus-id="mcl_peaks" style="width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px;">
+                  <div style="background:var(--teal-soft);border:1.5px solid var(--teal);border-radius:8px;padding:6px 8px;text-align:center;font-size:13.8px;"><strong>脂肪醛</strong> → <strong style="color:#b91c1c;font-size:16px;">44</strong></div>
+                  <div style="background:var(--teal-soft);border:1.5px solid var(--teal);border-radius:8px;padding:6px 8px;text-align:center;font-size:13.8px;"><strong>甲基酮</strong> → <strong style="color:#b91c1c;font-size:16px;">58</strong></div>
+                  <div style="background:var(--teal-soft);border:1.5px solid var(--teal);border-radius:8px;padding:6px 8px;text-align:center;font-size:13.8px;"><strong>脂肪羧酸</strong> → <strong style="color:#b91c1c;font-size:16px;">60</strong></div>
+                  <div style="background:var(--amber-soft);border:1.5px solid var(--amber);border-radius:8px;padding:6px 8px;text-align:center;font-size:13.8px;"><strong>脂肪甲酯</strong> → <strong style="color:#b91c1c;font-size:16px;">74</strong></div>
+                  <div style="background:var(--amber-soft);border:1.5px solid var(--amber);border-radius:8px;padding:6px 8px;text-align:center;font-size:13.8px;"><strong>烷基苯(≥C₃)</strong> → <strong style="color:#b91c1c;font-size:16px;">92</strong></div>
+                  <div style="background:var(--amber-soft);border:1.5px solid var(--amber);border-radius:8px;padding:6px 8px;text-align:center;font-size:13.8px;"><strong>苯乙醚(γ-H)</strong> → <strong style="color:#b91c1c;font-size:16px;">94</strong></div>
+                </div>
+              </div>
+
+              <!-- Right: RDA + Metastable Ion m* -->
+              <div class="panel" style="display:flex;flex-direction:column;justify-content:center;gap:12px;padding:15px 17px;">
+                <div class="panel reveal" data-step-min="1" style="background:#f8f1e0;border:1.8px solid var(--line);padding:10px 14px;font-size:14.2px;line-height:1.48;">
+                  <div style="font-weight:800;color:var(--rust);font-size:15.5px;">同族偶数重排：RDA（逆狄尔斯-阿尔德）</div>
+                  <div>环己烯及其衍生物协同环裂 → 生成一个<strong>共轭二烯</strong>（偶数离子）+ 一个中性烯烃碎片！</div>
+                </div>
+
+                <div class="panel reveal" data-step-min="2" data-focus-id="metastable" style="background:var(--blue-soft);border:2.2px solid var(--blue);padding:13px 15px;display:flex;flex-direction:column;gap:8px;">
+                  <div style="font-size:17px;font-weight:800;color:#1e40af;">★ 亚稳离子（Metastable Ion）必考公式</div>
+                  <div class="mono" style="background:#fff;border:2px solid var(--blue);border-radius:9px;padding:9px;text-align:center;font-size:24px;font-weight:800;color:#b91c1c;">
+                    m* = m<sub>2</sub><sup>2</sup> / m<sub>1</sub>
+                  </div>
+                  <div style="font-size:14.2px;color:#1e3a8a;line-height:1.5;">
+                    • <strong>成因：</strong>m<sub>1</sub><sup>+</sup> 离开离子源后在飞行半途裂解为 m<sub>2</sub><sup>+</sup><br>
+                    • <strong>四大外观：</strong><span class="badge-no">峰弱</span> <span class="badge-no">峰钝宽</span> <span class="badge-info">常非整数</span> <span class="badge-ok">m* &lt; m<sub>2</sub></span><br>
+                    • <strong>核心价值：</strong>出现 m* 铁证 <strong>m<sub>1</sub><sup>+</sup> → m<sub>2</sub><sup>+</sup> 一步亲缘关系</strong>！
+                  </div>
+                  <div style="background:var(--amber-soft);border:1.5px solid var(--amber);border-radius:8px;padding:8px 11px;font-size:14.2px;color:#78350f;font-weight:700;">
+                    经典例：苯甲酰 105<sup>+</sup> → 77<sup>+</sup> + CO → m* = 77<sup>2</sup> / 105 = <strong style="color:#b91c1c;">56.47</strong>！
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Scene 5: High-Freq Fingerprints + Ethyl Propionate Fix + 3-Spectra SOP -->
+          <section class="scene" data-scene="m5_fingerprints_sop">
+            <div class="grid-asym">
+              <div style="display:flex;flex-direction:column;gap:11px;height:100%;">
+                <!-- Top-left: High-Freq Fragment Wall -->
+                <div class="panel reveal on" data-step-min="0" data-focus-id="frag_wall" style="padding:12px 15px;flex:1;display:flex;flex-direction:column;justify-content:center;">
+                  <div style="font-size:16.5px;font-weight:800;color:var(--rust);margin-bottom:7px;">高频特征碎片 1 秒速记墙（30 分大题密码本）</div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13.8px;">
+                    <div style="background:var(--teal-soft);border:1.4px solid var(--teal);border-radius:8px;padding:6px 9px;"><strong>91 (65/39)：</strong>烷基苯 β-断 → <strong>卓鎓离子</strong></div>
+                    <div style="background:var(--blue-soft);border:1.4px solid #93c5fd;border-radius:8px;padding:6px 9px;"><strong>105→77→51：</strong>苯甲酰基（无 91 证直连!）</div>
+                    <div style="background:var(--green-soft);border:1.4px solid #86efac;border-radius:8px;padding:6px 9px;"><strong>31 / 45 / 59：</strong>伯 / 仲 / 叔醇 α-断（伴 M−18）</div>
+                    <div style="background:var(--amber-soft);border:1.4px solid #fcd34d;border-radius:8px;padding:6px 9px;"><strong>56 (M−28)：</strong><strong>环己烷</strong>失乙烯峰！</div>
+                    <div style="background:#f8f1e0;border:1.4px solid var(--line);border-radius:8px;padding:6px 9px;"><strong>30 / 失 27：</strong>脂肪胺 30；芳胺失 <strong>HCN (27)</strong></div>
+                    <div style="background:#f8f1e0;border:1.4px solid var(--line);border-radius:8px;padding:6px 9px;"><strong>M−1 / 43, 57：</strong>醛失醛氢；乙酰 43 / 烷烃</div>
+                  </div>
+                </div>
+
+                <!-- Bottom-left: Ethyl Propionate Correction Alert -->
+                <div class="panel reveal" data-step-min="1" data-focus-id="ester_fix" style="background:var(--crimson-soft);border:2.2px solid var(--crimson);padding:11px 14px;font-size:14px;color:#7f1d1d;line-height:1.48;">
+                  <div style="font-size:15.5px;font-weight:800;color:#b91c1c;">🚨 课件 p.72–73 练习 3 致命勘误（丙酸乙酯！）</div>
+                  <div>C<sub>5</sub>H<sub>10</sub>O<sub>2</sub> (M=102) 见基峰 <strong>57 (M−45)</strong> 与 <strong>29 (57−28)</strong> → 实为<strong style="color:#15803d;">丙酸乙酯 CH<sub>3</sub>CH<sub>2</sub>COOCH<sub>2</sub>CH<sub>3</sub></strong>（失 ·OCH<sub>2</sub>CH<sub>3</sub> 得 CH<sub>3</sub>CH<sub>2</sub>CO<sup>+</sup> 57，再失 CO 得 29）！</div>
+                  <div>❌ 原课件误标异丁酸甲酯（后者应出 M−31=71 与 43）；同页醚应为 <strong>C<sub>6</sub>H<sub>14</sub>O</strong>！</div>
+                </div>
+              </div>
+
+              <!-- Right: IR + NMR + MS 4-Step SOP -->
+              <div class="panel reveal" data-step-min="2" data-focus-id="three_sop" style="display:flex;flex-direction:column;justify-content:center;gap:9px;padding:14px 16px;background:var(--teal-soft);border:2.4px solid var(--teal);">
+                <div style="font-size:17.5px;font-weight:800;color:#0f766e;">🏆 IR + <sup>1</sup>H NMR + MS 30 分三谱联解四步 SOP</div>
+
+                <div style="background:#fff;border-left:5px solid #1d4ed8;border-radius:7px;padding:8px 11px;font-size:14px;">
+                  <strong style="color:#1e40af;">Step 1 · MS 定身世：</strong>找 M<sup>+·</sup>、验氮律 &amp; 卤素 (3:1 / 1:1) → 定分子式 + 算不饱和度 <strong>Ω</strong>（Ω≥4 警报苯环！）
+                </div>
+                <div style="background:#fff;border-left:5px solid #b45309;border-radius:7px;padding:8px 11px;font-size:14px;">
+                  <strong style="color:#92400e;">Step 2 · IR 锁大件：</strong>扫 1700 C=O、3300 OH/NH<sub>2</sub>、1600/1500+750/700 苯环取代、1200 C–O–C
+                </div>
+                <div style="background:#fff;border-left:5px solid #0f766e;border-radius:7px;padding:8px 11px;font-size:14px;">
+                  <strong style="color:#0f766e;">Step 3 · <sup>1</sup>H NMR 拼骨架：</strong>积分定 H 数 → δ 抓锚点 → n+1 与 J 拼碎片 → 严查<strong>酯氧左右站位</strong>与对位 AA′BB′！
+                </div>
+                <div style="background:#fff;border-left:5px solid #b91c1c;border-radius:7px;padding:8px 11px;font-size:14px;">
+                  <strong style="color:#b91c1c;">Step 4 · MS 碎片终审：</strong>反核母题——<br>
+                  • <strong>乙酸苄酯</strong> (C<sub>9</sub>H<sub>10</sub>O<sub>2</sub>)：m/z <strong>108</strong>(M−42)、<strong>91</strong>、<strong>43</strong> ✅<br>
+                  • <strong>丙酰胺</strong> (奇 M=<strong>73</strong>, C<sub>3</sub>H<sub>7</sub>NO)：<strong>57</strong>(M−16)、<strong>44</strong>、<strong>29</strong> ✅
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="subtitle-bar" id="subtitle-bar">
+          <div class="subtitle-box" id="subtitle-text">点击下方「播放」开始动态精讲</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapters chrome-only" id="chapters" aria-label="分镜章节导航"></div>
+
+    <div class="controls chrome-only">
+      <div class="scrubber-row">
+        <label for="scrubber" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);">播放进度</label>
+        <span class="time-label" id="time-now">00:00</span>
+        <input type="range" class="scrubber" id="scrubber" min="0" max="100" step="0.1" value="0" aria-valuetext="00:00 / 00:00">
+        <span class="time-label" id="time-total">00:00</span>
+      </div>
+      <div class="ctrl-btns">
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" id="btn-play">▶ 播放</button>
+          <button type="button" class="btn" id="btn-prev">⏮ 上一节</button>
+          <button type="button" class="btn" id="btn-next">⏭ 下一节</button>
+          <button type="button" class="btn" id="btn-restart">↺ 重播</button>
+        </div>
+        <div class="btn-group">
+          <label for="speed-sel" style="font-size:0.84rem;color:var(--ink-soft);font-weight:700;">倍速</label>
+          <select id="speed-sel" class="btn"><option value="0.75">0.75×</option><option value="1" selected>1.0×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>
+          <button type="button" class="btn" id="btn-sub">字幕：开</button>
+          <button type="button" class="btn" id="btn-mute">🔊 声音：开</button>
+          <a class="btn btn-rust" href="exams.html#ms">刷 100 分质谱原卷 →</a>
+        </div>
+      </div>
+    </div>
+
+        <nav class="episode-nav chrome-only" aria-label="微课剧集导航" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 6px;">
+      <a class="btn" href="lesson-ch14-15-gc-hplc.html">← 上一集：Ch14–15 GC/HPLC/CE</a>
+      <a class="btn" href="index.html#micro-lessons">☰ 全部微课目录</a>
+      <span></span>
+    </nav>
+    <div class="source-note chrome-only" id="source-note"></div>
+  </div>
+
+  <audio id="lesson-audio" preload="auto"></audio>
+  <script src="assets/lessons/ch17-ms/timeline-data.js"></script>
+  <script src="assets/lessons/player.js"></script>
+</body>
+</html>
